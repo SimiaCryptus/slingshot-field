@@ -63,7 +63,7 @@ function refine(integ, y, h, fn, out) {
  * p: {mu, C, rho, rhoFar, Rbody, T, rtol, atol, cx?, R1?}
  *   cx: x of the circle centre (default P2), R1: primary radius (default 1e-3), Rbody: secondary radius.
  */
-export function propagate(alpha, beta, p, {withSTM = true, record = false, maxSteps = 200000} = {}) {
+export function propagate(alpha, beta, p, {withSTM = true, record = false, maxSteps = p.maxSteps ?? 200000} = {}) {
     const {mu, C, rho, rhoFar, Rbody, T} = p;
     const cx = p.cx ?? 1 - mu;
     const R1 = Math.max(p.R1 ?? 1e-3, 1e-5), R2 = Math.max(Rbody, 1e-7);
@@ -83,7 +83,9 @@ export function propagate(alpha, beta, p, {withSTM = true, record = false, maxSt
             traj: record ? [sIn[0], sIn[1]] : null, trajT: record ? [0] : null, sJac, near: near.result(),
         };
     }
-    const rhs = makeAugRhs(mu, {withSTM, e1: 0.01, e2: Math.min(rho, hillRadius(mu)) / 10});
+    const e1 = p.sundmanP1 ?? 0.01;
+    const e2 = p.sundmanP2 ?? (Math.min(rho, hillRadius(mu)) * (p.sundmanP2Frac ?? 0.1));
+    const rhs = makeAugRhs(mu, {withSTM, e1, e2});
     const integ = new Dopri5(21, rhs, {rtol: p.rtol ?? 1e-12, atol: p.atol ?? 1e-12, nerr: 4});
     const y = new Float64Array(21), yn = new Float64Array(21), yr = new Float64Array(21);
     y.set(sIn);

@@ -1,0 +1,40 @@
+{
+  "cliVersion": "1.0.0",
+  "coreVersion": 3,
+  "gitSha": "69d54fde8927d55903be65410fd214da941bd55c",
+  "gitDirty": true,
+  "timestampUtc": "2026-12-01T23:31:36.216Z",
+  "nodeVersion": "v22.23.4",
+  "os": "linux 7.0.0-43-generic (x64)",
+  "cpuCount": 28,
+  "params": {
+    "experiment": "s2-earthmoon-neck",
+    "mode": "encounter",
+    "fixed": {
+      "system": "earthMoon",
+      "center": "secondary",
+      "rhoFactor": 1,
+      "kFar": 2,
+      "T": 20,
+      "rtol": 1e-11,
+      "N": 96
+    },
+    "grid": {
+      "C": {
+        "linspace": [
+          2.9321471450742194,
+          3.208341066020428,
+          21
+        ]
+      }
+    },
+    "outputs": {
+      "summary": true,
+      "patchedConicStats": true
+    }
+  },
+  "seed": 42,
+  "totalCases": 21,
+  "wallClockMs": 26445,
+  "dtype": "float64"
+}

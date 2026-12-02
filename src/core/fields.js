@@ -50,7 +50,7 @@ export function computeFields(r, p, out, o) {
 
     // A = R(τ) ( [ω× I] D[:, 2:4] + (ω× w_out) ⊗ ∂τ/∂v_in )
     const M = [0, 0, 0, 0];
-    const wv = [-vR[1], vR[0]];
+    const wv = p.ablateDtau ? [0, 0] : [-vR[1], vR[0]];
     for (let c = 0; c < 2; c++) {
         const col = 2 + c;
         M[c] = -D[4 + col] + D[8 + col] + wv[0] * dtau[col];

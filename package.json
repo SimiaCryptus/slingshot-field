@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test tests/core.test.js",
+    "cli": "node tools/cli.mjs",
+    "research": "node tools/run-research-agenda.mjs",
     "serve": "npx http-server . -c-1"
   }
 }

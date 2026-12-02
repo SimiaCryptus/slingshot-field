@@ -1280,3 +1280,17 @@ if (onSystem(false, !hash.ship)) {
     compute();
 }
 booted = true;
+
+// Read-only / automation inspection hook for Playwright parity and visual capture (docs/cli-plan.md).
+window.__SLINGSHOT_API__ = {
+    getGrid: () => S.grid,
+    getParams: () => params(),
+    isBusy: () => S.busy,
+    pickAt: (a, b) => pickAt(a, b),
+    setScalar: (key) => {
+        if (!SCALAR_LAYERS[key]) return;
+        $('scalar').value = key;
+        updateScalarTip();
+        refresh();
+    },
+};

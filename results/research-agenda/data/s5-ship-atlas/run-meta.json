@@ -1,0 +1,64 @@
+{
+  "cliVersion": "1.0.0",
+  "coreVersion": 3,
+  "gitSha": "69d54fde8927d55903be65410fd214da941bd55c",
+  "gitDirty": true,
+  "timestampUtc": "2026-12-01T23:32:54.851Z",
+  "nodeVersion": "v22.23.4",
+  "os": "linux 7.0.0-43-generic (x64)",
+  "cpuCount": 28,
+  "params": {
+    "system": "earthMoon",
+    "mode": "ship",
+    "dom": {
+      "x0": 0,
+      "x1": 6.283185307179586,
+      "y0": -3.141592653589793,
+      "y1": 3.141592653589793,
+      "xNodes": false,
+      "periodicX": false
+    },
+    "mu": 0.01215058,
+    "L": 384400,
+    "R1": 0.0165738813735692,
+    "Rbody": 0.004519771071800209,
+    "GM": 403503.24,
+    "center": "secondary",
+    "cx": 0.98784942,
+    "mc": 0.01215058,
+    "C": 3.1155179811545524,
+    "rhoFactor": 1,
+    "rho": 0.15940132172374155,
+    "kFar": 2,
+    "rhoFar": 0.3188026434474831,
+    "T": 15,
+    "rtol": 1e-11,
+    "atol": 1e-11,
+    "N": 96,
+    "maxSteps": 200000,
+    "sundmanP1": 0.01,
+    "sundmanP2Frac": 0.1,
+    "ablateDtau": false,
+    "ship": {
+      "s0": [
+        0.7487474374143877,
+        0,
+        0,
+        0.37851754888869327
+      ],
+      "dv": 0.05,
+      "span": 6.2832
+    }
+  },
+  "layers": [
+    "outcome",
+    "dE",
+    "ftle"
+  ],
+  "webgl": false,
+  "written": [
+    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s5-ship-atlas/figures/manifold-outcome.png",
+    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s5-ship-atlas/figures/manifold-dE.png",
+    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s5-ship-atlas/figures/manifold-ftle.png"
+  ]
+}

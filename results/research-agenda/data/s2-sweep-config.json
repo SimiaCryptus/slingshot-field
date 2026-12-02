@@ -1,0 +1,26 @@
+{
+  "experiment": "s2-earthmoon-neck",
+  "mode": "encounter",
+  "fixed": {
+    "system": "earthMoon",
+    "center": "secondary",
+    "rhoFactor": 1,
+    "kFar": 2,
+    "T": 20,
+    "rtol": 1e-11,
+    "N": 96
+  },
+  "grid": {
+    "C": {
+      "linspace": [
+        2.9321471450742194,
+        3.208341066020428,
+        21
+      ]
+    }
+  },
+  "outputs": {
+    "summary": true,
+    "patchedConicStats": true
+  }
+}

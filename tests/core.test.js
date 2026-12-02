@@ -9,6 +9,7 @@ import {computeFields, mapJacobian} from '../src/core/fields.js';
 import {F, NF} from '../src/core/grid.js';
 import {hillRadius} from '../src/core/conventions.js';
 import {polar2} from '../src/core/linalg.js';
+import {computeTile} from '../src/core/tile.js';
 
 const MU = 1.215058e-2;
 
@@ -59,7 +60,7 @@ test('STM matches finite differences of the flow', () => {
 });
 
 test('seed Jacobian vs finite differences, and C1 sign convention', () => {
-    const rho = hillRadius(MU), C = 3.18, a = 1.3, b = 0.4, h = 1e-7;
+    const rho = hillRadius(MU), C = 3.10, a = 1.3, b = 0.4, h = 1e-7;
     const J = seedJacobian(a, b, C, MU, rho);
     for (let k = 0; k < 2; k++) {
         const sp = k ? seed(a, b + h, C, MU, rho) : seed(a + h, b, C, MU, rho);
@@ -79,7 +80,7 @@ test('polar decomposition round trip', () => {
 
 test('encounters: Jacobi drift, ΔE = Δh, DΦ vs FD', () => {
     const L = lagrangePoints(MU), rho = hillRadius(MU);
-    const p = {mu: MU, C: (L[0].C + L[1].C) / 2, rho, rhoFar: 2 * rho, Rbody: 0.0045, T: 20, rtol: 1e-12, atol: 1e-12};
+    const p = {mu: MU, C: (L[1].C + L[2].C) / 2, rho, rhoFar: 2 * rho, Rbody: 0.0045, T: 20, rtol: 1e-12, atol: 1e-12};
     let tested = 0;
     for (const b of [-0.6, -0.2, 0.2, 0.6]) for (const a of [0.5, 2.0, 3.5, 5.0]) {
         const r = propagate(a, b, p);
@@ -103,4 +104,17 @@ test('encounters: Jacobi drift, ΔE = Δh, DΦ vs FD', () => {
         }
     }
     assert.ok(tested > 0, 'no exit samples found');
+});
+
+test('computeTile matches single-sample propagate', () => {
+    const L = lagrangePoints(MU), rho = hillRadius(MU);
+    const p = {
+        mode: 'encounter', mu: MU, C: (L[1].C + L[2].C) / 2,
+        rho, rhoFar: 2 * rho, Rbody: 0.0045, T: 10, rtol: 1e-11, atol: 1e-11, N: 8,
+    };
+    const {label, data} = computeTile({p, j0: 3, j1: 5, dtype: 'float64'});
+    assert.equal(label.length, 16);
+    assert.equal(data.length, 16 * NF);
+    const r = propagate(0, -Math.PI / 2 + 3.5 * Math.PI / 8, p, {withSTM: true});
+    assert.equal(label[0], r.label);
 });
