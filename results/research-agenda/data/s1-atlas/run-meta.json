@@ -40,14 +40,7 @@
     "sundmanP2Frac": 0.1,
     "ablateDtau": false
   },
-  "layers": [
-    "outcome",
-    "dE",
-    "sig",
-    "ftle",
-    "deltaEff",
-    "kappaE"
-  ],
+  "layers": ["outcome", "dE", "sig", "ftle", "deltaEff", "kappaE"],
   "webgl": false,
   "written": [
     "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s1-atlas/figures/manifold-outcome.png",

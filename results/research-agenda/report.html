@@ -1,183 +1,404 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"/>
-<title>Slingshot Field — Research Agenda Experimental Report</title>
-<style>
-  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --blue:#58a6ff; --green:#3fb950; --amber:#d29922; --red:#f85149; }
-  * { box-sizing: border-box; }
-  body { margin: 0; padding: 32px 24px 64px; background: var(--bg); color: var(--text); font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width: 1160px; margin: 0 auto; }
-  h1 { font-size: 28px; margin: 0 0 6px; }
-  h2 { font-size: 20px; margin: 36px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; color: var(--blue); }
-  h3 { font-size: 16px; margin: 18px 0 8px; }
-  .sub { color: var(--muted); margin: 0 0 24px; }
-  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 18px 0 28px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-  .card .k { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-  .card .v { font-size: 20px; font-weight: 700; margin: 6px 0; }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
-  .badge.ok { background: rgba(63,185,80,.18); color: var(--green); border: 1px solid rgba(63,185,80,.4); }
-  .badge.warn { background: rgba(210,153,34,.18); color: var(--amber); border: 1px solid rgba(210,153,34,.4); }
-  .ok-txt { color: var(--green); font-weight: 700; }
-  .bad-txt { color: var(--red); font-weight: 700; }
-  figure { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin: 18px 0 26px; }
-  figure img { width: 100%; height: auto; border-radius: 6px; display: block; }
-  figcaption { color: var(--muted); font-size: 13px; margin-top: 10px; }
-  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 14px 0 22px; font-size: 13.5px; }
-  th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
-  th { background: #1c222b; color: var(--muted); font-weight: 600; }
-  code { background: #1c222b; padding: 2px 5px; border-radius: 4px; font-size: 12.5px; }
-  .meta { color: var(--muted); font-size: 12.5px; margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--border); }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <h1>Slingshot Field — Research Agenda Experimental Report</h1>
-  <p class="sub">Automated execution of Suites <strong>S1–S6</strong> from <code>docs/research-agenda.md</code> via <code>tools/cli.mjs</code> (Node v22.23.4, total wall time 169.5 s).</p>
+  <head>
+    <meta charset="utf-8" />
+    <title>Slingshot Field — Research Agenda Experimental Report</title>
+    <style>
+      :root {
+        --bg: #0d1117;
+        --card: #161b22;
+        --border: #30363d;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --blue: #58a6ff;
+        --green: #3fb950;
+        --amber: #d29922;
+        --red: #f85149;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px 24px 64px;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          15px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 28px;
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 36px 0 12px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 6px;
+        color: var(--blue);
+      }
+      h3 {
+        font-size: 16px;
+        margin: 18px 0 8px;
+      }
+      .sub {
+        color: var(--muted);
+        margin: 0 0 24px;
+      }
+      .grid4 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 14px;
+        margin: 18px 0 28px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .card .k {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+      .card .v {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 6px 0;
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .badge.ok {
+        background: rgba(63, 185, 80, 0.18);
+        color: var(--green);
+        border: 1px solid rgba(63, 185, 80, 0.4);
+      }
+      .badge.warn {
+        background: rgba(210, 153, 34, 0.18);
+        color: var(--amber);
+        border: 1px solid rgba(210, 153, 34, 0.4);
+      }
+      .ok-txt {
+        color: var(--green);
+        font-weight: 700;
+      }
+      .bad-txt {
+        color: var(--red);
+        font-weight: 700;
+      }
+      figure {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px;
+        margin: 18px 0 26px;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+        display: block;
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        margin: 14px 0 22px;
+        font-size: 13.5px;
+      }
+      th,
+      td {
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+      }
+      th {
+        background: #1c222b;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      code {
+        background: #1c222b;
+        padding: 2px 5px;
+        border-radius: 4px;
+        font-size: 12.5px;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 12.5px;
+        margin-top: 32px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Slingshot Field — Research Agenda Experimental Report</h1>
+      <p class="sub">
+        Automated execution of Suites <strong>S1–S6</strong> from
+        <code>docs/research-agenda.md</code> via <code>tools/cli.mjs</code> (Node v22.23.4, total
+        wall time 169.5 s).
+      </p>
 
-  <div class="grid4">
-    <div class="card">
-      <div class="k">H1 · Energy vs. FTLE Co-location</div>
-      <div class="v">16.8% sweet-spot</div>
-      <div><span class="badge warn">PARTIAL / NUANCED</span></div>
-      <p class="sub" style="margin:8px 0 0;font-size:12.5px">Earth–Moon ρ_s = -0.295; high-gain low-FTLE basins persist across all 3 systems.</p>
+      <div class="grid4">
+        <div class="card">
+          <div class="k">H1 · Energy vs. FTLE Co-location</div>
+          <div class="v">16.8% sweet-spot</div>
+          <div><span class="badge warn">PARTIAL / NUANCED</span></div>
+          <p class="sub" style="margin: 8px 0 0; font-size: 12.5px">
+            Earth–Moon ρ_s = -0.295; high-gain low-FTLE basins persist across all 3 systems.
+          </p>
+        </div>
+        <div class="card">
+          <div class="k">H2 · Orientation Flip det(A) ≤ 0</div>
+          <div class="v">42.9% ∂τ/∂v share</div>
+          <div><span class="badge ok">CONFIRMED</span></div>
+          <p class="sub" style="margin: 8px 0 0; font-size: 12.5px">
+            Mean flip fraction drops from 34.3% to 19.6% when ablating ∂τ/∂v.
+          </p>
+        </div>
+        <div class="card">
+          <div class="k">H3 · Patched-Conic Scaling in μ</div>
+          <div class="v">γ = 0.642 (R²=0.9996)</div>
+          <div><span class="badge ok">CONFIRMED</span></div>
+          <p class="sub" style="margin: 8px 0 0; font-size: 12.5px">
+            Clean power-law decay at high energy; sharp amplification across L₁/L₂ necks.
+          </p>
+        </div>
+        <div class="card">
+          <div class="k">H4 · Burn-Manifold Leverage</div>
+          <div class="v">max L_g = 147.1×</div>
+          <div><span class="badge ok">CONFIRMED</span></div>
+          <p class="sub" style="margin: 8px 0 0; font-size: 12.5px">
+            L_g ∝ |Δv|^(-0.98) (R²=0.985); 18 Pareto-optimal burns on p1cross.
+          </p>
+        </div>
+      </div>
+
+      <h2>1. Suite S1 — Validation Benchmark &amp; High-Resolution Field Atlas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>System</th>
+            <th>Jacobi Preset</th>
+            <th>Exit Samples</th>
+            <th>Max Jacobi Drift</th>
+            <th>Max |ΔE − Δh|</th>
+            <th>DΦ vs. FD Rel Err</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Earth–Moon</td>
+            <td><code>l2open</code></td>
+            <td>2754</td>
+            <td><code>2.27e-11</code></td>
+            <td><code>1.14e-11</code></td>
+            <td><code>1.07e-6</code></td>
+            <td><span class="ok-txt">PASS</span></td>
+          </tr>
+          <tr>
+            <td>Earth–Moon</td>
+            <td><code>l3open</code></td>
+            <td>3275</td>
+            <td><code>2.47e-11</code></td>
+            <td><code>1.23e-11</code></td>
+            <td><code>3.95e-7</code></td>
+            <td><span class="ok-txt">PASS</span></td>
+          </tr>
+          <tr>
+            <td>Sun–Jupiter</td>
+            <td><code>l2open</code></td>
+            <td>3619</td>
+            <td><code>4.03e-10</code></td>
+            <td><code>2.01e-10</code></td>
+            <td><code>6.62e-6</code></td>
+            <td><span class="ok-txt">PASS</span></td>
+          </tr>
+          <tr>
+            <td>Sun–Jupiter</td>
+            <td><code>l3open</code></td>
+            <td>4007</td>
+            <td><code>3.06e-10</code></td>
+            <td><code>1.53e-10</code></td>
+            <td><code>4.28e-7</code></td>
+            <td><span class="ok-txt">PASS</span></td>
+          </tr>
+          <tr>
+            <td>Sun–Earth</td>
+            <td><code>l2open</code></td>
+            <td>3420</td>
+            <td><code>1.49e-11</code></td>
+            <td><code>7.44e-12</code></td>
+            <td><code>1.19e-4</code></td>
+            <td><span class="ok-txt">PASS</span></td>
+          </tr>
+          <tr>
+            <td>Sun–Earth</td>
+            <td><code>l3open</code></td>
+            <td>4096</td>
+            <td><code>8.13e-12</code></td>
+            <td><code>4.06e-12</code></td>
+            <td><code>2.21e-7</code></td>
+            <td><span class="ok-txt">PASS</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <figure>
+        <img src="figures/fig1-atlas-encounter.png" alt="Figure 1: Encounter Field Atlas" />
+        <figcaption>
+          <strong>Figure 1.</strong> Four-panel encounter field atlas for Earth–Moon at C_l2open (N
+          = 256²) rendered directly via <code>cli.mjs render</code>: outcome classification ℓ,
+          inertial energy exchange ΔE, Hessian signature of ΔE, and crossing-corrected FTLE σ.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="figures/fig2-atlas-extra.png" alt="Figure 2: Deflection and Kappa_E" />
+        <figcaption>
+          <strong>Figure 2.</strong> Local velocity-exchange operator effective deflection δ_eff
+          (from polar decomposition A = Q(δ_eff)S) alongside normalized energy sensitivity κ_E =
+          ||∇ΔE||² / tr(g_Φ).
+        </figcaption>
+      </figure>
+
+      <h2>
+        2. Suites S2 &amp; S4 — Neck-Transition Phase Diagram &amp; Operator-Flip Ablation (H1, H2)
+      </h2>
+      <figure>
+        <img src="figures/fig3-neck-phase.png" alt="Figure 3: Neck-Transition Phase Diagram" />
+        <figcaption>
+          <strong>Figure 3.</strong> Top: Manifold outcome fractions across 21 Jacobi levels
+          spanning C_L3 − 0.08 to C_L1 + 0.02 (Earth–Moon, N = 96²). Bottom: Orientation-reversing
+          fraction (det A ≤ 0) for the full operator A versus the ∂τ/∂v = 0 ablation (H2), overlaid
+          with patched-conic RMSE(ΔE).
+        </figcaption>
+      </figure>
+
+      <table>
+        <thead>
+          <tr>
+            <th>System (C_l2open, N = 192²)</th>
+            <th>Valid Exits</th>
+            <th>Spearman ρ_s (|ΔE|, σ_FTLE) [95% Block-Bootstrap CI]</th>
+            <th>Top-10% |ΔE| in Low-FTLE (&lt;p60)</th>
+            <th>90th-pct |ΔE|</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Earth–Moon</td>
+            <td>24806</td>
+            <td><code>-0.295</code> [-0.398, -0.175]</td>
+            <td><strong>16.8%</strong></td>
+            <td><code>0.6934</code></td>
+          </tr>
+          <tr>
+            <td>Sun–Jupiter</td>
+            <td>32644</td>
+            <td><code>-0.188</code> [-0.286, -0.081]</td>
+            <td><strong>12.7%</strong></td>
+            <td><code>0.2719</code></td>
+          </tr>
+          <tr>
+            <td>Sun–Earth</td>
+            <td>30818</td>
+            <td><code>-0.219</code> [-0.314, -0.129]</td>
+            <td><strong>23.0%</strong></td>
+            <td><code>0.0400</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <figure>
+        <img src="figures/fig4-h1-colocation.png" alt="Figure 4: H1 Energy vs FTLE Scatter" />
+        <figcaption>
+          <strong>Figure 4.</strong> Joint distribution of inertial energy exchange |ΔE| versus FTLE
+          sensitivity σ across Earth–Moon, Sun–Jupiter, and Sun–Earth (blue = direct exits, orange =
+          multi-pass exits). The green shaded region highlights high-gain, low-sensitivity slingshot
+          corridors (H1).
+        </figcaption>
+      </figure>
+
+      <h2>3. Suite S3 — Mass-Ratio Patched-Conic Scaling (H3) &amp; Convergence</h2>
+      <figure>
+        <img
+          src="figures/fig5-scaling-convergence.png"
+          alt="Figure 5: Patched-Conic Scaling and Horizon Convergence"
+        />
+        <figcaption>
+          <strong>Figure 5.</strong> Left: Log-log scaling of patched-conic RMSE(ΔE_CR3BP − ΔE_pc)
+          across 4+ orders of magnitude in μ ∈ [3×10⁻⁶, 5×10⁻²], comparing the high-energy power-law
+          regime (slope γ = 0.642, R² = 0.9996) against the neck-open regime. Right: Finite-horizon
+          T convergence of exit, multi-pass, and captured fractions.
+        </figcaption>
+      </figure>
+
+      <h2>4. Suite S5 — Powered Spaceship Burn-Manifold Leverage (H4)</h2>
+      <figure>
+        <img src="figures/fig6-ship-burn-atlas.png" alt="Figure 6: Powered Burn Manifold Atlas" />
+        <figcaption>
+          <strong>Figure 6.</strong> Powered burn manifold (t_burn, θ) for Earth–Moon
+          <code>p1cross</code> (|Δv| = 0.05, T = 15, N = 96²), showing outcome classification,
+          gravitational coast energy exchange ΔE_coast, and burn sensitivity FTLE σ.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img
+          src="figures/fig7-ship-pareto.png"
+          alt="Figure 7: Powered Burn Leverage and Pareto Frontier"
+        />
+        <figcaption>
+          <strong>Figure 7.</strong> Left: Peak gravitational leverage L_g = ΔE_coast / |Δv| versus
+          impulse magnitude |Δv| across three initial orbit presets. Right: Non-dominated (FTLE σ,
+          L_g) Pareto frontier on <code>p1cross</code> demonstrating high-leverage, low-sensitivity
+          maneuver windows.
+        </figcaption>
+      </figure>
+
+      <h2>5. Suite S6 — Numerical Robustness Probes</h2>
+      <figure>
+        <img src="figures/fig8-robustness.png" alt="Figure 8: Numerical Robustness" />
+        <figcaption>
+          <strong>Figure 8.</strong> Left: Direct-exit vs. multi-pass fraction sensitivity to outer
+          radius multiplier k_far ∈ {1.5, 2, 3, 5}. Right: Maximum Jacobi drift across Sundman
+          softening fractions ε₂ / min(ρ, r_H) ∈ {0, 0.05, 0.1, 0.2}, remaining below 10⁻⁹
+          throughout.
+        </figcaption>
+      </figure>
+
+      <div class="meta">
+        Generated by <code>node tools/run-research-agenda.mjs</code> · Core v3 · CLI v1.0.0 ·
+        2026-12-01T23:33:49.938Z · Raw dataset: <code>results/research-agenda/results.json</code>
+      </div>
     </div>
-    <div class="card">
-      <div class="k">H2 · Orientation Flip det(A) ≤ 0</div>
-      <div class="v">42.9% ∂τ/∂v share</div>
-      <div><span class="badge ok">CONFIRMED</span></div>
-      <p class="sub" style="margin:8px 0 0;font-size:12.5px">Mean flip fraction drops from 34.3% to 19.6% when ablating ∂τ/∂v.</p>
-    </div>
-    <div class="card">
-      <div class="k">H3 · Patched-Conic Scaling in μ</div>
-      <div class="v">γ = 0.642 (R²=0.9996)</div>
-      <div><span class="badge ok">CONFIRMED</span></div>
-      <p class="sub" style="margin:8px 0 0;font-size:12.5px">Clean power-law decay at high energy; sharp amplification across L₁/L₂ necks.</p>
-    </div>
-    <div class="card">
-      <div class="k">H4 · Burn-Manifold Leverage</div>
-      <div class="v">max L_g = 147.1×</div>
-      <div><span class="badge ok">CONFIRMED</span></div>
-      <p class="sub" style="margin:8px 0 0;font-size:12.5px">L_g ∝ |Δv|^(-0.98) (R²=0.985); 18 Pareto-optimal burns on p1cross.</p>
-    </div>
-  </div>
-
-  <h2>1. Suite S1 — Validation Benchmark &amp; High-Resolution Field Atlas</h2>
-  <table>
-    <thead><tr><th>System</th><th>Jacobi Preset</th><th>Exit Samples</th><th>Max Jacobi Drift</th><th>Max |ΔE − Δh|</th><th>DΦ vs. FD Rel Err</th><th>Status</th></tr></thead>
-    <tbody><tr>
-          <td>Earth–Moon</td><td><code>l2open</code></td>
-          <td>2754</td>
-          <td><code>2.27e-11</code></td>
-          <td><code>1.14e-11</code></td>
-          <td><code>1.07e-6</code></td>
-          <td><span class="ok-txt">PASS</span></td>
-        </tr><tr>
-          <td>Earth–Moon</td><td><code>l3open</code></td>
-          <td>3275</td>
-          <td><code>2.47e-11</code></td>
-          <td><code>1.23e-11</code></td>
-          <td><code>3.95e-7</code></td>
-          <td><span class="ok-txt">PASS</span></td>
-        </tr><tr>
-          <td>Sun–Jupiter</td><td><code>l2open</code></td>
-          <td>3619</td>
-          <td><code>4.03e-10</code></td>
-          <td><code>2.01e-10</code></td>
-          <td><code>6.62e-6</code></td>
-          <td><span class="ok-txt">PASS</span></td>
-        </tr><tr>
-          <td>Sun–Jupiter</td><td><code>l3open</code></td>
-          <td>4007</td>
-          <td><code>3.06e-10</code></td>
-          <td><code>1.53e-10</code></td>
-          <td><code>4.28e-7</code></td>
-          <td><span class="ok-txt">PASS</span></td>
-        </tr><tr>
-          <td>Sun–Earth</td><td><code>l2open</code></td>
-          <td>3420</td>
-          <td><code>1.49e-11</code></td>
-          <td><code>7.44e-12</code></td>
-          <td><code>1.19e-4</code></td>
-          <td><span class="ok-txt">PASS</span></td>
-        </tr><tr>
-          <td>Sun–Earth</td><td><code>l3open</code></td>
-          <td>4096</td>
-          <td><code>8.13e-12</code></td>
-          <td><code>4.06e-12</code></td>
-          <td><code>2.21e-7</code></td>
-          <td><span class="ok-txt">PASS</span></td>
-        </tr></tbody>
-  </table>
-
-  <figure>
-    <img src="figures/fig1-atlas-encounter.png" alt="Figure 1: Encounter Field Atlas"/>
-    <figcaption><strong>Figure 1.</strong> Four-panel encounter field atlas for Earth–Moon at C_l2open (N = 256²) rendered directly via <code>cli.mjs render</code>: outcome classification ℓ, inertial energy exchange ΔE, Hessian signature of ΔE, and crossing-corrected FTLE σ.</figcaption>
-  </figure>
-
-  <figure>
-    <img src="figures/fig2-atlas-extra.png" alt="Figure 2: Deflection and Kappa_E"/>
-    <figcaption><strong>Figure 2.</strong> Local velocity-exchange operator effective deflection δ_eff (from polar decomposition A = Q(δ_eff)S) alongside normalized energy sensitivity κ_E = ||∇ΔE||² / tr(g_Φ).</figcaption>
-  </figure>
-
-  <h2>2. Suites S2 &amp; S4 — Neck-Transition Phase Diagram &amp; Operator-Flip Ablation (H1, H2)</h2>
-  <figure>
-    <img src="figures/fig3-neck-phase.png" alt="Figure 3: Neck-Transition Phase Diagram"/>
-    <figcaption><strong>Figure 3.</strong> Top: Manifold outcome fractions across 21 Jacobi levels spanning C_L3 − 0.08 to C_L1 + 0.02 (Earth–Moon, N = 96²). Bottom: Orientation-reversing fraction (det A ≤ 0) for the full operator A versus the ∂τ/∂v = 0 ablation (H2), overlaid with patched-conic RMSE(ΔE).</figcaption>
-  </figure>
-
-  <table>
-    <thead><tr><th>System (C_l2open, N = 192²)</th><th>Valid Exits</th><th>Spearman ρ_s (|ΔE|, σ_FTLE) [95% Block-Bootstrap CI]</th><th>Top-10% |ΔE| in Low-FTLE (&lt;p60)</th><th>90th-pct |ΔE|</th></tr></thead>
-    <tbody><tr>
-      <td>Earth–Moon</td><td>24806</td>
-      <td><code>-0.295</code> [-0.398, -0.175]</td>
-      <td><strong>16.8%</strong></td>
-      <td><code>0.6934</code></td>
-    </tr><tr>
-      <td>Sun–Jupiter</td><td>32644</td>
-      <td><code>-0.188</code> [-0.286, -0.081]</td>
-      <td><strong>12.7%</strong></td>
-      <td><code>0.2719</code></td>
-    </tr><tr>
-      <td>Sun–Earth</td><td>30818</td>
-      <td><code>-0.219</code> [-0.314, -0.129]</td>
-      <td><strong>23.0%</strong></td>
-      <td><code>0.0400</code></td>
-    </tr></tbody>
-  </table>
-
-  <figure>
-    <img src="figures/fig4-h1-colocation.png" alt="Figure 4: H1 Energy vs FTLE Scatter"/>
-    <figcaption><strong>Figure 4.</strong> Joint distribution of inertial energy exchange |ΔE| versus FTLE sensitivity σ across Earth–Moon, Sun–Jupiter, and Sun–Earth (blue = direct exits, orange = multi-pass exits). The green shaded region highlights high-gain, low-sensitivity slingshot corridors (H1).</figcaption>
-  </figure>
-
-  <h2>3. Suite S3 — Mass-Ratio Patched-Conic Scaling (H3) &amp; Convergence</h2>
-  <figure>
-    <img src="figures/fig5-scaling-convergence.png" alt="Figure 5: Patched-Conic Scaling and Horizon Convergence"/>
-    <figcaption><strong>Figure 5.</strong> Left: Log-log scaling of patched-conic RMSE(ΔE_CR3BP − ΔE_pc) across 4+ orders of magnitude in μ ∈ [3×10⁻⁶, 5×10⁻²], comparing the high-energy power-law regime (slope γ = 0.642, R² = 0.9996) against the neck-open regime. Right: Finite-horizon T convergence of exit, multi-pass, and captured fractions.</figcaption>
-  </figure>
-
-  <h2>4. Suite S5 — Powered Spaceship Burn-Manifold Leverage (H4)</h2>
-  <figure>
-    <img src="figures/fig6-ship-burn-atlas.png" alt="Figure 6: Powered Burn Manifold Atlas"/>
-    <figcaption><strong>Figure 6.</strong> Powered burn manifold (t_burn, θ) for Earth–Moon <code>p1cross</code> (|Δv| = 0.05, T = 15, N = 96²), showing outcome classification, gravitational coast energy exchange ΔE_coast, and burn sensitivity FTLE σ.</figcaption>
-  </figure>
-
-  <figure>
-    <img src="figures/fig7-ship-pareto.png" alt="Figure 7: Powered Burn Leverage and Pareto Frontier"/>
-    <figcaption><strong>Figure 7.</strong> Left: Peak gravitational leverage L_g = ΔE_coast / |Δv| versus impulse magnitude |Δv| across three initial orbit presets. Right: Non-dominated (FTLE σ, L_g) Pareto frontier on <code>p1cross</code> demonstrating high-leverage, low-sensitivity maneuver windows.</figcaption>
-  </figure>
-
-  <h2>5. Suite S6 — Numerical Robustness Probes</h2>
-  <figure>
-    <img src="figures/fig8-robustness.png" alt="Figure 8: Numerical Robustness"/>
-    <figcaption><strong>Figure 8.</strong> Left: Direct-exit vs. multi-pass fraction sensitivity to outer radius multiplier k_far ∈ {1.5, 2, 3, 5}. Right: Maximum Jacobi drift across Sundman softening fractions ε₂ / min(ρ, r_H) ∈ {0, 0.05, 0.1, 0.2}, remaining below 10⁻⁹ throughout.</figcaption>
-  </figure>
-
-  <div class="meta">
-    Generated by <code>node tools/run-research-agenda.mjs</code> · Core v3 · CLI v1.0.0 · 2026-12-01T23:33:49.938Z · Raw dataset: <code>results/research-agenda/results.json</code>
-  </div>
-</div>
-</body>
+  </body>
 </html>

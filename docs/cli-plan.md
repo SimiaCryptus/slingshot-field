@@ -8,14 +8,14 @@ This document specifies an actionable, reproducible headless CLI and automation 
 
 ### 1.1 Browser Dependency Audit
 
-| Directory / File | Dependencies & Couplings | Node.js Native? |
-| :--- | :--- | :--- |
-| `src/core/*.js` (all 14 files) | Pure ES6 JS (`Float64Array`, `Float32Array`, `Uint8Array`, `Math.*`). Zero DOM, zero WebGL, zero `Math.random()`. | **Yes (100%)** |
-| `src/config/systems.js`, `defaults.js` | Pure ES6 constants. | **Yes (100%)** |
-| `src/render/colormaps.js` | Pure ES6 JS (`colorize()`, `ringColors()`, `SCALAR_LAYERS`), imports only `conventions.js` and `grid.js`. | **Yes (100%)** |
-| `src/compute/workerPool.js`, `encounterWorker.js` | Browser Web Worker API (`new Worker(..., {type:'module'})`, `navigator.hardwareConcurrency`, `self.onmessage`). | **No** (replace with `node:worker_threads`) |
+| Directory / File                                               | Dependencies & Couplings                                                                                                                             | Node.js Native?                                  |
+| :------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------- |
+| `src/core/*.js` (all 14 files)                                 | Pure ES6 JS (`Float64Array`, `Float32Array`, `Uint8Array`, `Math.*`). Zero DOM, zero WebGL, zero `Math.random()`.                                    | **Yes (100%)**                                   |
+| `src/config/systems.js`, `defaults.js`                         | Pure ES6 constants.                                                                                                                                  | **Yes (100%)**                                   |
+| `src/render/colormaps.js`                                      | Pure ES6 JS (`colorize()`, `ringColors()`, `SCALAR_LAYERS`), imports only `conventions.js` and `grid.js`.                                            | **Yes (100%)**                                   |
+| `src/compute/workerPool.js`, `encounterWorker.js`              | Browser Web Worker API (`new Worker(..., {type:'module'})`, `navigator.hardwareConcurrency`, `self.onmessage`).                                      | **No** (replace with `node:worker_threads`)      |
 | `src/render/renderer.js`, `physicalView.js`, `manifoldView.js` | Three.js (via CDN import map in `index.html`), WebGL2 (`THREE.WebGLRenderer`), `ResizeObserver`, `requestAnimationFrame`, `window.devicePixelRatio`. | **No** (requires headless Chromium / Playwright) |
-| `src/main.js`, `src/ui/*.js`, `index.html` | DOM (`document.getElementById`), `localStorage` (theme), `location.hash` / `history.replaceState` (full URL state persistence), `Blob` download. | **No** (requires Playwright) |
+| `src/main.js`, `src/ui/*.js`, `index.html`                     | DOM (`document.getElementById`), `localStorage` (theme), `location.hash` / `history.replaceState` (full URL state persistence), `Blob` download.     | **No** (requires Playwright)                     |
 
 ### 1.2 Recommended Strategy: Hybrid (Node.js Core Engine + Playwright Renderer/Verifier)
 
@@ -24,11 +24,11 @@ Because `src/core/` and `src/render/colormaps.js` are already 100% pure ES modul
 1. **Pure Node.js Engine (`tools/cli.mjs` + `node:worker_threads`)** for `run`, `sweep`, `trajectory`, and `verify` — directly importing `src/core/*` with multi-core parallelism and zero browser startup overhead.
 1. **Playwright Headless Browser (`tools/render.mjs`)** for `render` (capturing WebGL2 physical views, 3D potential relief, zero-velocity curves, quiver/streamline/glyph overlays) and `verify --parity` (comparing Node CLI outputs against the live browser app via `location.hash` state injection).
 
-| Strategy | Throughput | Refactoring Effort | GPU / WebGL Figures | UI Parity Risk |
-| :--- | :--- | :--- | :--- | :--- |
-| Pure Node.js | **Highest** (all CPU cores, ~0.1 s startup) | Very Low (`src/core/` already pure) | No (2-D PNGs via `colormaps.js` + `sharp`/`pngjs` only) | Low (same `src/core/` code) |
-| Playwright Only | Low–Medium (browser/IPC overhead per run) | Low (URL hash already supported) | **Full** (Three.js + 3D relief + overlays) | **Zero** |
-| **Hybrid (Recommended)** | **Highest** for sweeps; full WebGL for figures | **Low** (thin Node worker wrapper + optional `window.__SLINGSHOT_API__`) | **Full** | **Zero** (automated parity test) |
+| Strategy                 | Throughput                                     | Refactoring Effort                                                       | GPU / WebGL Figures                                     | UI Parity Risk                   |
+| :----------------------- | :--------------------------------------------- | :----------------------------------------------------------------------- | :------------------------------------------------------ | :------------------------------- |
+| Pure Node.js             | **Highest** (all CPU cores, ~0.1 s startup)    | Very Low (`src/core/` already pure)                                      | No (2-D PNGs via `colormaps.js` + `sharp`/`pngjs` only) | Low (same `src/core/` code)      |
+| Playwright Only          | Low–Medium (browser/IPC overhead per run)      | Low (URL hash already supported)                                         | **Full** (Three.js + 3D relief + overlays)              | **Zero**                         |
+| **Hybrid (Recommended)** | **Highest** for sweeps; full WebGL for figures | **Low** (thin Node worker wrapper + optional `window.__SLINGSHOT_API__`) | **Full**                                                | **Zero** (automated parity test) |
 
 ---
 
@@ -59,42 +59,42 @@ node tools/cli.mjs <subcommand> [options]
 # or: npm run cli -- <subcommand> [options]
 ```
 
-| Subcommand | Purpose | Runtime |
-| :--- | :--- | :--- |
-| `run` | Compute one $N\times N$ encounter or burn manifold grid, run `postprocess()`, emit `summary.json`, optional per-sample `grid.jsonl`/`.csv` or `.bin`, and `run-meta.json`. | Pure Node.js (`worker_threads`) |
-| `sweep` | Execute a parameter grid or Monte Carlo / Latin-hypercube batch across $(\mu, C, \rho/r_H, k_{\text{far}}, T, N, \text{mode}, \lvert\Delta v\rvert)$ with `--concurrency` and resumable JSONL output. | Pure Node.js (`worker_threads`) |
-| `trajectory` | Integrate single or listed $(\alpha, \beta)$ (or $(t_b, \theta)$) trajectories with `record: true`, emitting full time-series positions, velocities, $C(t)$, $E(t)$, $h(t)$, and patched-conic comparison. | Pure Node.js |
-| `render` | Render deterministic PNG snapshots: fast pure-Node 2-D manifold layers via `colormaps.js`, or full WebGL physical + manifold + 3-D relief views via Playwright (`--webgl`). | Node.js or Playwright |
-| `verify` | Run conservation & derivative checks (`\|ΔE - Δh\|`,`jacobiDrift`,`det(Φ)=1`,`DΦ` vs. central FD, `asym`of Hessian) and optional Node-vs-Playwright parity check (`--parity`). | Node.js (+ optional Playwright) |
+| Subcommand   | Purpose                                                                                                                                                                                                    | Runtime                         |
+| :----------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------ |
+| `run`        | Compute one $N\times N$ encounter or burn manifold grid, run `postprocess()`, emit `summary.json`, optional per-sample `grid.jsonl`/`.csv` or `.bin`, and `run-meta.json`.                                 | Pure Node.js (`worker_threads`) |
+| `sweep`      | Execute a parameter grid or Monte Carlo / Latin-hypercube batch across $(\mu, C, \rho/r_H, k_{\text{far}}, T, N, \text{mode}, \lvert\Delta v\rvert)$ with `--concurrency` and resumable JSONL output.      | Pure Node.js (`worker_threads`) |
+| `trajectory` | Integrate single or listed $(\alpha, \beta)$ (or $(t_b, \theta)$) trajectories with `record: true`, emitting full time-series positions, velocities, $C(t)$, $E(t)$, $h(t)$, and patched-conic comparison. | Pure Node.js                    |
+| `render`     | Render deterministic PNG snapshots: fast pure-Node 2-D manifold layers via `colormaps.js`, or full WebGL physical + manifold + 3-D relief views via Playwright (`--webgl`).                                | Node.js or Playwright           |
+| `verify`     | Run conservation & derivative checks (`\|ΔE - Δh\|`,`jacobiDrift`,`det(Φ)=1`,`DΦ` vs. central FD, `asym`of Hessian) and optional Node-vs-Playwright parity check (`--parity`).                             | Node.js (+ optional Playwright) |
 
 ### 3.2 Flag Reference Table
 
-| CLI Flag | Maps to Parameter (`docs/algorithm-and-math.md`) | Type / Values | Default |
-| :--- | :--- | :--- | :--- |
-| `--system` | `SYSTEMS[key]` (`earthMoon`, `sunJupiter`, `sunEarth`, `custom`) | string | `earthMoon` |
-| `--mu` | $\mu$ (`p.mu`) | float $\in (0, 0.5]$ | preset `mu` |
-| `--L`, `--R1`, `--R2`, `--GM` | $L, R_1, R_2, GM$ (physical km, $\text{km}^3/\text{s}^2$) | float | preset values |
-| `--mode` | `p.mode` (`encounter` \| `ship`) | string | `encounter` |
-| `--center` | `p.center` (`secondary` \| `primary` \| `barycentre`) | string | `secondary` |
-| `--rho-factor` | $\rho / r_H$ (`rhoFactor`) | float $> 0$ | `1` |
-| `--k-far` | $k_{\text{far}}$ (`kFar`) | float $> 1$ | `2` |
-| `--C` | Jacobi constant $C$ (`p.C`) | float or preset (`l1closed`, `l1open`, `l2open`, `l3open`) | `l1open` |
-| `--N` | Grid resolution $N$ (`p.N`, $\le 4096$) | int | `128` |
-| `--T` | Integration limit / coast horizon $T$ (`p.T`) | float $> 0$ | `20` |
-| `--rtol`, `--atol` | Integrator tolerances (`p.rtol`, `p.atol`) | float | `1e-11` |
-| `--max-steps` | `maxSteps` | int | `200000` |
-| `--sundman-e1`, `--sundman-e2-frac` | $\varepsilon_1$, $\varepsilon_2 / \min(\rho, r_H)$ | float $\ge 0$ | `0.01`, `0.1` |
-| `--ship-preset`, `--ship-s0` | `SHIP_PRESETS[key]` or `x,y,vx,vy` | string / 4 floats | `p2orbit` |
-| `--ship-dv`, `--ship-span` | $\lvert\Delta v\rvert$, $\text{span}$ (`p.ship.dv`, `p.ship.span`) | float | `0.05`, `6.2832` |
-| `--window` | Locked view `x0,x1,y0,y1` (`windowDomain`) | 4 floats | full domain |
-| `--config` | JSON config file for `run` or `sweep` | path | none |
-| `--seed` | PRNG seed (for Monte Carlo / LHS sweeps only) | uint32 | `42` |
-| `--concurrency` | Worker threads (`os.availableParallelism()`) | int | `cores - 1` |
-| `--out` | Output directory | path | `results/<run-id>` |
-| `--format` | Tabular format (`jsonl` \| `csv` \| `json` \| `bin`) | string | `jsonl` |
-| `--layers` | Comma-separated layers for `render` (e.g. `outcome,dE,ftle,sig`) | string | `dE` |
-| `--webgl`, `--headless` | Enable Playwright WebGL capture (default headless) | boolean | `false`, `true` |
-| `--timeout`, `--quiet` | Per-run timeout [s]; suppress progress bar | int / boolean | `600`, `false` |
+| CLI Flag                            | Maps to Parameter (`docs/algorithm-and-math.md`)                   | Type / Values                                              | Default            |
+| :---------------------------------- | :----------------------------------------------------------------- | :--------------------------------------------------------- | :----------------- |
+| `--system`                          | `SYSTEMS[key]` (`earthMoon`, `sunJupiter`, `sunEarth`, `custom`)   | string                                                     | `earthMoon`        |
+| `--mu`                              | $\mu$ (`p.mu`)                                                     | float $\in (0, 0.5]$                                       | preset `mu`        |
+| `--L`, `--R1`, `--R2`, `--GM`       | $L, R_1, R_2, GM$ (physical km, $\text{km}^3/\text{s}^2$)          | float                                                      | preset values      |
+| `--mode`                            | `p.mode` (`encounter` \| `ship`)                                   | string                                                     | `encounter`        |
+| `--center`                          | `p.center` (`secondary` \| `primary` \| `barycentre`)              | string                                                     | `secondary`        |
+| `--rho-factor`                      | $\rho / r_H$ (`rhoFactor`)                                         | float $> 0$                                                | `1`                |
+| `--k-far`                           | $k_{\text{far}}$ (`kFar`)                                          | float $> 1$                                                | `2`                |
+| `--C`                               | Jacobi constant $C$ (`p.C`)                                        | float or preset (`l1closed`, `l1open`, `l2open`, `l3open`) | `l1open`           |
+| `--N`                               | Grid resolution $N$ (`p.N`, $\le 4096$)                            | int                                                        | `128`              |
+| `--T`                               | Integration limit / coast horizon $T$ (`p.T`)                      | float $> 0$                                                | `20`               |
+| `--rtol`, `--atol`                  | Integrator tolerances (`p.rtol`, `p.atol`)                         | float                                                      | `1e-11`            |
+| `--max-steps`                       | `maxSteps`                                                         | int                                                        | `200000`           |
+| `--sundman-e1`, `--sundman-e2-frac` | $\varepsilon_1$, $\varepsilon_2 / \min(\rho, r_H)$                 | float $\ge 0$                                              | `0.01`, `0.1`      |
+| `--ship-preset`, `--ship-s0`        | `SHIP_PRESETS[key]` or `x,y,vx,vy`                                 | string / 4 floats                                          | `p2orbit`          |
+| `--ship-dv`, `--ship-span`          | $\lvert\Delta v\rvert$, $\text{span}$ (`p.ship.dv`, `p.ship.span`) | float                                                      | `0.05`, `6.2832`   |
+| `--window`                          | Locked view `x0,x1,y0,y1` (`windowDomain`)                         | 4 floats                                                   | full domain        |
+| `--config`                          | JSON config file for `run` or `sweep`                              | path                                                       | none               |
+| `--seed`                            | PRNG seed (for Monte Carlo / LHS sweeps only)                      | uint32                                                     | `42`               |
+| `--concurrency`                     | Worker threads (`os.availableParallelism()`)                       | int                                                        | `cores - 1`        |
+| `--out`                             | Output directory                                                   | path                                                       | `results/<run-id>` |
+| `--format`                          | Tabular format (`jsonl` \| `csv` \| `json` \| `bin`)               | string                                                     | `jsonl`            |
+| `--layers`                          | Comma-separated layers for `render` (e.g. `outcome,dE,ftle,sig`)   | string                                                     | `dE`               |
+| `--webgl`, `--headless`             | Enable Playwright WebGL capture (default headless)                 | boolean                                                    | `false`, `true`    |
+| `--timeout`, `--quiet`              | Per-run timeout [s]; suppress progress bar                         | int / boolean                                              | `600`, `false`     |
 
 ### 3.3 Example `sweep` Config Schema & Exit Codes
 
@@ -102,12 +102,24 @@ node tools/cli.mjs <subcommand> [options]
 {
   "experiment": "earth-moon-neck-sweep",
   "mode": "encounter",
-  "fixed": { "system": "earthMoon", "center": "secondary", "kFar": 2, "T": 20, "rtol": 1e-11, "N": 256 },
+  "fixed": {
+    "system": "earthMoon",
+    "center": "secondary",
+    "kFar": 2,
+    "T": 20,
+    "rtol": 1e-11,
+    "N": 256
+  },
   "grid": {
     "rhoFactor": [0.5, 1.0, 1.5],
-    "C": { "linspace": [3.05, 3.20, 31] }
+    "C": { "linspace": [3.05, 3.2, 31] }
   },
-  "outputs": { "summary": true, "gridBin": false, "patchedConicStats": true, "renderLayers": ["dE", "ftle"] }
+  "outputs": {
+    "summary": true,
+    "gridBin": false,
+    "patchedConicStats": true,
+    "renderLayers": ["dE", "ftle"]
+  }
 }
 ```
 

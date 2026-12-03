@@ -10,14 +10,14 @@ This project builds and visualizes a new family of fields for the circular restr
 fields describe gravity assists ("slingshots") as **velocity-dependent momentum exchange**. They live in the rotating
 (synodic) frame, where the two massive bodies sit fixed on one axis and the Lagrange points are easy to see.
 
-Standard CR3BP pictures show *where* a body can go:
+Standard CR3BP pictures show _where_ a body can go:
 
-* the effective potential,
-* zero-velocity curves,
-* invariant manifolds,
-* Poincaré sections.
+- the effective potential,
+- zero-velocity curves,
+- invariant manifolds,
+- Poincaré sections.
 
-Standard gravity-assist pictures show *how much velocity* a single flyby trades with a planet. This project puts the two
+Standard gravity-assist pictures show _how much velocity_ a single flyby trades with a planet. This project puts the two
 together. Over the space of possible encounters, it computes:
 
 1. the **momentum-exchange field** — the velocity change each encounter produces;
@@ -53,16 +53,16 @@ The rotating CR3BP frame is the right place to study this. The Galilean (linear)
 Two primaries of masses $m_1, m_2$ move on circular orbits about their common barycenter. The units are normalized as
 follows:
 
-* total mass: m1+m2=1;
-* primary separation: $1$;
-* gravitational constant: $G = 1$;
-* mean motion: $\omega = 1$, so the orbital period is $2\pi$;
-* mass parameter: $\mu = m_2/ (m_1+m_2) \in (0, \tfrac12]$.
+- total mass: m1+m2=1;
+- primary separation: $1$;
+- gravitational constant: $G = 1$;
+- mean motion: $\omega = 1$, so the orbital period is $2\pi$;
+- mass parameter: $\mu = m_2/ (m_1+m_2) \in (0, \tfrac12]$.
 
 Reference systems:
 
 | System      | $\mu$ (approx.) |
-|-------------|-----------------|
+| ----------- | --------------- |
 | Earth–Moon  | 1.215110-2      |
 | Sun–Jupiter | 9.538810-4      |
 | Sun–Earth   | 3.003510-6      |
@@ -102,9 +102,9 @@ C=2 (x,y)- (x2+y2).
 
 $C$ is conserved along every trajectory. For each value of $C$:
 
-* the **zero-velocity curves** $2\Omega (x,y) = C$ bound the allowed region;
-* the **Lagrange points** $L_1, \dots, L_5$ are the critical points of $\Omega$;
-* the Jacobi values $C_{L_i}$ at those points mark the topological transitions where the necks at $L_1, L_2, L_3$ open.
+- the **zero-velocity curves** $2\Omega (x,y) = C$ bound the allowed region;
+- the **Lagrange points** $L_1, \dots, L_5$ are the critical points of $\Omega$;
+- the Jacobi values $C_{L_i}$ at those points mark the topological transitions where the necks at $L_1, L_2, L_3$ open.
 
 This landscape is the **base layer** of every visualization in the project.
 ---
@@ -151,8 +151,8 @@ Because $\delta = \delta (b, |\mathbf u_{\text{in}}|)$, the true derivative of t
 
 $$ \frac{\partial \mathbf v_{\text{out}}}{\partial \mathbf v_{\text{in}}} = R (\delta) + R' (\delta)\,\mathbf u_{\text{in}}\; \frac{\partial\delta}{\partial u}\,\frac{\mathbf u_{\text{in}}^{\top}}{u}. $$
 
-* The first term is the **linear (Galilean + rotation) part**.
-* The second term is a rank-one correction. It is the **nonlinear part**, and all curvature of the energy field comes
+- The first term is the **linear (Galilean + rotation) part**.
+- The second term is a rank-one correction. It is the **nonlinear part**, and all curvature of the energy field comes
   from it.
 
 The project's operator field (§6.3) is the full-dynamics generalization of this Jacobian.
@@ -182,8 +182,8 @@ in={r2=, r2\<0},out={r2=, r2\>0}.
 
 On a fixed Jacobi level $C$, a point of $\Sigma_{\text{in}}$ is fixed by two angles:
 
-* \[0,2) — the position angle on the circle r2=, measured from the \+x axis;
-* $\beta \in (-\pi/2, \pi/2)$ — the angle between the rotating-frame velocity and the inward normal. Positive $\beta$
+- \[0,2) — the position angle on the circle r2=, measured from the \+x axis;
+- $\beta \in (-\pi/2, \pi/2)$ — the angle between the rotating-frame velocity and the inward normal. Positive $\beta$
   means a prograde offset.
 
 The speed is fixed by the Jacobi integral:
@@ -214,7 +214,7 @@ $$ \Phi_{\mu,C} : \mathcal M_{\mu,C} \to \Sigma_{\text{out}}, \qquad \xi \mapsto
 along with a **time of flight** $\tau (\xi)$ and an **outcome label** $\ell (\xi)$:
 
 | Label      | Meaning                                                              |
-|------------|----------------------------------------------------------------------|
+| ---------- | -------------------------------------------------------------------- |
 | exit       | crosses out normally                                                 |
 | collision  | $r_2 < R_{\text{body}}$ (physical radius of the secondary)           |
 | captured   | no exit before $T$ (temporary or permanent capture)                  |
@@ -259,8 +259,8 @@ $$ \boxed{\ \Delta E = \Delta h\ } $$
 
 Energy exchange and angular-momentum exchange are the same scalar field. The project uses this in two ways:
 
-* it computes E cheaply;
-* it uses $|\Delta E - \Delta h|$ as a built-in numerical error diagnostic.
+- it computes E cheaply;
+- it uses $|\Delta E - \Delta h|$ as a built-in numerical error diagnostic.
 
 A second energy is also computed: the Keplerian energy relative to the large primary,
 
@@ -280,9 +280,9 @@ It is extracted from the state-transition matrix (§8.2), with a correction for 
 
 In the patched-conic limit, $A$ reduces to the expression in §4.3. It splits into:
 
-* a **rotation part**: polar decomposition A=QS, with QSO (2) and the angle of Q acting as an *effective deflection
-  angle* eff ();
-* a **stretch part**: the symmetric factor $S$, whose eigenvalues measure anisotropic amplification.
+- a **rotation part**: polar decomposition A=QS, with QSO (2) and the angle of Q acting as an _effective deflection
+  angle_ eff ();
+- a **stretch part**: the symmetric factor $S$, whose eigenvalues measure anisotropic amplification.
 
 Together with the offset $\mathbf b (\xi) = \mathbf v_{I,\text{out}} - A\,\mathbf v_{I,\text{in}}$, this gives the
 **affine operator field** $(A, \mathbf b)$ over $\mathcal M_{\mu,C}$. It is the direct generalization of the slingshot
@@ -291,7 +291,7 @@ formula to full three-body dynamics.
 ### **6.4 Auxiliary scalar fields**
 
 | Field                | Definition                                                     |
-|----------------------|----------------------------------------------------------------|
+| -------------------- | -------------------------------------------------------------- |
 | time of flight       | ()                                                             |
 | periapsis distance   | r2,()                                                          |
 | effective deflection | eff()                                                          |
@@ -316,16 +316,16 @@ encounters**: maximal boost, maximal braking, and saddles between basins.
 
 Hij ()=2Eij.
 
-* $H$ is a symmetric bilinear form, but it is **indefinite** in general.
-* It is coordinate-invariant only at critical points of $\Delta E$. Away from them it is reported in the
+- $H$ is a symmetric bilinear form, but it is **indefinite** in general.
+- It is coordinate-invariant only at critical points of $\Delta E$. Away from them it is reported in the
   canonical $(\alpha, \beta)$ coordinates, or covariantly using the Levi-Civita connection of $g_\Phi$ (§7.3).
 
 It is visualized through:
 
-* H and \$\\operatorname{tr} H\$;
-* a **signature map** with three regions: $(+,+)$ for an energy well, $(-,-)$ for an energy ridge or peak, and $(+,-)$
+- H and \$\\operatorname{tr} H\$;
+- a **signature map** with three regions: $(+,+)$ for an energy well, $(-,-)$ for an energy ridge or peak, and $(+,-)$
   for an exchange saddle;
-* the principal curvature directions, drawn as line fields.
+- the principal curvature directions, drawn as line fields.
 
 ### **7.3 Sensitivity metric (true metric)**
 
@@ -339,19 +339,19 @@ nearby encounters end up**.
 
 Two derived quantities are produced:
 
-* **FTLE.** The largest eigenvalue gives a finite-time Lyapunov exponent
-*
-* ()=1 ()().
-* Its ridges approximate the stable and unstable manifolds of the Lyapunov orbits at L1 and L2. These manifolds are the
+- **FTLE.** The largest eigenvalue gives a finite-time Lyapunov exponent
+-
+- ()=1 ()().
+- Its ridges approximate the stable and unstable manifolds of the Lyapunov orbits at L1 and L2. These manifolds are the
   transport tubes.
-* **Energy-restricted metric.** This is the component of g along dE:
-* \$\$\\kappa\_E (\\xi) \= \\frac{|d\\Delta E|^2\_{g\_0}}{\\operatorname{tr} g\_\\Phi}.\$\$
-* It measures whether sensitivity is concentrated in the energy outcome or in the trajectory geometry.
+- **Energy-restricted metric.** This is the component of g along dE:
+- \$\$\\kappa\_E (\\xi) \= \\frac{|d\\Delta E|^2\_{g\_0}}{\\operatorname{tr} g\_\\Phi}.\$\$
+- It measures whether sensitivity is concentrated in the energy outcome or in the trajectory geometry.
 
 ### **7.4 Interpretation**
 
 | Object         | Question it answers                                         |
-|----------------|-------------------------------------------------------------|
+| -------------- | ----------------------------------------------------------- |
 | $\Delta E$     | How much energy does this encounter trade?                  |
 | $d\Delta E$    | Which way should the encounter be nudged for more?          |
 | $H$            | Is this a stable optimum, a saddle, or a ridge?             |
@@ -364,11 +364,11 @@ Two derived quantities are produced:
 
 ### **8.1 Inputs**
 
-* mass parameter $\mu$;
-* a set of Jacobi levels $\{C_k\}$. Defaults straddle $C_{L_1}, C_{L_2}, C_{L_3}$ so that each neck topology is sampled;
-* section radius and body radius Rbody;
-* grid resolution $N \times N$, plus optional adaptive refinement;
-* integration limit $T$ and tolerances.
+- mass parameter $\mu$;
+- a set of Jacobi levels $\{C_k\}$. Defaults straddle $C_{L_1}, C_{L_2}, C_{L_3}$ so that each neck topology is sampled;
+- section radius and body radius Rbody;
+- grid resolution $N \times N$, plus optional adaptive refinement;
+- integration limit $T$ and tolerances.
 
 ### **8.2 Per-sample procedure**
 
@@ -385,15 +385,15 @@ Two derived quantities are produced:
    \\Phi\_{\\text{STM}}\\,\\frac{\\partial \\mathbf s\_{\\text{in}}}{\\partial\\xi}.\$\$
 9. Here \=r2- and \$\\mathbf f\$ is the vector field at exit.
 10. **Compute fields.** Evaluate \$\\Delta\\mathbf v\$, E, h, \$\\Delta\\mathcal E\_1\$, A, \$\\mathbf b\$, , r2,, g, .
-7. **Store the outcome label.**
+11. **Store the outcome label.**
 
 ### **8.3 Second derivatives**
 
 The Hessian $H$ is computed in one of two ways:
 
-* **(a)** finite differences of the analytic gradient $d\Delta E = \nabla_{\mathbf s}\Delta E \cdot D\Phi$ on the grid,
+- **(a)** finite differences of the analytic gradient $d\Delta E = \nabla_{\mathbf s}\Delta E \cdot D\Phi$ on the grid,
   using centered differences masked at label boundaries; or
-* **(b)** second-order variational equations (state-transition tensors), for high-accuracy runs.
+- **(b)** second-order variational equations (state-transition tensors), for high-accuracy runs.
 
 Method (a) is the default. Method (b) is used for validation.
 
@@ -401,15 +401,15 @@ Method (a) is the default. Method (b) is used for validation.
 
 The fields have sharp structure near manifold intersections and label boundaries. Refinement proceeds as follows:
 
-* Subdivide cells where $|\Delta\ell| \ne 0$ across a cell, or where the FTLE $\sigma$ exceeds a threshold.
-* Repeat up to a configurable depth.
-* Store results in a quadtree over $\mathcal M_{\mu,C}$.
+- Subdivide cells where $|\Delta\ell| \ne 0$ across a cell, or where the FTLE $\sigma$ exceeds a threshold.
+- Repeat up to a configurable depth.
+- Store results in a quadtree over $\mathcal M_{\mu,C}$.
 
 ### **8.5 Performance**
 
-* Samples are independent, so the pipeline parallelizes trivially across CPU cores or GPU batches.
-* Target: a $512^2$ base grid per $(\mu, C)$ in minutes on a workstation.
-* Intermediate results are cached by (,C,,grid).
+- Samples are independent, so the pipeline parallelizes trivially across CPU cores or GPU batches.
+- Target: a $512^2$ base grid per $(\mu, C)$ in minutes on a workstation.
+- Intermediate results are cached by (,C,,grid).
 
 ---
 
@@ -419,28 +419,28 @@ The fields have sharp structure near manifold intersections and label boundaries
 
 Every view supports layers that can be toggled independently:
 
-| \# | Layer                                   | Space                             | Encoding                                                                              |
-|----|-----------------------------------------|-----------------------------------|---------------------------------------------------------------------------------------|
-| 0  | Effective potential $\Omega$            | physical $(x,y)$                  | contour lines                                                                         |
-| 1  | Zero-velocity curves at $C$             | physical                          | shaded forbidden region ($2\Omega < C$)                                               |
-| 2  | Lagrange points, primaries, Hill circle | physical                          | markers                                                                               |
-| 3  | Outcome partition $\ell$                | $\mathcal M_{\mu,C}$              | categorical color                                                                     |
-| 4  | E (= h)                                 | \$\\mathcal M\_{\\mu,C}\$         | diverging heatmap, zero-centered                                                      |
-| 5  | $\Delta\mathbf v$                       | $\mathcal M_{\mu,C}$ and physical | quiver, colored by $                                                                  |\Delta\mathbf v|$ |
-| 6  | $d\Delta E$                             | $\mathcal M_{\mu,C}$              | streamlines                                                                           |
-| 7  | Hessian signature, $\det H$             | $\mathcal M_{\mu,C}$              | 3-class map + intensity                                                               |
-| 8  | FTLE $\sigma$                           | $\mathcal M_{\mu,C}$              | grayscale ridges                                                                      |
-| 9  | Operator glyphs $(A, \mathbf b)$        | $\mathcal M_{\mu,C}$              | ellipses: image of the unit circle under $A$, rotation tick for $\delta_{\text{eff}}$ |
+| \#  | Layer                                   | Space                             | Encoding                                                                              |
+| --- | --------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------- |
+| 0   | Effective potential $\Omega$            | physical $(x,y)$                  | contour lines                                                                         |
+| 1   | Zero-velocity curves at $C$             | physical                          | shaded forbidden region ($2\Omega < C$)                                               |
+| 2   | Lagrange points, primaries, Hill circle | physical                          | markers                                                                               |
+| 3   | Outcome partition $\ell$                | $\mathcal M_{\mu,C}$              | categorical color                                                                     |
+| 4   | E (= h)                                 | \$\\mathcal M\_{\\mu,C}\$         | diverging heatmap, zero-centered                                                      |
+| 5   | $\Delta\mathbf v$                       | $\mathcal M_{\mu,C}$ and physical | quiver, colored by $                                                                  | \Delta\mathbf v | $   |
+| 6   | $d\Delta E$                             | $\mathcal M_{\mu,C}$              | streamlines                                                                           |
+| 7   | Hessian signature, $\det H$             | $\mathcal M_{\mu,C}$              | 3-class map + intensity                                                               |
+| 8   | FTLE $\sigma$                           | $\mathcal M_{\mu,C}$              | grayscale ridges                                                                      |
+| 9   | Operator glyphs $(A, \mathbf b)$        | $\mathcal M_{\mu,C}$              | ellipses: image of the unit circle under $A$, rotation tick for $\delta_{\text{eff}}$ |
 
 ### **9.2 Linked views**
 
-* **Left panel:** the physical rotating-frame plane, with layers 0–2 and the Hill circle. Encounter-manifold data are
+- **Left panel:** the physical rotating-frame plane, with layers 0–2 and the Hill circle. Encounter-manifold data are
   drawn back onto the circle at each sample's entry point $\alpha$, as a ring heatmap of $\Delta E$ averaged or
   extremized over $\beta$.
-* **Right panel:** the $(\alpha, \beta)$ encounter manifold with layers 3–9.
-* **Interaction:** clicking a point on the right draws its full trajectory on the left, together with incoming and
+- **Right panel:** the $(\alpha, \beta)$ encounter manifold with layers 3–9.
+- **Interaction:** clicking a point on the right draws its full trajectory on the left, together with incoming and
   outgoing inertial velocity vectors.
-* **Jacobi slider:** scrubbing $C$ animates the fields through the $L_1, L_2, L_3$ neck openings.
+- **Jacobi slider:** scrubbing $C$ animates the fields through the $L_1, L_2, L_3$ neck openings.
 
 ### **9.3 Standard figure set**
 
@@ -455,9 +455,9 @@ Every view supports layers that can be toggled independently:
 ## **10\. Validation**
 
 | Test                             | Criterion                                                                                                                                                |
-|----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Jacobi conservation              | $                                                                                                                                                        |C(t) - C(0)| < 10^{-10}$ along every trajectory |
-| Energy–angular-momentum identity | $                                                                                                                                                        |\Delta E - \Delta h| < 10^{-9}$ |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jacobi conservation              | $                                                                                                                                                        | C(t) - C(0)         | < 10^{-10}$ along every trajectory |
+| Energy–angular-momentum identity | $                                                                                                                                                        | \Delta E - \Delta h | < 10^{-9}$                         |
 | Patched-conic limit              | as 0 with 0 appropriately, \$\\Delta E \\to \\mathbf V\_P\\cdot\\Delta\\mathbf v\$ and eff(b,u) from §4.2                                                |
 | Symmetry                         | the CR3BP is invariant under $(x, y, t) \mapsto (x, -y, -t)$; the fields must show the matching reflection–time-reversal symmetry between entry and exit |
 | Derivative accuracy              | STM-based $D\Phi$ agrees with finite differences to $\mathcal O(h^2)$                                                                                    |
@@ -470,20 +470,20 @@ Every view supports layers that can be toggled independently:
 
 The project draws on, and must be positioned against, several established tools:
 
-* **Jacobi/zero-velocity analysis and invariant-manifold transport.** The base layer and the tube dynamics through $L_1$
+- **Jacobi/zero-velocity analysis and invariant-manifold transport.** The base layer and the tube dynamics through $L_1$
   and $L_2$.
-* **Lagrangian coherent structures / FTLE maps for the CR3BP.** Our sensitivity metric $g_\Phi$ contains this as its
+- **Lagrangian coherent structures / FTLE maps for the CR3BP.** Our sensitivity metric $g_\Phi$ contains this as its
   largest eigenvalue.
-* **Keplerian maps and flyby maps.** Energy-kick maps for repeated encounters, especially in the small-$\mu$ limit.
-* **Tisserand graphs.** Gravity-assist design in terms of the Tisserand parameter, a near-invariant related to $C$.
-* **Periapsis Poincaré maps.** Sections at close approach in the rotating frame.
+- **Keplerian maps and flyby maps.** Energy-kick maps for repeated encounters, especially in the small-$\mu$ limit.
+- **Tisserand graphs.** Gravity-assist design in terms of the Tisserand parameter, a near-invariant related to $C$.
+- **Periapsis Poincaré maps.** Sections at close approach in the rotating frame.
 
 **What this project adds** is the combination of four things in a single framework:
 
-* the explicit affine operator field $(A, \mathbf b)$;
-* the identity E=h as the organizing scalar;
-* the separation of the energy gradient, the indefinite energy curvature form, and the positive sensitivity metric;
-* a layered display of all of these over the Jacobi-reduced encounter manifold, together with the Lagrange-point
+- the explicit affine operator field $(A, \mathbf b)$;
+- the identity E=h as the organizing scalar;
+- the separation of the energy gradient, the indefinite energy curvature form, and the positive sensitivity metric;
+- a layered display of all of these over the Jacobi-reduced encounter manifold, together with the Lagrange-point
   geometry.
 
 The conversation that started this project suggested that no such combined plot exists. That claim is **plausible but
@@ -493,13 +493,13 @@ verified**. A structured literature review is a required early milestone, and th
 
 ## **12\. Extensions**
 
-* **Spatial CR3BP.** Add $(z, \dot z)$. The encounter manifold becomes four-dimensional per Jacobi level, so it is shown
+- **Spatial CR3BP.** Add $(z, \dot z)$. The encounter manifold becomes four-dimensional per Jacobi level, so it is shown
   as 2D slices or with dimensionality reduction.
-* **Elliptic restricted problem (ER3BP).** The Jacobi integral is lost. $\Delta E \ne \Delta h$ in general, and the gap
+- **Elliptic restricted problem (ER3BP).** The Jacobi integral is lost. $\Delta E \ne \Delta h$ in general, and the gap
   becomes a new field.
-* **Iterated exchange.** Compose $\Phi$ with the return map to study cumulative energy diffusion: multiple flybys,
+- **Iterated exchange.** Compose $\Phi$ with the return map to study cumulative energy diffusion: multiple flybys,
   resonance hopping.
-* **Information-geometric view.** Treat the encounter as a noisy channel with Gaussian uncertainty on $\xi$. The
+- **Information-geometric view.** Treat the encounter as a noisy channel with Gaussian uncertainty on $\xi$. The
   pulled-back covariance gives a Fisher-type metric that measures how much an outcome reveals about its initial
   conditions.
 
@@ -521,7 +521,7 @@ verified**. A structured literature review is a required early milestone, and th
 ## **14\. Deliverables and Milestones**
 
 | Milestone | Deliverable                                                                                |
-|-----------|--------------------------------------------------------------------------------------------|
+| --------- | ------------------------------------------------------------------------------------------ |
 | M0        | Literature review; finalize novelty statement                                              |
 | M1        | CR3BP integrator with STM, regularization, event detection; validation tests 1, 2, 6       |
 | M2        | Encounter-manifold sampler and outcome partition                                           |
@@ -535,7 +535,7 @@ verified**. A structured literature review is a required early milestone, and th
 ## **Appendix: Symbol Table**
 
 | Symbol                                   | Meaning                                                         |
-|------------------------------------------|-----------------------------------------------------------------|
+| ---------------------------------------- | --------------------------------------------------------------- |
 |                                          | mass parameter m2/(m1+m2)                                       |
 |                                          | effective potential in the rotating frame                       |
 | C                                        | Jacobi constant                                                 |

@@ -40,21 +40,12 @@
     "sundmanP2Frac": 0.1,
     "ablateDtau": false,
     "ship": {
-      "s0": [
-        0.7487474374143877,
-        0,
-        0,
-        0.37851754888869327
-      ],
+      "s0": [0.7487474374143877, 0, 0, 0.37851754888869327],
       "dv": 0.05,
       "span": 6.2832
     }
   },
-  "layers": [
-    "outcome",
-    "dE",
-    "ftle"
-  ],
+  "layers": ["outcome", "dE", "ftle"],
   "webgl": false,
   "written": [
     "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s5-ship-atlas/figures/manifold-outcome.png",

@@ -22,7 +22,7 @@ a two-body system such as Earth and Moon, or Sun and Jupiter.
 ### The three-body setting
 
 Imagine two large bodies, such as the Earth and the Moon, circling each other. A tiny third body, like a spacecraft,
-feels both of them but does not disturb them. This is the *circular restricted three-body problem*, a standard model in
+feels both of them but does not disturb them. This is the _circular restricted three-body problem_, a standard model in
 celestial mechanics and mission design.
 
 It is easiest to view from a frame that turns along with the two large bodies. In that frame:
@@ -33,8 +33,8 @@ It is easiest to view from a frame that turns along with the two large bodies. I
   body can reach and which are off limits. As the budget changes, narrow "necks" at the Lagrange points open and close,
   letting the body pass between regions.
 
-The usual pictures of this setting show *where* a body can go. The usual pictures of gravity assists show *how much
-speed* one flyby gains. This project joins the two.
+The usual pictures of this setting show _where_ a body can go. The usual pictures of gravity assists show _how much
+speed_ one flyby gains. This project joins the two.
 
 ### The key idea
 

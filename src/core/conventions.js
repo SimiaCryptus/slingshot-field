@@ -22,7 +22,12 @@
 export const CORE_VERSION = 3;
 
 export const LABEL = Object.freeze({
-    FORBIDDEN: 0, EXIT: 1, COLLISION: 2, CAPTURED: 3, MULTIPASS: 4, PENDING: 255,
+  FORBIDDEN: 0,
+  EXIT: 1,
+  COLLISION: 2,
+  CAPTURED: 3,
+  MULTIPASS: 4,
+  PENDING: 255,
 });
 
 export const hillRadius = (mu) => Math.cbrt(mu / 3);
@@ -30,7 +35,7 @@ export const isExitLabel = (l) => l === LABEL.EXIT || l === LABEL.MULTIPASS;
 
 /** Centre of the encounter circle: x-position cx and the mass m attracting at that centre (for patched conics). */
 export function centerOf(center, mu) {
-    if (center === 'primary') return {cx: -mu, m: 1 - mu};
-    if (center === 'barycentre') return {cx: 0, m: 1};
-    return {cx: 1 - mu, m: mu};
+  if (center === 'primary') return { cx: -mu, m: 1 - mu };
+  if (center === 'barycentre') return { cx: 0, m: 1 };
+  return { cx: 1 - mu, m: mu };
 }

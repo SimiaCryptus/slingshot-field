@@ -6,16 +6,31 @@
  * Rbody (normalized secondary radius) is kept for backward compatibility.
  */
 export const SYSTEMS = {
-    earthMoon: {
-        name: 'Earth–Moon', mu: 1.215058e-2, L: 384400, R1: 6371.0, R2: 1737.4,
-        GM: 403503.24, Rbody: 1737.4 / 384400,
-    },
-    sunJupiter: {
-        name: 'Sun–Jupiter', mu: 9.53688e-4, L: 778.479e6, R1: 695700, R2: 71492,
-        GM: 1.32839126552e11, Rbody: 71492 / 778.479e6,
-    },
-    sunEarth: {
-        name: 'Sun–Earth', mu: 3.003489e-6, L: 1.495978707e8, R1: 695700, R2: 6371.0,
-        GM: 1.327128386184e11, Rbody: 6371.0 / 1.495978707e8,
-    },
+  earthMoon: {
+    name: 'Earth–Moon',
+    mu: 1.215058e-2,
+    L: 384400,
+    R1: 6371.0,
+    R2: 1737.4,
+    GM: 403503.24,
+    Rbody: 1737.4 / 384400,
+  },
+  sunJupiter: {
+    name: 'Sun–Jupiter',
+    mu: 9.53688e-4,
+    L: 778.479e6,
+    R1: 695700,
+    R2: 71492,
+    GM: 1.32839126552e11,
+    Rbody: 71492 / 778.479e6,
+  },
+  sunEarth: {
+    name: 'Sun–Earth',
+    mu: 3.003489e-6,
+    L: 1.495978707e8,
+    R1: 695700,
+    R2: 6371.0,
+    GM: 1.327128386184e11,
+    Rbody: 6371.0 / 1.495978707e8,
+  },
 };
