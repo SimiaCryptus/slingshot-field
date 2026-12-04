@@ -1,0 +1,24 @@
+1
+00:00:04,192 --> 00:00:11,732
+The Jacobi constant acts as an energy budget in the rotating three-body frame, controlling which regions a spacecraft can reach.
+
+2
+00:00:12,192 --> 00:00:19,707
+When the L1 neck is closed, the zero-velocity curve seals off the Moon, trapping trajectories inside its Hill sphere.
+
+3
+00:00:20,490 --> 00:00:28,235
+Lowering C to open L1 opens a gateway toward Earth, immediately reshaping the encounter manifold with new escape corridors.
+
+4
+00:00:28,983 --> 00:00:35,938
+Opening L2 adds an outer gateway past the Moon, enabling long-range slingshots into the exterior realm.
+
+5
+00:00:36,707 --> 00:00:44,587
+Switching the preset to Sun-Jupiter scales the mass ratio and Hill sphere down, revealing tighter, sharper gravity-assist bands.
+
+6
+00:00:45,379 --> 00:00:52,289
+Compare any two-body system from Earth-Moon to Sun-Earth, or enter custom mass ratios and physical units directly.
+

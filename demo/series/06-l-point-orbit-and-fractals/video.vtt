@@ -1,0 +1,34 @@
+WEBVTT
+
+1
+00:00:03.929 --> 00:00:15.819
+In the Earth-Moon rotating frame, gravity and centrifugal force form an effective potential landscape: deep wells around Earth and the Moon, and mountain-pass saddles at the Lagrange points L1 and L2.
+
+2
+00:00:16.282 --> 00:00:29.462
+In Spaceship mode, we begin on a normal circular orbit around Earth. Each pixel of the burn manifold is one rocket impulse: horizontal is when along the orbit you fire, and vertical is your thrust angle.
+
+3
+00:00:50.095 --> 00:00:59.535
+Switch the layer to closest approach to L1. Dark purple ribbons reveal the narrow gateway burns that ride the stable manifold straight up toward the L1 mountain pass.
+
+4
+00:01:00.440 --> 00:01:12.225
+Click Navigate to execute that transfer burn. Climbing against gravity slows the ship as it approaches L1, but a saddle balances on a knife edge, so without a second burn it falls right back out.
+
+5
+00:01:13.102 --> 00:01:27.327
+Now click a retrograde braking burn on approach and Navigate again. Shedding just enough energy raises the Jacobi constant right up to the L1 threshold, pinching the zero-velocity neck and trapping the ship in a looping orbit inside the L1 gateway.
+
+6
+00:01:37.229 --> 00:01:50.179
+Switch to the finite-time Lyapunov exponent to see how gravity builds fractals. Near the L1 saddle, neighboring trajectories are stretched apart exponentially, then folded back by Earth and Moon gravity.
+
+7
+00:01:50.941 --> 00:02:02.646
+Zoom into a chaotic ridge and click Refine view. The bright separatrices split into finer nested filaments, a Cantor-like fractal boundary where a microscopic change in burn angle decides your fate.
+
+8
+00:02:13.666 --> 00:02:27.921
+Pure gravity conserves phase-space volume, so it has no true attractors. Instead, trajectories funnel along stable manifolds and linger in temporary L-point loops before escaping, acting as sticky pseudoattractors.
+

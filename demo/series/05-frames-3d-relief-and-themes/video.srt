@@ -1,0 +1,24 @@
+1
+00:00:04,350 --> 00:00:12,280
+Slingshot Field lets you switch viewpoints between the rotating frame, the non-rotating inertial frame, and a 3D gravity-well relief.
+
+2
+00:00:12,739 --> 00:00:20,654
+Select a slingshot trajectory and enable the inertial frame to see how the Moon's orbital motion bends and accelerates the path in space.
+
+3
+00:00:21,366 --> 00:00:32,841
+Returning to the rotating frame, toggle 3D relief to elevate the effective potential into a terrain of hilltops at L4 and L5, saddles at L1 through L3, and deep gravity wells.
+
+4
+00:00:33,603 --> 00:00:41,698
+Drag directly on the physical canvas to orbit the 3D surface and inspect the trajectory draped across the potential landscape.
+
+5
+00:00:42,857 --> 00:00:50,992
+Finally, switch between built-in themes like Midnight and Sepia; both the floating panels and the WebGL colormaps update live.
+
+6
+00:00:52,696 --> 00:00:57,516
+Explore the full three-body momentum-exchange landscape right in your browser.
+

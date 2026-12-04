@@ -148,8 +148,21 @@ export class ManifoldView extends OrthoView {
       h = d.y1 - d.y0;
     this.cx = (d.x0 + d.x1) / 2;
     this.cy = (d.y0 + d.y1) / 2;
-    this.hh = Math.max(h / 2, w / 2 / this.aspect) * 1.06;
+    this.hh = Math.max(h / 2, w / 2 / this.aspect) * 1.015;
     this.userMoved = false;
+    this.updateCam();
+  }
+
+  /** Fit the camera tightly to a world sub-rectangle { x0, x1, y0, y1 }. */
+  fitBounds(b, pad = 1.03) {
+    if (!b) return this.fit();
+    const w = b.x1 - b.x0,
+      h = b.y1 - b.y0;
+    if (!(w > 0 && h > 0)) return this.fit();
+    this.cx = (b.x0 + b.x1) / 2;
+    this.cy = (b.y0 + b.y1) / 2;
+    this.hh = Math.max(h / 2, w / 2 / this.aspect) * pad;
+    this.userMoved = true;
     this.updateCam();
   }
   /** The domain plus a small margin; zooming out stops a little beyond the full-map fit. */

@@ -1,0 +1,28 @@
+1
+00:00:03,942 --> 00:00:14,322
+Beyond energy exchange, Slingshot Field computes analytic derivatives alongside every trajectory to visualize chaos, curvature, and velocity operators.
+
+2
+00:00:14,783 --> 00:00:22,478
+The Outcome layer classifies every approach as a clean exit, multi-pass bounce, capture, collision, or forbidden state.
+
+3
+00:00:23,132 --> 00:00:31,247
+Switching to the finite-time Lyapunov exponent highlights razor-thin chaotic ridges where tiny nudges drastically alter the flyby.
+
+4
+00:00:31,874 --> 00:00:37,629
+The Hessian signature layer reveals peaks, valleys, and saddles of the energy-gain landscape.
+
+5
+00:00:38,257 --> 00:00:46,642
+Back on Delta E, enable velocity-change arrows, energy-gradient streamlines, and linearized operator glyphs directly over the sheet.
+
+6
+00:00:47,283 --> 00:00:55,228
+Click Refine to triple the grid resolution progressively, reusing already computed samples while sharpening fine chaotic filaments.
+
+7
+00:00:55,846 --> 00:01:01,841
+Export any map as a PNG or download the raw binary grid for offline scientific analysis.
+

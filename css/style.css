@@ -137,7 +137,7 @@ main {
 }
 
 .panel.collapsed > .body {
-  display: none;
+  display: none !important;
 }
 
 .panel.collapsed > header {

@@ -1,7 +1,7 @@
 import { SYSTEMS } from './config/systems.js';
 import { DEFAULTS } from './config/defaults.js';
 import { lagrangePoints } from './core/lagrange.js';
-import { centerOf, CORE_VERSION, hillRadius, isExitLabel } from './core/conventions.js';
+import { centerOf, CORE_VERSION, hillRadius, isExitLabel, LABEL } from './core/conventions.js';
 import {
   coordAt,
   createGrid,
@@ -299,6 +299,121 @@ function resetShipState() {
   S.shipHist = [];
 }
 
+/** Compute world bounding box of non-forbidden, non-pending samples in a grid. */
+function computeActiveBounds(grid) {
+  const dom = grid?.dom ?? man.dom;
+  if (!dom) return null;
+  const domW = dom.x1 - dom.x0;
+  const domH = dom.y1 - dom.y0;
+  if (!grid || !grid.label) {
+    return { x0: dom.x0, x1: dom.x1, y0: dom.y0, y1: dom.y1, fillX: 1, fillY: 1, aspect: domW / domH };
+  }
+  const N = grid.N;
+  const lbl = grid.label;
+  let minI = N, maxI = -1, minJ = N, maxJ = -1;
+  for (let j = 0; j < N; j++) {
+    const row = j * N;
+    for (let i = 0; i < N; i++) {
+      const l = lbl[row + i];
+      if (l !== LABEL.FORBIDDEN && l !== LABEL.PENDING) {
+        if (i < minI) minI = i;
+        if (i > maxI) maxI = i;
+        if (j < minJ) minJ = j;
+        if (j > maxJ) maxJ = j;
+      }
+    }
+  }
+  if (maxI < minI || maxJ < minJ) {
+    return { x0: dom.x0, x1: dom.x1, y0: dom.y0, y1: dom.y1, fillX: 1, fillY: 1, aspect: domW / domH };
+  }
+  const dx = domW / N;
+  const dy = domH / N;
+  const x0 = Math.max(dom.x0, dom.x0 + minI * dx);
+  const x1 = Math.min(dom.x1, dom.x0 + (maxI + 1) * dx);
+  const y0 = Math.max(dom.y0, dom.y0 + minJ * dy);
+  const y1 = Math.min(dom.y1, dom.y0 + (maxJ + 1) * dy);
+  const w = Math.max(dx, x1 - x0);
+  const h = Math.max(dy, y1 - y0);
+  return { x0, x1, y0, y1, fillX: w / domW, fillY: h / domH, aspect: w / h };
+}
+
+/** Expose domain, active-data, and viewport aspect ratios as data-* attributes on #p-manifold and #mview. */
+function syncManifoldMetrics() {
+  const panel = $('p-manifold');
+  const canvas = $('mview');
+  const dom = man.dom;
+  if (!panel || !canvas || !dom) return;
+  const domW = dom.x1 - dom.x0;
+  const domH = dom.y1 - dom.y0;
+  const domAspect = domW / domH;
+  const active = computeActiveBounds(S.grid);
+  const activeAspect = active ? active.aspect : domAspect;
+  const fillX = active ? active.fillX : 1;
+  const fillY = active ? active.fillY : 1;
+  const plotAspect = fillX < 0.75 ? activeAspect : domAspect;
+  const vb = man.viewBounds();
+  const vpW = canvas.clientWidth || 1;
+  const vpH = canvas.clientHeight || 1;
+  const attrs = {
+    'data-domain-aspect': domAspect.toFixed(4),
+    'data-active-aspect': activeAspect.toFixed(4),
+    'data-plot-aspect': plotAspect.toFixed(4),
+    'data-active-fill-x': fillX.toFixed(4),
+    'data-active-fill-y': fillY.toFixed(4),
+    'data-view-aspect': (vpW / vpH).toFixed(4),
+    'data-domain-bounds': `${dom.x0},${dom.x1},${dom.y0},${dom.y1}`,
+    'data-active-bounds': active ? `${active.x0},${active.x1},${active.y0},${active.y1}` : `${dom.x0},${dom.x1},${dom.y0},${dom.y1}`,
+    'data-view-bounds': `${vb.x0},${vb.x1},${vb.y0},${vb.y1}`,
+  };
+  for (const [k, v] of Object.entries(attrs)) {
+    panel.setAttribute(k, v);
+    canvas.setAttribute(k, v);
+  }
+}
+
+/** Resize #p-manifold so its plot viewport matches the aspect ratio of dom cleanly. */
+function fitManifoldPanel(dom) {
+  const panel = $('p-manifold');
+  if (!panel || panel.classList.contains('collapsed') || !dom) return;
+  const vp = panel.querySelector('.viewport');
+  if (!vp) return;
+  const domW = dom.x1 - dom.x0;
+  const domH = dom.y1 - dom.y0;
+  if (!(domW > 0 && domH > 0)) return;
+  const domAspect = domW / domH;
+  const MARGIN = 8;
+  const maxW = Math.max(320, Math.floor(window.innerWidth * 0.48));
+  const maxH = Math.max(260, window.innerHeight - 2 * MARGIN);
+  const borderX = panel.offsetWidth - vp.clientWidth;
+  let targetW = Math.min(domAspect >= 1.5 ? 640 : 540, maxW);
+  panel.style.width = `${targetW}px`;
+  // Re-measure chrome height after setting width (toolbar wrapping depends on width).
+  const chromeH = Math.max(0, panel.offsetHeight - vp.clientHeight);
+  let vpW = Math.max(120, targetW - borderX);
+  let vpH = Math.round(vpW / domAspect);
+  if (vpH + chromeH > maxH) {
+    vpH = Math.max(160, maxH - chromeH);
+    vpW = Math.round(vpH * domAspect);
+    targetW = Math.min(maxW, vpW + borderX);
+    panel.style.width = `${targetW}px`;
+  }
+  const finalChromeH = Math.max(0, panel.offsetHeight - vp.clientHeight);
+  const finalH = Math.min(maxH, Math.round((targetW - borderX) / domAspect) + finalChromeH);
+  panel.style.height = `${finalH}px`;
+  // Keep right-docked cleanly inside the viewport.
+  const rightEdge = panel.offsetLeft + panel.offsetWidth;
+  if (rightEdge > window.innerWidth - MARGIN || panel.dataset.dock === 'right') {
+    panel.style.left = `${Math.max(MARGIN, window.innerWidth - panel.offsetWidth - MARGIN)}px`;
+  }
+  if (panel.offsetTop + panel.offsetHeight > window.innerHeight - MARGIN) {
+    panel.style.top = `${Math.max(MARGIN, window.innerHeight - panel.offsetHeight - MARGIN)}px`;
+  }
+  RM.resize();
+  man.fit();
+  syncManifoldMetrics();
+  RM.request();
+}
+
 /** Show/hide mode-specific UI and switch the manifold domain. */
 function syncMode() {
   const ship = isShip(),
@@ -312,6 +427,7 @@ function syncMode() {
     man.setDomain(dom);
     if (phys.p) phys.setRing(null, 0, false);
   }
+  fitManifoldPanel(dom);
   const ttl = document.querySelector('#p-manifold .ttl');
   if (ttl) ttl.textContent = ship ? 'Burn manifold (t along path, θ)' : 'Encounter manifold (α, β)';
   if (!ship) {
@@ -583,6 +699,7 @@ function refresh() {
     S.view
   );
   phys.setRing(isShip() ? null : ringColors(g, $('ringReduce').value), g.N, $('showRing').checked);
+  syncManifoldMetrics();
   request();
 }
 
@@ -1585,8 +1702,7 @@ $('fitSec').onclick = () => {
   scheduleHash();
 };
 $('fitMan').onclick = () => {
-  man.fit();
-  RM.request();
+  fitManifoldPanel(man.dom);
 };
 
 function savePng(R, canvas, name) {
@@ -1642,6 +1758,19 @@ window.__SLINGSHOT_API__ = {
   getParams: () => params(),
   isBusy: () => S.busy,
   pickAt: (a, b) => pickAt(a, b),
+  getManifoldBounds: () => man.viewBounds(),
+  fitManifoldBounds: (b, pad = 1.03) => {
+    RM.resize();
+    if (b) man.fitBounds(b, pad);
+    else man.fit();
+    syncManifoldMetrics();
+    RM.request();
+  },
+  syncManifoldMetrics: () => {
+    RM.resize();
+    syncManifoldMetrics();
+    RM.request();
+  },
   setScalar: (key) => {
     if (!SCALAR_LAYERS[key]) return;
     $('scalar').value = key;
