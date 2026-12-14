@@ -1,0 +1,80 @@
+{
+  "projectName": "Slingshot Field",
+  "tagline": "Interactive gravity-assist manifolds, Jacobi gateways, and three-body mission planning.",
+  "repoUrl": "math.cognotik.com/experiments/slingshot-field/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#0a0c12",
+    "surface": "#131620",
+    "brand": "#68b0f8",
+    "accent": "#ecc95a",
+    "text": "#f0f4fa",
+    "textMuted": "#9db0b8"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Math",
+    "title": "Slingshot Field",
+    "subtitle": "Interactive gravity-assist manifolds, Jacobi gateways, and three-body orbital dynamics.",
+    "badges": ["CR3BP", "WebGL / 3D Relief", "Spaceship Planner"]
+  },
+  "outro": {
+    "durationSec": 3.6,
+    "heading": "Explore Slingshot Field",
+    "subtitle": "Interactive three-body orbital mechanics — free in your browser.",
+    "url": "math.cognotik.com/experiments/slingshot-field/",
+    "cta": "Launch Experiment"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2,
+    "cuePadStartSec": 0.2,
+    "cuePadEndSec": 0.45
+  },
+  "clips": [
+    {
+      "slug": "01-encounter-overview",
+      "label": "Gravity-Assist Encounter Manifold",
+      "startCue": 1,
+      "endCue": 1
+    },
+    {
+      "slug": "02-jacobi-and-systems",
+      "label": "Jacobi Constant & L1 Gateways",
+      "startCue": 3,
+      "endCue": 3
+    },
+    {
+      "slug": "03-manifold-layers-and-refinement",
+      "label": "Chaos & Lyapunov Ridges",
+      "startCue": 3,
+      "endCue": 3
+    },
+    {
+      "slug": "04-spaceship-navigation",
+      "label": "Spaceship Burn Planning",
+      "startCue": 5,
+      "endCue": 5
+    },
+    {
+      "slug": "05-frames-3d-relief-and-themes",
+      "label": "3D Potential Relief & Saddles",
+      "startCue": 3,
+      "endCue": 3
+    },
+    {
+      "slug": "06-l-point-orbit-and-fractals",
+      "label": "Fractal Separatrices & Refinement",
+      "startCue": 7,
+      "endCue": 7
+    }
+  ]
+}

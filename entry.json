@@ -6,5 +6,7 @@
   "href": "index.html",
   "readme": "README.md",
   "section": "featured",
-  "icon": "SF"
+  "icon": "SF",
+  "demo": "demo/series/index.html",
+  "video": "demo/demo.mp4"
 }
