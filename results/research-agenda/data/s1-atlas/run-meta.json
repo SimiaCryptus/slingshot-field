@@ -43,11 +43,11 @@
   "layers": ["outcome", "dE", "sig", "ftle", "deltaEff", "kappaE"],
   "webgl": false,
   "written": [
-    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s1-atlas/figures/manifold-outcome.png",
-    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s1-atlas/figures/manifold-dE.png",
-    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s1-atlas/figures/manifold-sig.png",
-    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s1-atlas/figures/manifold-ftle.png",
-    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s1-atlas/figures/manifold-deltaEff.png",
-    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s1-atlas/figures/manifold-kappaE.png"
+    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s1-atlas/figures/manifold-outcome.webp",
+    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s1-atlas/figures/manifold-dE.webp",
+    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s1-atlas/figures/manifold-sig.webp",
+    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s1-atlas/figures/manifold-ftle.webp",
+    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s1-atlas/figures/manifold-deltaEff.webp",
+    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s1-atlas/figures/manifold-kappaE.webp"
   ]
 }

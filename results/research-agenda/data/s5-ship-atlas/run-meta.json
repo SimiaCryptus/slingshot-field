@@ -48,8 +48,8 @@
   "layers": ["outcome", "dE", "ftle"],
   "webgl": false,
   "written": [
-    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s5-ship-atlas/figures/manifold-outcome.png",
-    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s5-ship-atlas/figures/manifold-dE.png",
-    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s5-ship-atlas/figures/manifold-ftle.png"
+    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s5-ship-atlas/figures/manifold-outcome.webp",
+    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s5-ship-atlas/figures/manifold-dE.webp",
+    "/home/andrew/code/Math/experiments/slingshot-field/results/research-agenda/data/s5-ship-atlas/figures/manifold-ftle.webp"
   ]
 }

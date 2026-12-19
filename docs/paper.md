@@ -146,11 +146,11 @@ Jacobi drift and the energy–angular-momentum identity hold to $10^{-12}\text{�
 
 Figure 1 displays the four primary diagnostic fields for Earth–Moon at $C_{\text{l2open}} = 3.09215$ ($N = 256^2$, rendered directly via `cli.mjs render`), and Figure 2 pairs the local velocity-operator deflection $\delta_{\text{eff}}$ with normalized energy sensitivity $\kappa_E$.
 
-![Figure 1: Encounter Field Atlas](../results/research-agenda/figures/fig1-atlas-encounter.png)
+![Figure 1: Encounter Field Atlas](../results/research-agenda/figures/fig1-atlas-encounter.webp)
 
 _Figure 1: Four-panel encounter field atlas for Earth–Moon at $C_{\text{l2open}}$ ($N = 256^2$): outcome classification $\ell$ (gray = direct exit, orange = multi-pass, red = collision), inertial energy exchange $\Delta E = \Delta h$, Hessian signature of $\Delta E$ (blue = min, red = max, green = saddle), and crossing-corrected FTLE $\sigma$._
 
-![Figure 2: Velocity-Operator Deflection and Normalized Energy Sensitivity](../results/research-agenda/figures/fig2-atlas-extra.png)
+![Figure 2: Velocity-Operator Deflection and Normalized Energy Sensitivity](../results/research-agenda/figures/fig2-atlas-extra.webp)
 
 _Figure 2: Local velocity-exchange operator effective deflection $\delta_{\text{eff}}$ from polar decomposition $A = Q(\delta_{\text{eff}})S$ (left) alongside normalized energy sensitivity $\kappa_E = \|\nabla_\xi\Delta E\|^2 / \operatorname{tr}(g_\Phi)$ (right) for Earth–Moon at $C_{\text{l2open}}$ ($N = 256^2$)._
 
@@ -162,7 +162,7 @@ The atlas immediately reveals the geometric organization of three-body slingshot
 
 Sweeping 21 Jacobi levels across $C \in [C_{L_3} - 0.08,\, C_{L_1} + 0.02]$ ($[2.9321, 3.2083]$) in the Earth–Moon system maps the full phase transition across the $L_3$, $L_2$, and $L_1$ Hill necks (Figure 3).
 
-![Figure 3: Neck-Transition Phase Diagram and Operator-Flip Ablation](../results/research-agenda/figures/fig3-neck-phase.png)
+![Figure 3: Neck-Transition Phase Diagram and Operator-Flip Ablation](../results/research-agenda/figures/fig3-neck-phase.webp)
 
 _Figure 3: Top: Manifold outcome fractions across 21 Jacobi levels spanning $C_{L_3} - 0.08$ to $C_{L_1} + 0.02$ (Earth–Moon, $N = 96^2$). Bottom: Orientation-reversing fraction ($\det A \le 0$) for the full operator $A$ versus the $\partial\tau/\partial\mathbf{v} = 0$ ablation (Suite S4, H2), overlaid with patched-conic $\operatorname{RMSE}(\Delta E)$._
 
@@ -198,7 +198,7 @@ To test **H1**, we computed $N = 192^2$ `float64` encounter grids at $C_{\text{l
 | **Sun–Jupiter** | 32,644 (26,419) | **`-0.188`** `[-0.286, -0.081]` | **12.7%** | `0.2719` | `1.604` |
 | **Sun–Earth** | 30,818 (25,494) | **`-0.219`** `[-0.314, -0.129]` | **23.0%** | `0.0400` | `1.813` |
 
-![Figure 4: Joint Energy Exchange vs. FTLE Sensitivity](../results/research-agenda/figures/fig4-h1-colocation.png)
+![Figure 4: Joint Energy Exchange vs. FTLE Sensitivity](../results/research-agenda/figures/fig4-h1-colocation.webp)
 
 _Figure 4: Joint distribution of inertial energy exchange $|\Delta E|$ versus crossing-corrected FTLE $\sigma$ across Earth–Moon, Sun–Jupiter, and Sun–Earth at $C_{\text{l2open}}$ ($N = 192^2$; blue = direct exits, orange = multi-pass exits). The green shaded region highlights high-gain, low-sensitivity slingshot corridors ($|\Delta E| \ge \text{p90}$, $\sigma \le \text{p60}$)._
 
@@ -220,7 +220,7 @@ Suite S3 sweeps mass ratio $\mu$ over more than four orders of magnitude, $\mu \
 |    `1.22e-2`     |                  `1.39e-1`                  |        `10.49%`        |                 `2.45e-1`                 |       `46.96%`       |        **$1.8\times$**        |
 |    `5.00e-2`     |                  `3.25e-1`                  |        `13.46%`        |                 `4.27e-1`                 |       `42.56%`       |        **$1.3\times$**        |
 
-![Figure 5: Patched-Conic Scaling in Mass Ratio and Horizon/Grid Convergence](../results/research-agenda/figures/fig5-scaling-convergence.png)
+![Figure 5: Patched-Conic Scaling in Mass Ratio and Horizon/Grid Convergence](../results/research-agenda/figures/fig5-scaling-convergence.webp)
 
 _Figure 5: Left: Log–log scaling of patched-conic $\operatorname{RMSE}(\Delta E_{\text{CR3BP}} - \Delta E_{\text{pc}})$ across $\mu \in [3\times 10^{-6}, 5\times 10^{-2}]$, comparing the high-energy power-law regime ($\gamma = 0.642, R^2 = 0.9996$) against the neck-open regime. Right: Finite-horizon $T \in \{10, 20, 40, 80\}$ convergence of exit, multi-pass, and captured fractions (Earth–Moon, $C_{\text{l2open}}$, $N = 96^2$)._
 
@@ -236,7 +236,7 @@ closely tracking the theoretical Hill-limit scaling $\Delta E \sim \mu^{2/3} \ap
 
 Suite S5 maps the powered burn manifold $(t_b, \theta)$ in Earth–Moon across three initial orbit presets—`p2orbit` (circular orbit about $P_2$ at $0.4\,r_H$), `p1cross` ($P_1$ orbit grazing the Hill sphere at $r = 1 - 1.5\,r_H$), and `p1outer` ($P_1$ orbit just outside $P_2$ at $r = 1 + 1.5\,r_H$)—for $|\Delta v| \in \{0.005, 0.01, 0.02, 0.05, 0.1\}$ ($T = 15$).
 
-![Figure 6: Powered Spaceship Burn-Manifold Atlas](../results/research-agenda/figures/fig6-ship-burn-atlas.png)
+![Figure 6: Powered Spaceship Burn-Manifold Atlas](../results/research-agenda/figures/fig6-ship-burn-atlas.webp)
 
 _Figure 6: Powered burn manifold $(t_b/\text{span}, \theta)$ for Earth–Moon `p1cross` ($|\Delta v| = 0.05$, $T = 15$, $N = 96^2$), showing coast outcome (orange = Hill-sphere pass, red = collision), gravitational coast energy exchange $\Delta E_{\text{coast}}$, and burn sensitivity FTLE $\sigma$._
 
@@ -248,7 +248,7 @@ _Figure 6: Powered burn manifold $(t_b/\text{span}, \theta)$ for Earth–Moon `p
 |        `0.050`         |       `27.40×` (`0.4964`)       |       `16.66×` (`0.4840`)       |       `10.77×` (`0.2770`)       |
 |        `0.100`         |       `12.54×` (`0.5103`)       |       `7.46×` (`0.4984`)        |       `6.08×` (`0.3347`)        |
 
-![Figure 7: Powered Burn Leverage Scaling and Pareto Frontier](../results/research-agenda/figures/fig7-ship-pareto.png)
+![Figure 7: Powered Burn Leverage Scaling and Pareto Frontier](../results/research-agenda/figures/fig7-ship-pareto.webp)
 
 _Figure 7: Left: Peak gravitational leverage $L_g = \Delta E_{\text{coast}}/|\Delta v|$ versus impulse magnitude $|\Delta v|$ across `p2orbit`, `p1cross`, and `p1outer`. Right: Non-dominated $(\sigma_{\text{FTLE}}, L_g)$ Pareto frontier on `p1cross` ($|\Delta v| = 0.05$, 18 Pareto-optimal burns)._
 
@@ -262,7 +262,7 @@ reaching **$147.1\times$** on `p1cross` and **$216.7\times$** on `p2orbit` at $|
 
 Suite S6 verifies that our phase-diagram and operator diagnostics are insensitive to the outer escape cutoff $k_{\text{far}}$ and Sundman regularization softening $\varepsilon_2$ (Earth–Moon, $C_{\text{l2open}}$, $N = 96^2$, $T = 25$):
 
-![Figure 8: Numerical Robustness Probes](../results/research-agenda/figures/fig8-robustness.png)
+![Figure 8: Numerical Robustness Probes](../results/research-agenda/figures/fig8-robustness.webp)
 
 _Figure 8: Left: Direct-exit and multi-pass fractions across outer radius multiplier $k_{\text{far}} \in \{1.5, 2, 3, 5\}$. Right: Maximum Jacobi drift across Sundman softening fractions $\varepsilon_2 / \min(\rho, r_H) \in \{0, 0.05, 0.1, 0.2\}$._
 
@@ -301,7 +301,7 @@ node experiments/slingshot-field/tools/run-research-agenda.mjs
 
 - **Interactive HTML Report:** [results/research-agenda/report.html](../results/research-agenda/report.html)
 - **Machine-Readable Results:** [results/research-agenda/results.json](../results/research-agenda/results.json)
-- **Rendered Figures (8 PNGs):** `results/research-agenda/figures/fig1-atlas-encounter.png` through `fig8-robustness.png`
+- **Rendered Figures (8 PNGs):** `results/research-agenda/figures/fig1-atlas-encounter.webp` through `fig8-robustness.webp`
 - **Sweep & Atlas Artifacts:** `results/research-agenda/data/`
 
 ---
