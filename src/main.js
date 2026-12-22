@@ -89,7 +89,9 @@ const request = () => {
   RP.request();
   RM.request();
 };
-const pool = new WorkerPool(new URL('./compute/encounterWorker.js', import.meta.url));
+const pool = new WorkerPool(new URL('../dist/encounterWorker.js', import.meta.url), undefined, {
+  type: 'classic',
+});
 const cache = new Map();
 // ---- theme
 /** Palette key → CSS custom property (css/app-tokens.css). */

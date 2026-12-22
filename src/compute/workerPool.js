@@ -1,16 +1,28 @@
-/** Fixed pool of module workers. Bumping the generation drops stale results. */
+/** Fixed pool of workers (lazily spawned on first submit). Bumping the generation drops stale results. */
 export class WorkerPool {
-  constructor(url, n = Math.max(1, (navigator.hardwareConcurrency || 4) - 1)) {
+  constructor(
+    url,
+    n = Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 4) - 1)),
+    workerOptions = { type: 'module' }
+  ) {
+    this.url = url;
+    this.poolSize = Math.max(1, n);
+    this.workerOptions = workerOptions;
     this.gen = 0;
     this.queue = [];
     this.busy = new Set();
     this.resolve = null;
-    this.workers = Array.from({ length: n }, () => {
-      const w = new Worker(url, { type: 'module' });
+    this.workers = [];
+  }
+
+  _ensureWorkers(needed) {
+    const target = Math.min(this.poolSize, Math.max(1, needed));
+    while (this.workers.length < target) {
+      const w = new Worker(this.url, this.workerOptions);
       w.onmessage = (e) => this._done(w, e.data);
       w.onerror = (e) => console.error('worker error', e);
-      return w;
-    });
+      this.workers.push(w);
+    }
   }
 
   submit(jobs, onResult) {
@@ -26,6 +38,7 @@ export class WorkerPool {
         res(true);
         return;
       }
+      this._ensureWorkers(jobs.length);
       for (const w of this.workers) if (!this.busy.has(w)) this._next(w);
     });
   }
