@@ -2,38 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="color-scheme" content="dark light" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#12151f" />
+    <meta name="color-scheme" content="dark light" />
     <title>Momentum-Exchange Fields — CR3BP</title>
     <link rel="icon" type="image/png" href="../../icon.png" />
     <link rel="apple-touch-icon" href="../../icon.png" />
-    <script>
-      // Restore the theme before first paint. Theme ids come from css/themes.js (validated again by
-      // src/ui/theme.js); the scheme ('dark' | 'light') is stored alongside so no import is needed here.
-      (function () {
-        var r = document.documentElement,
-          t = null,
-          s = null;
-        try {
-          t = localStorage.getItem('slingshot-field.theme');
-          s = localStorage.getItem('slingshot-field.theme.scheme');
-        } catch (e) {
-          /* storage unavailable */
-        }
-        if (t && t !== 'system' && (s === 'dark' || s === 'light')) {
-          r.dataset.theme = t;
-          r.dataset.scheme = s;
-        } else {
-          r.dataset.scheme =
-            window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches
-              ? 'light'
-              : 'dark';
-        }
-      })();
-    </script>
-    <link href="css/themes.css" rel="stylesheet" />
-    <link href="css/app-tokens.css" rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/themes.css" />
+    <link rel="stylesheet" href="../../css/experiment-ui.css" />
+    <link rel="stylesheet" href="css/app-tokens.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="../../js/theme.js"></script>
     <script type="importmap">
       {
         "imports": {
@@ -72,388 +51,903 @@
   }
   </script>
   <!-- manifest:seo:end -->
-</head>
+  </head>
   <body>
-    <main>
-      <canvas id="view"></canvas>
-      <div class="cap left" id="physCap">
-        rotating frame (x, y) about the barycentre — hover for readout · drag to pan · wheel to zoom
-      </div>
-    </main>
+    <div class="exp-app" id="app" data-dock="float" data-experiment="slingshot-field">
+      <!-- 1. Full-viewport interactive stage -->
+      <main class="exp-stage" id="stage">
+        <canvas
+          class="exp-canvas"
+          id="view"
+          aria-label="Interactive CR3BP rotating-frame physical view"
+        ></canvas>
+        <div class="exp-stage-hint cap left" id="physCap">
+          rotating frame (x, y) about the barycentre — hover for readout · drag to pan · wheel to zoom
+        </div>
+      </main>
 
-    <div
-      class="panel"
-      data-collapsed="true"
-      data-title="System"
-      data-width="270"
-      id="p-system"
-      data-help="Circular restricted three-body problem: primaries P1 (mass 1−μ) and P2 (mass μ) move on circular orbits; everything is shown in the frame co-rotating with them. Units: separation = 1, angular rate = 1, total mass = 1."
-    >
-      <label
-        data-tip="Primary/secondary pair. Fills in μ, the separation and the radii below. Editing any of those switches to 'Custom'."
-        >Preset
-        <select id="system"></select
-      ></label>
-      <label data-tip="Mass ratio μ = m₂/(m₁+m₂), in (0, 0.5]."
-        >μ <input id="mu" min="0" max="0.5" step="any" type="number"
-      /></label>
-      <label
-        data-tip="Separation of the primaries in km. Only used to normalize the physical radii."
-        >L [km] <input id="Lkm" min="0" step="any" type="number"
-      /></label>
-      <label
-        data-tip="Physical radius of the primary P1 in km. Trajectories reaching it are labelled 'collision'."
-        >R₁ [km] <input id="R1km" min="0" step="any" type="number"
-      /></label>
-      <label
-        data-tip="Physical radius of the secondary P2 in km. Trajectories reaching it are labelled 'collision'."
-        >R₂ [km] <input id="R2km" min="0" step="any" type="number"
-      /></label>
-      <label
-        data-tip="Gravitational parameter G(m₁+m₂) of the pair in km³/s². With L it fixes the physical units: time unit √(L³/GM) (the primaries' period is 2π of these), velocity unit L·n."
-        >GM [km³/s²] <input id="GMkm" min="0" step="any" type="number"
-      /></label>
-    </div>
+      <!-- 2. Minimal floating HUD bar -->
+      <header class="exp-hud" role="banner">
+        <div class="exp-hud-group">
+          <a class="exp-hud-btn" href="../../index.html" aria-label="Back to Math Explorations">
+            ←
+          </a>
+          <span class="exp-hud-title">Slingshot Field</span>
+          <button
+            class="exp-hud-btn exp-btn-primary"
+            id="run"
+            type="button"
+            data-tip="Integrate the whole grid at the start resolution. Results are cached per parameter set."
+            aria-label="Compute manifold grid"
+          >
+            ▶ <span class="exp-hide-mobile">Compute</span>
+          </button>
+          <button
+            class="exp-hud-btn"
+            id="cancel"
+            type="button"
+            data-tip="Abort the running computation or refinement."
+            aria-label="Cancel running computation"
+          >
+            ⏹ <span class="exp-hide-mobile">Cancel</span>
+          </button>
+          <button
+            class="exp-hud-btn"
+            id="btn-manifold"
+            type="button"
+            aria-expanded="false"
+            aria-controls="p-manifold"
+            data-tip="Toggle the live interactive (α, β) encounter / burn manifold plot window."
+            aria-label="Toggle manifold plot window"
+          >
+            ◫ <span class="exp-hide-mobile">Manifold</span>
+          </button>
+        </div>
 
-    <div
-      class="panel"
-      data-title="Initial conditions"
-      data-width="270"
-      id="p-initial"
-      data-help="Where the map's initial states come from. Encounter field: entry states on the circle Σ at Jacobi level C. Spaceship: instantaneous burns along your current trajectory (C is then fixed by the ship's state)."
-    >
-      <label
-        data-tip="Encounter field: the (α, β) map of entry states on Σ. Spaceship: you are a test particle on an orbit; the map shows the outcome of a burn at each point (time along path) and direction."
-        >Mode
-        <select id="mode">
-          <option value="encounter">Encounter field</option>
-          <option value="ship">Spaceship</option>
-        </select></label
-      >
-      <div class="row">
-        <button
-          id="toShip"
-          data-tip="Switch to spaceship mode using the selected entry state on Σ as the ship's current state."
-        >
-          Fly selected entry as ship
-        </button>
-      </div>
+        <div class="exp-hud-group">
+          <div class="exp-telemetry" id="telemetry" aria-live="off">idle</div>
+          <button
+            class="exp-hud-btn exp-settings-btn"
+            id="btn-settings"
+            type="button"
+            aria-expanded="false"
+            aria-controls="settings-popup"
+            aria-haspopup="dialog"
+            aria-label="Toggle settings"
+          >
+            ⚙ <span class="exp-hide-mobile">Settings</span>
+          </button>
+        </div>
+      </header>
 
-      <div class="sep">Encounter circle Σ</div>
-      <label
-        data-tip="Centre of the encounter circle Σ on which entry states are seeded and exits are recorded. In spaceship mode the circle defines what counts as an encounter."
-        >Σ centre
-        <select id="center">
-          <option value="secondary">P2 (secondary)</option>
-          <option value="primary">P1 (primary)</option>
-          <option value="barycentre">barycentre</option>
-        </select></label
-      >
-      <label data-tip="Encounter radius ρ as a multiple of the Hill radius r_H = (μ/3)^(1/3) of P2."
-        >ρ / r<sub>H</sub> <input id="rhoFactor" min="0.1" step="0.1" type="number" value="1"
-      /></label>
-      <label
-        data-tip="Outer radius ρ_far = k_far·ρ. An encounter counts as finished when the trajectory reaches ρ_far; dipping back inside ρ before that counts as an additional pass."
-        >k<sub>far</sub> <input id="kFar" min="1.1" step="0.5" type="number" value="2"
-      /></label>
+      <!-- 3. Docked splitter -->
       <div
-        class="info"
-        id="muInfo"
-        data-tip="r_H: Hill radius of P2. ρ: radius of the encounter circle Σ. R₁, R₂: physical radii in units of the primaries' separation."
+        class="exp-splitter"
+        id="settings-splitter"
+        role="separator"
+        aria-orientation="vertical"
+        hidden
       ></div>
 
-      <div class="sep">Jacobi level C</div>
-      <input
-        id="C"
-        step="0.00001"
-        type="range"
-        data-tip="Drag to preview the zero-velocity curve live in the physical view; releasing the slider recomputes the field. (Fixed by the ship's state in spaceship mode.)"
-      />
-      <input
-        id="Cnum"
-        step="0.0001"
-        type="number"
-        data-tip="Exact Jacobi constant. Edit and press Enter (or leave the field) to recompute."
-      />
-      <label
-        >Presets
-        <select id="Cpreset">
-          <option value="">Jacobi presets…</option>
-          <option value="l1closed">L1 closed</option>
-          <option value="l1open">L1 open</option>
-          <option value="l2open">L2 open</option>
-          <option value="l3open">L3 open</option>
-        </select></label
-      >
+      <!-- 4. Centralized Settings Popup -->
       <div
-        class="info"
-        id="Cticks"
-        data-tip="Critical Jacobi values at the Lagrange points. When C drops below C_Li, the zero-velocity curve opens at Li and trajectories can pass through that neck."
-      ></div>
+        class="exp-settings-popup"
+        id="settings-popup"
+        role="dialog"
+        aria-label="Slingshot Field settings"
+        aria-modal="false"
+        hidden
+      >
+        <div class="exp-sheet-handle exp-only-mobile" aria-hidden="true"></div>
+
+        <div class="exp-popup-header" id="settings-drag-handle">
+          <h1 class="exp-popup-title">⚙ Settings</h1>
+          <div class="exp-popup-actions">
+            <button
+              class="exp-hud-btn exp-dock-btn exp-hide-mobile"
+              id="btn-dock"
+              type="button"
+              title="Dock to right side"
+              aria-label="Dock or undock settings panel"
+            >
+              ◧
+            </button>
+            <button
+              class="exp-hud-btn exp-close-btn"
+              id="btn-close-settings"
+              type="button"
+              aria-label="Close settings"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="exp-settings-search">
+          <input
+            class="exp-input"
+            id="settings-filter"
+            type="search"
+            placeholder="Filter settings…"
+            aria-label="Filter settings"
+          />
+        </div>
+
+        <!-- Level 1: Tabs -->
+        <div class="exp-tab-list" role="tablist" aria-label="Settings categories">
+          <button
+            class="exp-tab"
+            role="tab"
+            id="tab-system"
+            aria-selected="true"
+            aria-controls="panel-system"
+            type="button"
+          >
+            System
+          </button>
+          <button
+            class="exp-tab"
+            role="tab"
+            id="tab-field"
+            aria-selected="false"
+            aria-controls="panel-field"
+            type="button"
+          >
+            Field
+          </button>
+          <button
+            class="exp-tab"
+            role="tab"
+            id="tab-vis"
+            aria-selected="false"
+            aria-controls="panel-vis"
+            type="button"
+          >
+            Visuals
+          </button>
+          <button
+            class="exp-tab"
+            role="tab"
+            id="tab-analysis"
+            aria-selected="false"
+            aria-controls="panel-analysis"
+            type="button"
+          >
+            Analysis
+          </button>
+          <button
+            class="exp-tab"
+            role="tab"
+            id="tab-about"
+            aria-selected="false"
+            aria-controls="panel-about"
+            type="button"
+          >
+            About
+          </button>
+        </div>
+
+        <!-- Level 2: Collapsible sections inside each tab -->
+        <div class="exp-popup-body">
+          <!-- Tab 1: System / Orbit -->
+          <section
+            class="exp-tab-panel"
+            role="tabpanel"
+            id="panel-system"
+            aria-labelledby="tab-system"
+          >
+            <details class="exp-section" id="p-system" data-section-id="system" open>
+              <summary class="exp-section-summary">Primary–Secondary Pair</summary>
+              <div class="exp-section-body">
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Primary/secondary pair. Fills in μ, the separation and the radii below. Editing any of those switches to 'Custom'."
+                  >
+                    Preset
+                  </span>
+                  <select class="exp-select" id="system"></select>
+                </label>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Mass ratio μ = m₂/(m₁+m₂), in (0, 0.5]."
+                  >
+                    μ
+                  </span>
+                  <input class="exp-input" id="mu" min="0" max="0.5" step="any" type="number" />
+                </label>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Separation of the primaries in km. Only used to normalize the physical radii."
+                  >
+                    L [km]
+                  </span>
+                  <input class="exp-input" id="Lkm" min="0" step="any" type="number" />
+                </label>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Physical radius of the primary P1 in km. Trajectories reaching it are labelled 'collision'."
+                  >
+                    R₁ [km]
+                  </span>
+                  <input class="exp-input" id="R1km" min="0" step="any" type="number" />
+                </label>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Physical radius of the secondary P2 in km. Trajectories reaching it are labelled 'collision'."
+                  >
+                    R₂ [km]
+                  </span>
+                  <input class="exp-input" id="R2km" min="0" step="any" type="number" />
+                </label>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Gravitational parameter G(m₁+m₂) of the pair in km³/s². With L it fixes the physical units: time unit √(L³/GM) (the primaries' period is 2π of these), velocity unit L·n."
+                  >
+                    GM [km³/s²]
+                  </span>
+                  <input class="exp-input" id="GMkm" min="0" step="any" type="number" />
+                </label>
+              </div>
+            </details>
+
+            <details class="exp-section" data-section-id="favorites">
+              <summary class="exp-section-summary">★ Favorites</summary>
+              <div class="exp-section-body" id="exp-favorites-mount"></div>
+            </details>
+
+            <details class="exp-section" id="p-initial" data-section-id="initial" open>
+              <summary class="exp-section-summary">Mode &amp; Jacobi Level C</summary>
+              <div class="exp-section-body">
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Encounter field: the (α, β) map of entry states on Σ. Spaceship: you are a test particle on an orbit; the map shows the outcome of a burn at each point (time along path) and direction."
+                  >
+                    Mode
+                  </span>
+                  <select class="exp-select" id="mode">
+                    <option value="encounter">Encounter field</option>
+                    <option value="ship">Spaceship</option>
+                  </select>
+                </label>
+                <button
+                  class="exp-btn"
+                  id="toShip"
+                  type="button"
+                  data-tip="Switch to spaceship mode using the selected entry state on Σ as the ship's current state."
+                >
+                  Fly selected entry as ship
+                </button>
+                <div class="sf-jacobi-row exp-field">
+                  <div class="sf-jacobi-exact" style="width: 100%">
+                    <span
+                      class="exp-field-label"
+                      data-tip="Exact Jacobi constant. Edit and press Enter (or leave the field) to recompute."
+                    >
+                      Jacobi C
+                    </span>
+                    <input
+                      class="exp-input"
+                      id="Cnum"
+                      step="0.0001"
+                      type="number"
+                      aria-label="Exact Jacobi constant"
+                    />
+                  </div>
+                  <input
+                    id="C"
+                    step="0.00001"
+                    type="range"
+                    aria-label="Jacobi level C slider"
+                    data-tip="Drag to preview the zero-velocity curve live in the physical view; releasing the slider recomputes the field. (Fixed by the ship's state in spaceship mode.)"
+                  />
+                </div>
+                <label class="exp-field">
+                  <span class="exp-field-label">Jacobi presets</span>
+                  <select class="exp-select" id="Cpreset">
+                    <option value="">Jacobi presets…</option>
+                    <option value="l1closed">L1 closed</option>
+                    <option value="l1open">L1 open</option>
+                    <option value="l2open">L2 open</option>
+                    <option value="l3open">L3 open</option>
+                  </select>
+                </label>
+                <div
+                  class="info"
+                  id="Cticks"
+                  data-tip="Critical Jacobi values at the Lagrange points. When C drops below C_Li, the zero-velocity curve opens at Li and trajectories can pass through that neck."
+                ></div>
+              </div>
+            </details>
+
+            <details class="exp-section" data-section-id="encounter-circle">
+              <summary class="exp-section-summary">Encounter Circle Σ</summary>
+              <div class="exp-section-body">
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Centre of the encounter circle Σ on which entry states are seeded and exits are recorded. In spaceship mode the circle defines what counts as an encounter."
+                  >
+                    Σ centre
+                  </span>
+                  <select class="exp-select" id="center">
+                    <option value="secondary">P2 (secondary)</option>
+                    <option value="primary">P1 (primary)</option>
+                    <option value="barycentre">barycentre</option>
+                  </select>
+                </label>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Encounter radius ρ as a multiple of the Hill radius r_H = (μ/3)^(1/3) of P2."
+                  >
+                    ρ / r<sub>H</sub>
+                  </span>
+                  <input
+                    class="exp-input"
+                    id="rhoFactor"
+                    min="0.1"
+                    step="0.1"
+                    type="number"
+                    value="1"
+                  />
+                </label>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Outer radius ρ_far = k_far·ρ. An encounter counts as finished when the trajectory reaches ρ_far; dipping back inside ρ before that counts as an additional pass."
+                  >
+                    k<sub>far</sub>
+                  </span>
+                  <input
+                    class="exp-input"
+                    id="kFar"
+                    min="1.1"
+                    step="0.5"
+                    type="number"
+                    value="2"
+                  />
+                </label>
+                <div
+                  class="info"
+                  id="muInfo"
+                  data-tip="r_H: Hill radius of P2. ρ: radius of the encounter circle Σ. R₁, R₂: physical radii in units of the primaries' separation."
+                ></div>
+              </div>
+            </details>
+          </section>
+
+          <!-- Tab 2: Field / Scan & Spaceship -->
+          <section
+            class="exp-tab-panel"
+            role="tabpanel"
+            id="panel-field"
+            aria-labelledby="tab-field"
+            hidden
+          >
+            <details class="exp-section" id="p-compute" data-section-id="compute" open>
+              <summary class="exp-section-summary">Grid &amp; Integrator</summary>
+              <div class="exp-section-body">
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Starting grid resolution N×N over the map. Use 'Refine' in the manifold window to increase it ×3 per step (up to 4096²), reusing the samples already computed."
+                  >
+                    Start N
+                  </span>
+                  <select class="exp-select" id="N">
+                    <option>32</option>
+                    <option>48</option>
+                    <option>64</option>
+                    <option>96</option>
+                    <option selected>128</option>
+                    <option>192</option>
+                    <option>256</option>
+                    <option>512</option>
+                  </select>
+                </label>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Encounter mode: maximum integration time (trajectories not exited by T are 'captured'). Spaceship mode: the coast horizon after each burn. 2π = one revolution of the primaries."
+                  >
+                    Horizon T
+                  </span>
+                  <input class="exp-input" id="T" step="1" type="number" value="20" />
+                </label>
+                <div
+                  class="info"
+                  id="Tphys"
+                  data-tip="The time limit / coast horizon T in physical time of the current system."
+                ></div>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Relative (and absolute) error tolerance of the adaptive Dormand–Prince 5(4) integrator. Smaller = more accurate but slower."
+                  >
+                    rtol
+                  </span>
+                  <select class="exp-select" id="rtol">
+                    <option>1e-10</option>
+                    <option selected>1e-11</option>
+                    <option>1e-12</option>
+                  </select>
+                </label>
+                <div
+                  class="info"
+                  id="progress"
+                  data-tip="Progress of the current computation, then total time and the number of samples per outcome label."
+                >
+                  idle
+                </div>
+              </div>
+            </details>
+
+            <details class="exp-section" id="p-ship" data-section-id="ship" open>
+              <summary class="exp-section-summary">Spaceship Navigation</summary>
+              <div class="exp-section-body">
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Orbit the ship starts on (circular two-body orbit expressed in the rotating frame)."
+                  >
+                    Start orbit
+                  </span>
+                  <select class="exp-select" id="shipPreset"></select>
+                </label>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Impulse magnitude in normalized velocity units (separation × angular rate). Instant and unbudgeted; changing it replots the map."
+                  >
+                    |Δv|
+                  </span>
+                  <input
+                    class="exp-input"
+                    id="shipDv"
+                    min="0"
+                    step="0.01"
+                    type="number"
+                    value="0.05"
+                  />
+                </label>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Length (in time) of the current path shown along the horizontal axis of the map. 2π = one revolution of the primaries."
+                  >
+                    Path span
+                  </span>
+                  <input
+                    class="exp-input"
+                    id="shipSpan"
+                    min="0.1"
+                    step="0.5"
+                    type="number"
+                    value="6.2832"
+                  />
+                </label>
+                <div
+                  class="info"
+                  id="shipPhys"
+                  data-tip="The impulse and the path span converted to physical units of the current system."
+                ></div>
+                <div class="exp-btn-group">
+                  <button
+                    class="exp-btn exp-btn-primary"
+                    id="shipGo"
+                    type="button"
+                    data-tip="Fly the selected burn: the post-burn orbit becomes the new path and the map is replotted."
+                  >
+                    Navigate
+                  </button>
+                  <button
+                    class="exp-btn"
+                    id="shipBack"
+                    type="button"
+                    data-tip="Undo the last navigation."
+                  >
+                    Back
+                  </button>
+                  <button
+                    class="exp-btn"
+                    id="shipReset"
+                    type="button"
+                    data-tip="Return to the start orbit."
+                  >
+                    Reset
+                  </button>
+                  <button
+                    class="exp-btn"
+                    id="fitShip"
+                    type="button"
+                    data-tip="Zoom the physical view to the current path."
+                  >
+                    Fit path
+                  </button>
+                </div>
+                <div class="info" id="shipInfo"></div>
+              </div>
+            </details>
+
+            <details class="exp-section" id="p-journey" data-section-id="journey">
+              <summary class="exp-section-summary">Journey Log</summary>
+              <div class="exp-section-body">
+                <div
+                  class="info"
+                  id="journeyStats"
+                  data-tip="Journey totals. E = inertial energy ½|v_I|² − (1−μ)/r₁ − μ/r₂. 'from burns' is the energy the impulses added directly; 'from gravity' is the exchange with the primaries during the coasts (the slingshot effect). Mission time is the time flown along the paths up to the last burn (2π = one revolution of the primaries)."
+                ></div>
+                <ol id="journeyList"></ol>
+                <button
+                  class="exp-btn"
+                  id="journeyExport"
+                  type="button"
+                  data-tip="Download the journey (start state and every burn) as JSON."
+                >
+                  Export log
+                </button>
+              </div>
+            </details>
+          </section>
+
+          <!-- Tab 3: Display / Visuals -->
+          <section
+            class="exp-tab-panel"
+            role="tabpanel"
+            id="panel-vis"
+            aria-labelledby="tab-vis"
+            hidden
+          >
+            <details class="exp-section" id="p-physical" data-section-id="physical" open>
+              <summary class="exp-section-summary">Physical View &amp; Overlays</summary>
+              <div class="exp-section-body">
+                <label class="exp-field exp-toggle">
+                  <span
+                    class="exp-field-label"
+                    data-tip="L0: contour lines of the effective potential Ω(x, y) = ½(x²+y²) + (1−μ)/r₁ + μ/r₂ (logarithmically spaced)."
+                  >
+                    L0 potential
+                  </span>
+                  <input checked id="showPot" type="checkbox" />
+                </label>
+                <label class="exp-field exp-toggle">
+                  <span
+                    class="exp-field-label"
+                    data-tip="L1: zero-velocity curve 2Ω = C (gold line) and the forbidden region 2Ω < C (shaded) that no trajectory can enter at the current Jacobi level."
+                  >
+                    L1 zero-velocity
+                  </span>
+                  <input checked id="showZvc" type="checkbox" />
+                </label>
+                <label class="exp-field exp-toggle">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Show everything in a non-rotating (inertial) frame about the barycentre whose axes coincide with the rotating frame at t = 0 (the entry instant, or the ship's current state). The primaries are drawn at t = 0 on their circular orbits. The potential, zero-velocity curve, Lagrange points and 3D relief belong to the rotating frame and are hidden."
+                  >
+                    Inertial frame
+                  </span>
+                  <input id="inertial" type="checkbox" />
+                </label>
+                <label class="exp-field exp-toggle">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Colour ring just outside ρ: ΔE reduced over all entry angles β for each entry position α (blue = energy loss, red = energy gain). Encounter mode only."
+                  >
+                    ΔE ring
+                  </span>
+                  <input checked id="showRing" type="checkbox" />
+                </label>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="How ΔE is reduced over β for each α of the ring: mean over all exits, maximum gain, or maximum loss."
+                  >
+                    Ring reduce
+                  </span>
+                  <select class="exp-select" id="ringReduce">
+                    <option>mean</option>
+                    <option>max</option>
+                    <option>min</option>
+                  </select>
+                </label>
+                <label class="exp-field exp-toggle">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Show the effective potential as a 3D landscape: height = −log(1 + (Ω − Ω_L4)/(Ω_L1 − Ω_L4)), so L4/L5 are hilltops, L1–L3 are saddles and the primaries sit in wells. Overlays drape over the surface. Drag to orbit, right-drag to pan, wheel to zoom."
+                  >
+                    3D relief (elevation)
+                  </span>
+                  <input id="show3d" type="checkbox" />
+                </label>
+                <label class="exp-field">
+                  <span
+                    class="exp-field-label"
+                    data-tip="Vertical exaggeration of the 3D relief. The base height scales with the view size when you enter 3D or press a Fit button."
+                  >
+                    Relief scale
+                  </span>
+                  <input
+                    class="exp-input"
+                    id="relief3d"
+                    min="0"
+                    step="0.25"
+                    type="number"
+                    value="1"
+                  />
+                </label>
+                <div class="exp-btn-group">
+                  <button
+                    class="exp-btn"
+                    id="fitSys"
+                    type="button"
+                    data-tip="Zoom out to both primaries and all five Lagrange points."
+                  >
+                    Fit system
+                  </button>
+                  <button
+                    class="exp-btn"
+                    id="fitSec"
+                    type="button"
+                    data-tip="Zoom to the encounter circles ρ and ρ_far."
+                  >
+                    Fit Σ
+                  </button>
+                  <button
+                    class="exp-btn"
+                    id="png"
+                    type="button"
+                    data-tip="Save the physical view as a PNG image."
+                  >
+                    PNG
+                  </button>
+                </div>
+              </div>
+            </details>
+
+            <details class="exp-section" data-section-id="theme" open>
+              <summary class="exp-section-summary">Color Theme</summary>
+              <div class="exp-section-body">
+                <div
+                  class="theme-menu-inline"
+                  id="theme-menu"
+                  role="menu"
+                  aria-label="Color theme"
+                ></div>
+              </div>
+            </details>
+          </section>
+
+          <!-- Tab 4: Readout / Analysis -->
+          <section
+            class="exp-tab-panel"
+            role="tabpanel"
+            id="panel-analysis"
+            aria-labelledby="tab-analysis"
+            hidden
+          >
+            <details class="exp-section" data-section-id="manifold-launcher" open>
+              <summary class="exp-section-summary">Manifold Map Window</summary>
+              <div class="exp-section-body">
+                <p class="exp-note">
+                  Open the interactive 2D encounter / burn manifold plot to inspect ΔE, deflection
+                  glyphs, gradient streams, and progressively refine sub-regions up to 4096².
+                </p>
+                <button class="exp-btn exp-btn-primary" id="btn-open-manifold" type="button">
+                  ◫ Toggle Manifold Window
+                </button>
+              </div>
+            </details>
+
+            <details class="exp-section" id="p-inspector" data-section-id="inspector" open>
+              <summary class="exp-section-summary">Sample Inspector</summary>
+              <div class="exp-section-body">
+                <pre id="inspector">click the manifold</pre>
+              </div>
+            </details>
+          </section>
+
+          <!-- Tab 5: About -->
+          <section
+            class="exp-tab-panel"
+            role="tabpanel"
+            id="panel-about"
+            aria-labelledby="tab-about"
+            hidden
+          >
+            <details class="exp-section" data-section-id="overview" open>
+              <summary class="exp-section-summary">Overview</summary>
+              <div class="exp-section-body">
+                <p class="exp-note">
+                  <strong>Momentum-Exchange Fields</strong> explores the gravitational slingshot
+                  effect in the planar circular restricted three-body problem (CR3BP). Primaries P1
+                  (mass 1−μ) and P2 (mass μ) move on circular orbits; units set separation = 1,
+                  angular rate = 1, and total mass = 1.
+                </p>
+                <p class="exp-note">
+                  In <em>Encounter field</em> mode, every pixel of the (α, β) manifold integrates an
+                  entry state on circle Σ at Jacobi level C together with its 4×4 state-transition
+                  matrix. In <em>Spaceship</em> mode, pixels map instantaneous Δv burns along your
+                  current trajectory.
+                </p>
+              </div>
+            </details>
+
+            <details class="exp-section" data-section-id="shortcuts" open>
+              <summary class="exp-section-summary">Controls &amp; Shortcuts</summary>
+              <div class="exp-section-body">
+                <p class="exp-note"><kbd class="exp-kbd">Drag</kbd> Pan view (orbit in 3D relief)</p>
+                <p class="exp-note"><kbd class="exp-kbd">Scroll / Pinch</kbd> Zoom physical or manifold view</p>
+                <p class="exp-note"><kbd class="exp-kbd">Click manifold</kbd> Integrate &amp; inspect orbit</p>
+                <p class="exp-note"><kbd class="exp-kbd">Ctrl + Hover</kbd> Live orbit preview on manifold</p>
+                <p class="exp-note"><kbd class="exp-kbd">Arrow keys</kbd> Step selection (Shift = larger)</p>
+                <p class="exp-note"><kbd class="exp-kbd">M</kbd> Toggle manifold plot window</p>
+                <p class="exp-note"><kbd class="exp-kbd">S</kbd> or <kbd class="exp-kbd">,</kbd> Toggle settings</p>
+                <p class="exp-note"><kbd class="exp-kbd">H</kbd> Toggle clean / hidden HUD</p>
+                <p class="exp-note"><kbd class="exp-kbd">Ctrl/⌘+V</kbd> Paste config JSON or link</p>
+              </div>
+            </details>
+
+            <details class="exp-section" data-section-id="further-reading" open>
+              <summary class="exp-section-summary">Further Reading</summary>
+              <div class="exp-section-body exp-link-list">
+                <a class="exp-link-row" href="../../companion/slingshot-field/index.html" target="_blank" rel="noopener">
+                  <span>Overview &amp; Companion Page</span><span class="exp-link-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="exp-link-row" href="../../companion/slingshot-field/index.html?tab=paper" target="_blank" rel="noopener">
+                  <span>Research Paper &amp; Results</span><span class="exp-link-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="exp-link-row" href="./demo/series/index.html" target="_blank" rel="noopener">
+                  <span>Narrated Demo Video Series</span><span class="exp-link-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="exp-link-row" href="../../glossary/index.html" target="_blank" rel="noopener">
+                  <span>Mathematical Glossary</span><span class="exp-link-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </details>
+          </section>
+        </div>
+
+        <div class="exp-popup-footer">
+          <button class="exp-btn exp-btn-ghost" id="btn-reset-defaults" type="button">
+            ↺ Defaults
+          </button>
+          <div class="exp-btn-group">
+            <span class="exp-popover-anchor">
+              <button class="exp-btn exp-btn-ghost" id="btn-share-menu" type="button">
+                🔗 Share ▾
+              </button>
+            </span>
+            <span class="exp-popover-anchor">
+              <button class="exp-btn exp-btn-ghost" id="btn-json-menu" type="button">
+                { } JSON ▾
+              </button>
+            </span>
+          </div>
+        </div>
+
+        <div class="exp-resize-handle exp-hide-mobile" data-resize="se" aria-hidden="true"></div>
+      </div>
+
+      <!-- 5. Opt-in Auxiliary Floating Manifold Plot Panel (closed by default) -->
+      <aside
+        class="exp-panel sf-manifold-panel"
+        id="p-manifold"
+        role="region"
+        aria-label="Encounter manifold plot"
+        data-dock="right"
+        data-height="490"
+        data-width="640"
+        hidden
+      >
+        <div class="sf-manifold-header" id="manifold-drag-handle">
+          <span class="ttl">Encounter manifold (α, β)</span>
+          <div class="exp-popup-actions">
+            <button
+              class="exp-hud-btn"
+              id="btn-close-manifold"
+              type="button"
+              aria-label="Close manifold window"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+        <div class="sf-manifold-body">
+          <div class="toolbar">
+            <label>
+              Layer
+              <select class="exp-select" id="scalar"></select>
+            </label>
+            <label
+              data-tip="L5: arrows of the inertial velocity change Δv_I = v_out − v_in, drawn in the map plane. Length ∝ √|Δv|, colour by |Δv|."
+            >
+              <input id="showQuiver" type="checkbox" /> Δv quiver
+            </label>
+            <label
+              data-tip="L6: streamlines along the gradient of ΔE over the map coordinates: the directions in which changing the initial conditions increases the energy gain fastest."
+            >
+              <input id="showStream" type="checkbox" /> ∇ΔE streams
+            </label>
+            <label
+              data-tip="L9: image of the unit circle under the linearized velocity map A = ∂v_out/∂v_in (blue ellipses; red = orientation-reversing). The yellow tick shows the effective deflection angle δ_eff."
+            >
+              <input id="showGlyph" type="checkbox" /> A glyphs
+            </label>
+            <button
+              class="exp-btn"
+              id="fitMan"
+              type="button"
+              data-tip="Reset pan and zoom to the full manifold."
+            >
+              Fit
+            </button>
+            <button
+              class="exp-btn"
+              id="pngMan"
+              type="button"
+              data-tip="Save the manifold view as a PNG image."
+            >
+              PNG
+            </button>
+            <button
+              class="exp-btn"
+              id="bin"
+              type="button"
+              data-tip="Download the raw grid: one JSON header line (metadata, field names, dtype), then the outcome labels (Uint8, N²) and the field array (Float32, N² × fields, sample-major)."
+            >
+              Export grid
+            </button>
+          </div>
+          <div class="toolbar">
+            <button
+              class="exp-btn exp-btn-primary"
+              id="refine"
+              type="button"
+              data-tip="Increase the resolution of the whole map ×3 (capped at 4096²). Samples that coincide with the current grid are reused; the image refines progressively while the rest is computed."
+            >
+              Refine
+            </button>
+            <label data-tip="Resolution of the viewport-locked refinement grid.">
+              view
+              <select class="exp-select" id="viewN">
+                <option>128</option>
+                <option selected>256</option>
+                <option>512</option>
+              </select>
+            </label>
+            <button
+              class="exp-btn"
+              id="refineView"
+              type="button"
+              data-tip="Zoom in first, then compute a new grid locked to exactly the visible window. It stays pinned there (amber outline) when you pan or zoom."
+            >
+              Refine view
+            </button>
+            <button
+              class="exp-btn"
+              id="dismissView"
+              type="button"
+              data-tip="Remove the viewport-locked grid and zoom back out to the full map."
+            >
+              Dismiss view
+            </button>
+            <progress id="pbar" max="1" value="0"></progress>
+            <span class="info" id="pstat"></span>
+          </div>
+          <div id="legend"></div>
+          <div class="viewport"><canvas id="mview"></canvas></div>
+        </div>
+      </aside>
     </div>
 
-    <div
-      class="panel"
-      data-title="Spaceship"
-      data-width="270"
-      id="p-ship"
-      data-help="You are a test particle. Your current trajectory (cyan) is the context of the map: x = time along the path, y = impulse direction θ from your velocity (0° prograde, ±180° retrograde, +90° to the left). Every pixel is an instantaneous, unbudgeted burn of |Δv| followed by a coast of horizon T. Click a pixel to preview that orbit, Navigate to fly it (it becomes the new basis), Back to undo."
-    >
-      <label
-        data-tip="Orbit the ship starts on (circular two-body orbit expressed in the rotating frame)."
-        >Start orbit
-        <select id="shipPreset"></select
-      ></label>
-      <label
-        data-tip="Impulse magnitude in normalized velocity units (separation × angular rate). Instant and unbudgeted; changing it replots the map."
-        >|Δv| <input id="shipDv" min="0" step="0.01" type="number" value="0.05"
-      /></label>
-      <label
-        data-tip="Length (in time) of the current path shown along the horizontal axis of the map. 2π = one revolution of the primaries."
-        >Path span <input id="shipSpan" min="0.1" step="0.5" type="number" value="6.2832"
-      /></label>
-      <div
-        class="info"
-        id="shipPhys"
-        data-tip="The impulse and the path span converted to physical units of the current system."
-      ></div>
-      <div class="row">
-        <button
-          class="primary"
-          id="shipGo"
-          data-tip="Fly the selected burn: the post-burn orbit becomes the new path and the map is replotted."
-        >
-          Navigate
-        </button>
-        <button id="shipBack" data-tip="Undo the last navigation.">Back</button>
-        <button id="shipReset" data-tip="Return to the start orbit.">Reset</button>
-        <button id="fitShip" data-tip="Zoom the physical view to the current path.">
-          Fit path
-        </button>
-      </div>
-      <div class="info" id="shipInfo"></div>
-    </div>
-    <div
-      class="panel resizable"
-      data-title="Journey"
-      data-width="300"
-      id="p-journey"
-      data-help="Log of the burns you have flown in spaceship mode, with running totals. The energy change of your orbit is split into what the burns put in directly and what gravity (slingshots) added or removed while coasting. Click an earlier entry to return to that state."
-    >
-      <div
-        class="info"
-        id="journeyStats"
-        data-tip="Journey totals. E = inertial energy ½|v_I|² − (1−μ)/r₁ − μ/r₂. 'from burns' is the energy the impulses added directly; 'from gravity' is the exchange with the primaries during the coasts (the slingshot effect). Mission time is the time flown along the paths up to the last burn (2π = one revolution of the primaries)."
-      ></div>
-      <div class="sep">Move history</div>
-      <ol id="journeyList"></ol>
-      <div class="row">
-        <button
-          id="journeyExport"
-          data-tip="Download the journey (start state and every burn) as JSON."
-        >
-          Export log
-        </button>
-      </div>
-    </div>
-
-    <div
-      class="panel"
-      data-collapsed="true"
-      data-title="Computation"
-      data-width="250"
-      id="p-compute"
-      data-help="Every grid sample integrates one trajectory together with its 4×4 state-transition matrix (for the analytic derivatives) in parallel web workers."
-    >
-      <label
-        data-tip="Starting grid resolution N×N over the map. Use 'Refine' in the manifold window to increase it ×3 per step (up to 4096²), reusing the samples already computed."
-        >Start N
-        <select id="N">
-          <option>32</option>
-          <option>48</option>
-          <option>64</option>
-          <option>96</option>
-          <option selected>128</option>
-          <option>192</option>
-          <option>256</option>
-          <option>512</option>
-        </select></label
-      >
-      <label
-        data-tip="Encounter mode: maximum integration time (trajectories not exited by T are 'captured'). Spaceship mode: the coast horizon after each burn. 2π = one revolution of the primaries."
-        >T <input id="T" step="1" type="number" value="20"
-      /></label>
-      <div
-        class="info"
-        id="Tphys"
-        data-tip="The time limit / coast horizon T in physical time of the current system."
-      ></div>
-      <label
-        data-tip="Relative (and absolute) error tolerance of the adaptive Dormand–Prince 5(4) integrator. Smaller = more accurate but slower."
-        >rtol
-        <select id="rtol">
-          <option>1e-10</option>
-          <option selected>1e-11</option>
-          <option>1e-12</option>
-        </select></label
-      >
-      <div class="row">
-        <button
-          class="primary"
-          id="run"
-          data-tip="Integrate the whole grid at the start resolution. Results are cached per parameter set."
-        >
-          Compute
-        </button>
-        <button class="danger" id="cancel" data-tip="Abort the running computation or refinement.">
-          Cancel
-        </button>
-      </div>
-      <div
-        class="info"
-        id="progress"
-        data-tip="Progress of the current computation, then total time and the number of samples per outcome label."
-      >
-        idle
-      </div>
-    </div>
-
-    <div
-      class="panel"
-      data-collapsed="true"
-      data-title="Physical view"
-      data-width="250"
-      id="p-physical"
-      data-help="Display options for the full-window rotating-frame view behind the panels. Hover the view for coordinates, potential and accessibility."
-    >
-      <label
-        data-tip="Colour theme of the interface (generated themes from css/themes.css). 'System' follows the operating-system light/dark preference."
-        >Theme
-        <select id="theme"></select
-      ></label>
-      <label
-        data-tip="L0: contour lines of the effective potential Ω(x, y) = ½(x²+y²) + (1−μ)/r₁ + μ/r₂ (logarithmically spaced)."
-        ><input checked id="showPot" type="checkbox" /> L0 potential</label
-      >
-      <label
-        data-tip="L1: zero-velocity curve 2Ω = C (gold line) and the forbidden region 2Ω < C (shaded) that no trajectory can enter at the current Jacobi level."
-        ><input checked id="showZvc" type="checkbox" /> L1 zero-velocity</label
-      >
-      <label
-        data-tip="Show everything in a non-rotating (inertial) frame about the barycentre whose axes coincide with the rotating frame at t = 0 (the entry instant, or the ship's current state). The primaries are drawn at t = 0 on their circular orbits. The potential, zero-velocity curve, Lagrange points and 3D relief belong to the rotating frame and are hidden."
-        ><input id="inertial" type="checkbox" /> inertial (non-rotating) frame</label
-      >
-      <label
-        data-tip="Colour ring just outside ρ: ΔE reduced over all entry angles β for each entry position α (blue = energy loss, red = energy gain). Encounter mode only."
-        ><input checked id="showRing" type="checkbox" /> ΔE ring</label
-      >
-      <label
-        data-tip="How ΔE is reduced over β for each α of the ring: mean over all exits, maximum gain, or maximum loss."
-        >ring
-        <select id="ringReduce">
-          <option>mean</option>
-          <option>max</option>
-          <option>min</option>
-        </select></label
-      >
-      <label
-        data-tip="Show the effective potential as a 3D landscape: height = −log(1 + (Ω − Ω_L4)/(Ω_L1 − Ω_L4)), so L4/L5 are hilltops, L1–L3 are saddles and the primaries sit in wells. Overlays drape over the surface. Drag to orbit, right-drag to pan, wheel to zoom."
-        ><input id="show3d" type="checkbox" /> 3D relief (potential as elevation)</label
-      >
-      <label
-        data-tip="Vertical exaggeration of the 3D relief. The base height scales with the view size when you enter 3D or press a Fit button."
-        >relief <input id="relief3d" min="0" step="0.25" type="number" value="1"
-      /></label>
-      <div class="row">
-        <button id="fitSys" data-tip="Zoom out to both primaries and all five Lagrange points.">
-          Fit system
-        </button>
-        <button id="fitSec" data-tip="Zoom to the encounter circles ρ and ρ_far.">Fit Σ</button>
-        <button id="png" data-tip="Save the physical view as a PNG image.">PNG</button>
-      </div>
-    </div>
-
-    <div
-      class="panel resizable"
-      data-collapsed="true"
-      data-help="Click a point in the manifold window to integrate that trajectory; all per-sample fields appear here. Arrow keys then step the selection through the grid (shift = larger steps). Hover a line for its meaning."
-      data-title="Inspector"
-      data-width="260"
-      id="p-inspector"
-    >
-      <pre id="inspector">click the manifold</pre>
-    </div>
-
-    <div
-      class="panel plot"
-      data-dock="right"
-      data-height="490"
-      data-width="640"
-      data-title="Encounter manifold (α, β)"
-      id="p-manifold"
-      data-help="Encounter mode: each pixel is one entry state on Σ_in at the chosen C; α (horizontal) is the entry position angle about the circle centre, β (vertical) the angle of the incoming velocity from the inward normal (β > 0 = prograde). Spaceship mode: horizontal = time along the current path, vertical = impulse direction θ. Hover for values, click to integrate, arrow keys to step, drag to pan, wheel to zoom. 'Refine view' computes a sharper grid locked to the visible window."
-    >
-      <div class="toolbar">
-        <label
-          >Layer
-          <select id="scalar"></select
-        ></label>
-        <label
-          data-tip="L5: arrows of the inertial velocity change Δv_I = v_out − v_in, drawn in the map plane. Length ∝ √|Δv|, colour by |Δv|."
-          ><input id="showQuiver" type="checkbox" /> Δv quiver</label
-        >
-        <label
-          data-tip="L6: streamlines along the gradient of ΔE over the map coordinates: the directions in which changing the initial conditions increases the energy gain fastest."
-          ><input id="showStream" type="checkbox" /> ∇ΔE streams</label
-        >
-        <label
-          data-tip="L9: image of the unit circle under the linearized velocity map A = ∂v_out/∂v_in (blue ellipses; red = orientation-reversing). The yellow tick shows the effective deflection angle δ_eff."
-          ><input id="showGlyph" type="checkbox" /> A glyphs</label
-        >
-        <button id="fitMan" data-tip="Reset pan and zoom to the full manifold.">Fit</button>
-        <button id="pngMan" data-tip="Save the manifold view as a PNG image.">PNG</button>
-        <button
-          id="bin"
-          data-tip="Download the raw grid: one JSON header line (metadata, field names, dtype), then the outcome labels (Uint8, N²) and the field array (Float32, N² × fields, sample-major)."
-        >
-          Export grid
-        </button>
-      </div>
-      <div class="toolbar">
-        <button
-          class="primary"
-          id="refine"
-          data-tip="Increase the resolution of the whole map ×3 (capped at 4096²). Samples that coincide with the current grid are reused; the image refines progressively while the rest is computed."
-        >
-          Refine
-        </button>
-        <label data-tip="Resolution of the viewport-locked refinement grid."
-          >view
-          <select id="viewN">
-            <option>128</option>
-            <option selected>256</option>
-            <option>512</option>
-          </select></label
-        >
-        <button
-          id="refineView"
-          data-tip="Zoom in first, then compute a new grid locked to exactly the visible window. It stays pinned there (amber outline) when you pan or zoom."
-        >
-          Refine view
-        </button>
-        <button
-          id="dismissView"
-          data-tip="Remove the viewport-locked grid and zoom back out to the full map."
-        >
-          Dismiss view
-        </button>
-        <progress id="pbar" max="1" value="0"></progress>
-        <span class="info" id="pstat"></span>
-      </div>
-      <div id="legend"></div>
-      <div class="viewport"><canvas id="mview"></canvas></div>
-    </div>
-
+    <script type="module" src="../../js/experiment-ui.js"></script>
     <script src="src/main.js" type="module"></script>
   </body>
 </html>

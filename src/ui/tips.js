@@ -1,14 +1,10 @@
 /**
- * Hover readouts.
+ * Live canvas cursor readouts (#tip).
  *
- * - Any element with a data-tip attribute (or inside one) shows its text after a short delay.
- * - showTip / hideTip let canvases display live readouts at the cursor.
+ * Control [data-tip] hover tooltips inside .exp-app are handled by ../../js/experiment-ui.js;
+ * this module provides showTip / hideTip for live coordinate/field readouts over the WebGL canvases.
  */
-let el = null,
-  cur = null,
-  timer = 0,
-  lx = 0,
-  ly = 0;
+let el = null;
 
 function tipEl() {
   if (!el) {
@@ -40,37 +36,11 @@ export function showTip(x, y, text, { wrap = false } = {}) {
 }
 
 export function hideTip() {
-  clearTimeout(timer);
   if (el) el.style.display = 'none';
 }
 
 export function installTips() {
   tipEl();
-  // Capture phase, so canvas readouts (bubbling listeners) can override in the same event.
-  document.addEventListener(
-    'pointermove',
-    (e) => {
-      lx = e.clientX;
-      ly = e.clientY;
-      const t = e.target instanceof Element ? e.target.closest('[data-tip]') : null;
-      if (t !== cur) {
-        hideTip();
-        cur = t;
-        if (t)
-          timer = setTimeout(() => {
-            if (cur === t && t.isConnected && t.dataset.tip)
-              showTip(lx, ly, t.dataset.tip, { wrap: true });
-          }, 350);
-      } else if (t && el.style.display === 'block') place(el, lx, ly);
-    },
-    true
-  );
-  document.addEventListener(
-    'pointerdown',
-    () => {
-      if (cur) hideTip();
-    },
-    true
-  );
+  document.addEventListener('pointerdown', hideTip, true);
   window.addEventListener('blur', hideTip);
 }

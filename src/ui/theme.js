@@ -1,82 +1,36 @@
 /**
- * Theme switching, integrated with the generated themes (css/themes.css) via the manifest css/themes.js.
+ * Theme bridge for Slingshot Field.
  *
- * - data-theme on <html> selects a generated `[data-theme="<id>"]` block. 'system' removes it, so the
- *   generated :root / prefers-color-scheme blocks decide.
- * - data-scheme ('dark' | 'light') is always set; css/app-tokens.css and color-scheme key off it.
- * - cssColor converts a token to sRGB for the WebGL views.
+ * Integrates with the shared Math/js/theme.js controller (which sets [data-theme],
+ * html.theme-light, and dispatches `themechange` on document) and provides cssColor()
+ * to convert OKLCH / color-mix CSS custom properties into sRGB triples for WebGL views.
  */
-import { THEME_STORAGE_KEY as KEY, THEMES } from '../../css/themes.js';
 
-const SCHEME_KEY = `${KEY}.scheme`;
 const root = document.documentElement;
-const mq = window.matchMedia('(prefers-color-scheme: light)');
+const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
 const listeners = new Set();
-const byId = new Map(THEMES.map((t) => [t.id, t]));
 
-/** The theme manifest (id, name, scheme). */
-export const themeList = () => THEMES;
-
-/** Fill a <select> with the themes from the manifest and select the stored one. */
-export function populateThemeSelect(sel) {
-  sel.replaceChildren();
-  for (const t of THEMES) {
-    const o = new Option(t.name, t.id);
-    o.title = t.scheme
-      ? `${t.name} (${t.scheme})`
-      : 'Follow the operating-system light/dark preference';
-    sel.add(o);
-  }
-  sel.value = storedTheme();
-}
-
-const isTheme = (id) => !!byId.get(id)?.scheme;
-
-export function storedTheme() {
-  try {
-    const t = localStorage.getItem(KEY);
-    return isTheme(t) ? t : 'system';
-  } catch {
-    return 'system';
-  }
-}
-
-/** 'dark' or 'light' — the native scheme of what is actually shown. */
 export function effectiveScheme() {
-  const t = byId.get(root.dataset.theme);
-  if (t?.scheme) return t.scheme;
-  return mq.matches ? 'light' : 'dark';
+  if (root.classList.contains('theme-light')) return 'light';
+  if (root.dataset.themeScheme === 'light' || root.dataset.themeScheme === 'dark') {
+    return root.dataset.themeScheme;
+  }
+  return mq && mq.matches ? 'light' : 'dark';
 }
 
-/** Id of the theme actually shown ('system' resolves to the generated 'dark' or 'light'). */
 export function effectiveTheme() {
-  return isTheme(root.dataset.theme) ? root.dataset.theme : effectiveScheme();
+  return root.dataset.theme || effectiveScheme();
 }
-
-function applyScheme() {
-  root.dataset.scheme = effectiveScheme();
-}
-let animTimer = 0;
 
 export function setTheme(mode) {
-  root.classList.add('theme-anim');
-  clearTimeout(animTimer);
-  animTimer = setTimeout(() => root.classList.remove('theme-anim'), 450);
-  if (isTheme(mode)) root.dataset.theme = mode;
-  else delete root.dataset.theme;
-  applyScheme();
-  try {
-    if (isTheme(mode)) {
-      localStorage.setItem(KEY, mode);
-      localStorage.setItem(SCHEME_KEY, byId.get(mode).scheme);
-    } else {
-      localStorage.removeItem(KEY);
-      localStorage.removeItem(SCHEME_KEY);
-    }
-  } catch {
-    /* storage unavailable */
+  if (typeof window.setTheme === 'function') {
+    window.setTheme(mode === 'system' ? 'auto' : mode);
   }
-  notify();
+}
+
+export function populateThemeSelect(sel) {
+  if (!sel) return;
+  // Shared #theme-menu swatch picker is populated by ../../js/theme.js.
 }
 
 export function onThemeChange(fn) {
@@ -89,15 +43,12 @@ function notify() {
   for (const fn of listeners) fn(t);
 }
 
-// Sanitize whatever the boot script applied (e.g. a stale id from an older manifest).
-if (root.dataset.theme && !isTheme(root.dataset.theme)) delete root.dataset.theme;
-applyScheme();
+document.addEventListener('themechange', () => {
+  notify();
+});
 
-mq.addEventListener?.('change', () => {
-  if (storedTheme() === 'system') {
-    applyScheme();
-    notify();
-  }
+mq?.addEventListener?.('change', () => {
+  if (!root.dataset.theme) notify();
 });
 
 let ctx = null,

@@ -5,6 +5,7 @@
   "category": "lab",
   "href": "index.html",
   "readme": "README.md",
+  "paper": "docs/paper.md",
   "section": "featured",
   "icon": "SF",
   "demo": "demo/series/index.html",

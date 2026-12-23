@@ -41,32 +41,13 @@ import {
   SHIP_LABEL_SHORT,
   SIG_DESC,
 } from './ui/descriptions.js';
+import { createExperimentConfig } from '../../../js/experiment-config.js';
 
 const $ = (id) => document.getElementById(id);
 const TWO_PI = 2 * Math.PI;
 const deg = (r) => ((r * 180) / Math.PI).toFixed(2);
 const CENTER_NAME = { secondary: 'P2', primary: 'P1', barycentre: 'the barycentre' };
-const PARAM_IDS = [
-  'mu',
-  'Lkm',
-  'R1km',
-  'R2km',
-  'GMkm',
-  'center',
-  'rhoFactor',
-  'kFar',
-  'N',
-  'T',
-  'rtol',
-  'mode',
-  'shipPreset',
-  'shipDv',
-  'shipSpan',
-  'viewN',
-  'ringReduce',
-  'relief3d',
-];
-/** Checkbox options persisted in the URL. */
+/** Checkbox options persisted in the config/URL. */
 const CHECK_IDS = [
   'showPot',
   'showZvc',
@@ -77,8 +58,9 @@ const CHECK_IDS = [
   'show3d',
   'inertial',
 ];
+let expConfig = null;
 
-installPanels();
+installPanels({ onManifoldOpen: () => fitManifoldPanel(man.dom) });
 installTips();
 const phys = new PhysicalView(),
   man = new ManifoldView();
@@ -140,8 +122,10 @@ function applyPalette() {
   if (booted) refresh(); // recolour the map image, legend and ring for the new theme
   request();
 }
-populateThemeSelect($('theme'));
-$('theme').onchange = () => setTheme($('theme').value);
+if ($('theme')) {
+  populateThemeSelect($('theme'));
+  $('theme').onchange = () => setTheme($('theme').value);
+}
 onThemeChange(applyPalette);
 applyPalette();
 
@@ -397,7 +381,7 @@ function syncManifoldMetrics() {
 /** Resize #p-manifold so its plot viewport matches the aspect ratio of dom cleanly. */
 function fitManifoldPanel(dom) {
   const panel = $('p-manifold');
-  if (!panel || panel.classList.contains('collapsed') || !dom) return;
+  if (!panel || panel.hidden || panel.classList.contains('collapsed') || !dom) return;
   const vp = panel.querySelector('.viewport');
   if (!vp) return;
   const domW = dom.x1 - dom.x0;
@@ -632,52 +616,6 @@ function onSystem(keepC, resetShip = false) {
   return true;
 }
 
-function writeHash() {
-  clearTimeout(hashTimer);
-  hashTimer = null;
-  const q = new URLSearchParams({
-    system: $('system').value,
-    C: $('Cnum').value,
-    layer: $('scalar').value,
-  });
-  for (const id of PARAM_IDS) q.set(id, $(id).value);
-  for (const id of CHECK_IDS) q.set(id, $(id).checked ? '1' : '0');
-  q.set('pv', [phys.cx, phys.cy, phys.hh].map((v) => String(+v.toPrecision(10))).join(','));
-  if (isShip() && S.ship) q.set('ship', Array.from(S.ship.s0).map(String).join(','));
-  history.replaceState(null, '', '#' + q);
-}
-let hashTimer = null;
-/** Debounced URL update (pan/zoom, display toggles). */
-function scheduleHash() {
-  if (!hashTimer) hashTimer = setTimeout(writeHash, 300);
-}
-
-function readHash() {
-  const q = new URLSearchParams(location.hash.slice(1));
-  if (q.has('system')) $('system').value = q.get('system');
-  if (!$('system').value) $('system').value = DEFAULTS.system;
-  if ($('system').value !== 'custom') fillPreset($('system').value);
-  for (const id of PARAM_IDS) if (q.has(id)) $(id).value = q.get(id);
-  if (!$('N').value) $('N').value = String(DEFAULTS.N);
-  if (!$('center').value) $('center').value = DEFAULTS.center;
-  if (!$('mode').value) $('mode').value = 'encounter';
-  if (!$('shipPreset').value) $('shipPreset').value = Object.keys(SHIP_PRESETS)[0];
-  if (!$('viewN').value) $('viewN').value = '256';
-  if (!(+$('GMkm').value > 0)) $('GMkm').value = String(SYSTEMS[DEFAULTS.system].GM);
-  if (q.has('layer') && SCALAR_LAYERS[q.get('layer')]) $('scalar').value = q.get('layer');
-  if (!$('ringReduce').value) $('ringReduce').value = 'mean';
-  for (const id of CHECK_IDS) if (q.has(id)) $(id).checked = q.get(id) === '1';
-  const nums = (k, n) => {
-    if (!q.has(k)) return null;
-    const v = q.get(k).split(',').map(Number);
-    return v.length === n && v.every(Number.isFinite) ? v : null;
-  };
-  const C = q.has('C') && Number.isFinite(+q.get('C')) ? +q.get('C') : null;
-  let view = nums('pv', 3);
-  if (view && !(view[2] > 0)) view = null;
-  return { C, view, ship: nums('ship', 4) };
-}
-
 function setPhysView([cx, cy, hh]) {
   phys.cx = cx;
   phys.cy = cy;
@@ -728,9 +666,12 @@ function refresh() {
 
 // ---- computation
 function setProgress(frac, text) {
+  const first = text.split('\n')[0];
   $('pbar').value = Math.min(1, Math.max(0, frac));
   $('progress').textContent = text;
-  $('pstat').textContent = text.split('\n')[0];
+  $('pstat').textContent = first;
+  const tel = $('telemetry');
+  if (tel) tel.textContent = first;
 }
 
 function updateButtons() {
@@ -945,7 +886,7 @@ async function compute() {
   dismissView(false);
   abortRunning();
   const p = params();
-  writeHash();
+  expConfig?.notifyChange();
   phys.setSystem(p, S.lps);
   clearSelection();
   const key = JSON.stringify({ ...p, N: 0, v: CORE_VERSION });
@@ -1492,9 +1433,21 @@ function physTip(e, h) {
   showTip(e.clientX, e.clientY, lines.join('\n'));
 }
 
-/** Pan / zoom / click / hover handling for a view canvas. */
+/** Pan / zoom / pinch / click / hover handling for a view canvas. */
 function interact(canvas, R, view, { onClick, onHover, onView }) {
   let drag = null;
+  const pointers = new Map();
+  let pinchDist = 0;
+
+  const pairMetrics = () => {
+    const [a, b] = [...pointers.values()];
+    return {
+      dist: Math.hypot(b.x - a.x, b.y - a.y),
+      cx: (a.x + b.x) / 2,
+      cy: (a.y + b.y) / 2,
+    };
+  };
+
   canvas.addEventListener('pointerdown', (e) => {
     if (view.is3D) {
       // Orbit controls own the gestures in 3D; only suppress the hover readout while dragging.
@@ -1502,17 +1455,43 @@ function interact(canvas, R, view, { onClick, onHover, onView }) {
       hideTip();
       return;
     }
-    if (e.button !== 0) return;
-    drag = { x: e.clientX, y: e.clientY, moved: false };
-    canvas.setPointerCapture(e.pointerId);
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch {
+      /* ignore */
+    }
     hideTip();
+    if (pointers.size === 2) {
+      pinchDist = pairMetrics().dist;
+      drag = { pinch: true, moved: true };
+    } else if (pointers.size === 1) {
+      drag = { x: e.clientX, y: e.clientY, moved: false };
+    }
   });
   canvas.addEventListener('pointermove', (e) => {
+    if (pointers.has(e.pointerId)) {
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
     if (!drag) {
       onHover?.(e, R.hit(e));
       return;
     }
     if (drag.orbit) return;
+    if (drag.pinch && pointers.size >= 2) {
+      const m = pairMetrics();
+      if (pinchDist > 4 && m.dist > 4) {
+        const b = canvas.getBoundingClientRect();
+        const u = (m.cx - b.left) / Math.max(1, b.width);
+        const v = (m.cy - b.top) / Math.max(1, b.height);
+        view.zoom(pinchDist / m.dist, u, v);
+        pinchDist = m.dist;
+        R.request();
+        onView?.();
+      }
+      return;
+    }
     const dx = e.clientX - drag.x,
       dy = e.clientY - drag.y;
     if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
@@ -1525,11 +1504,20 @@ function interact(canvas, R, view, { onClick, onHover, onView }) {
       onView?.();
     }
   });
-  canvas.addEventListener('pointerup', (e) => {
-    if (drag && !drag.moved) onClick?.(R.hit(e));
-    drag = null;
-  });
-  canvas.addEventListener('pointercancel', () => (drag = null));
+  const endPointer = (e, allowClick) => {
+    pointers.delete(e.pointerId);
+    if (allowClick && drag && !drag.moved && !drag.pinch) onClick?.(R.hit(e));
+    if (pointers.size === 1) {
+      const [only] = [...pointers.values()];
+      drag = { x: only.x, y: only.y, moved: true };
+      pinchDist = 0;
+    } else {
+      drag = null;
+      pinchDist = 0;
+    }
+  };
+  canvas.addEventListener('pointerup', (e) => endPointer(e, true));
+  canvas.addEventListener('pointercancel', (e) => endPointer(e, false));
   canvas.addEventListener('pointerleave', hideTip);
   canvas.addEventListener(
     'wheel',
@@ -1549,7 +1537,7 @@ function interact(canvas, R, view, { onClick, onHover, onView }) {
   );
 }
 
-interact($('view'), RP, phys, { onHover: physTip, onView: scheduleHash });
+interact($('view'), RP, phys, { onHover: physTip, onView: () => expConfig?.notifyChange() });
 interact($('mview'), RM, man, {
   onHover: manifoldTip,
   onClick: (h) => {
@@ -1565,7 +1553,10 @@ $('mview').addEventListener('pointerleave', () => {
 // ---- events
 $('system').onchange = () => {
   if ($('system').value !== 'custom') fillPreset($('system').value);
-  if (onSystem(false, true)) compute();
+  if (onSystem(false, true)) {
+    expConfig?.notifyChange({ push: true });
+    compute();
+  }
 };
 for (const id of ['mu', 'Lkm', 'R1km', 'R2km', 'GMkm'])
   $(id).onchange = () => {
@@ -1573,6 +1564,8 @@ for (const id of ['mu', 'Lkm', 'R1km', 'R2km', 'GMkm'])
     if (onSystem(true, true)) compute();
   };
 for (const id of ['T', 'shipDv', 'shipSpan']) $(id).addEventListener('input', updateUnitHints);
+for (const id of ['N', 'T', 'rtol', 'viewN'])
+  $(id).addEventListener('change', () => expConfig?.notifyChange());
 for (const id of ['center', 'rhoFactor', 'kFar'])
   $(id).onchange = () => {
     if (onSystem(true)) compute();
@@ -1583,7 +1576,10 @@ $('mode').onchange = () => {
   abortRunning();
   syncMode();
   clearSelection();
-  if (onSystem(true)) compute();
+  if (onSystem(true)) {
+    expConfig?.notifyChange({ push: true });
+    compute();
+  }
 };
 $('toShip').onclick = () => {
   if (isShip() || !S.sel || !S.grid) return;
@@ -1598,7 +1594,10 @@ $('toShip').onclick = () => {
   abortRunning();
   syncMode();
   clearSelection();
-  if (onSystem(true)) compute();
+  if (onSystem(true)) {
+    expConfig?.notifyChange({ push: true });
+    compute();
+  }
 };
 $('shipPreset').onchange = () => {
   if (!isShip()) return;
@@ -1606,14 +1605,19 @@ $('shipPreset').onchange = () => {
   clearSelection();
   updateShip();
   if (S.basisPts) phys.fitPoints(S.basisPts);
+  expConfig?.notifyChange({ push: true });
   compute();
 };
 $('shipReset').onclick = () => $('shipPreset').onchange();
 $('shipDv').onchange = () => {
   if (isShip()) compute();
+  else expConfig?.notifyChange();
 };
 $('shipSpan').onchange = () => {
-  if (!isShip()) return;
+  if (!isShip()) {
+    expConfig?.notifyChange();
+    return;
+  }
   updateShip();
   compute();
 };
@@ -1622,7 +1626,7 @@ $('shipBack').onclick = () => shipBack();
 $('fitShip').onclick = () => {
   if (S.basisPts) phys.fitBasis();
   RP.request();
-  scheduleHash();
+  expConfig?.notifyChange();
 };
 $('C').oninput = () => setC($('C').value);
 $('C').onchange = () => compute();
@@ -1635,6 +1639,7 @@ $('Cpreset').onchange = () => {
   $('Cpreset').value = '';
   if (!v || !S.lps || isShip()) return;
   setC(cPreset(v));
+  expConfig?.notifyChange({ push: true });
   compute();
 };
 $('run').onclick = () => {
@@ -1647,20 +1652,20 @@ $('cancel').onclick = () => pool.cancel();
 $('scalar').onchange = () => {
   updateScalarTip();
   refresh();
-  writeHash();
+  expConfig?.notifyChange();
 };
 for (const id of ['showQuiver', 'showStream', 'showGlyph', 'showRing', 'ringReduce'])
   $(id).onchange = () => {
     refresh();
-    scheduleHash();
+    expConfig?.notifyChange();
   };
 $('showPot').onchange = () => {
   applyFrame();
-  scheduleHash();
+  expConfig?.notifyChange();
 };
 $('showZvc').onchange = () => {
   applyFrame();
-  scheduleHash();
+  expConfig?.notifyChange();
 };
 /** Rotating vs inertial display: the potential layers and the relief only exist in the rotating frame. */
 function applyFrame() {
@@ -1674,7 +1679,7 @@ function applyFrame() {
 $('inertial').onchange = () => {
   applyFrame();
   apply3D();
-  scheduleHash();
+  expConfig?.notifyChange();
 };
 function apply3D() {
   const k = +$('relief3d').value;
@@ -1689,11 +1694,11 @@ function apply3D() {
 }
 $('show3d').onchange = () => {
   apply3D();
-  scheduleHash();
+  expConfig?.notifyChange();
 };
 $('relief3d').onchange = () => {
   apply3D();
-  scheduleHash();
+  expConfig?.notifyChange();
 };
 $('journeyExport').onclick = () => {
   const legs = journeyLegs();
@@ -1717,16 +1722,21 @@ $('journeyExport').onclick = () => {
 $('fitSys').onclick = () => {
   phys.fitSystem();
   RP.request();
-  scheduleHash();
+  expConfig?.notifyChange();
 };
 $('fitSec').onclick = () => {
   phys.fitCircle();
   RP.request();
-  scheduleHash();
+  expConfig?.notifyChange();
 };
 $('fitMan').onclick = () => {
   fitManifoldPanel(man.dom);
 };
+if ($('btn-reset-defaults')) {
+  $('btn-reset-defaults').onclick = () => {
+    if (expConfig) expConfig.resetDefaults({ push: true });
+  };
+}
 
 function savePng(R, canvas, name) {
   R.draw();
@@ -1757,23 +1767,248 @@ $('bin').onclick = () => {
   a.click();
 };
 
-// ---- boot
-$('N').value = String(DEFAULTS.N);
-$('center').value = DEFAULTS.center;
-const hash = readHash();
-S.mode = $('mode').value === 'ship' ? 'ship' : 'encounter';
-if (hash.ship) S.ship = { s0: hash.ship, origin: 'shared state (from link)' };
-applyFrame();
-syncMode();
-updateScalarTip();
-updateButtons();
-if (onSystem(false, !hash.ship)) {
-  if (hash.C != null && !isShip()) setC(hash.C, false);
-  if (hash.view) setPhysView(hash.view);
-  apply3D();
-  compute();
+// ---- config-centric schema, presets & URL/favorites lifecycle -----------
+const DEFAULT_SYS = SYSTEMS[DEFAULTS.system];
+const DEFAULT_SHIP_PRESET = Object.keys(SHIP_PRESETS)[0];
+
+const parseTuple = (raw, len, validateFn) => {
+  if (raw === '' || raw === null || raw === undefined) return null;
+  const arr = Array.isArray(raw) ? raw.map(Number) : String(raw).split(',').map(Number);
+  if (arr.length !== len || !arr.every(Number.isFinite)) return null;
+  if (validateFn && !validateFn(arr)) return null;
+  return arr;
+};
+
+const CONFIG_SCHEMA = {
+  system: {
+    type: 'enum',
+    options: [...Object.keys(SYSTEMS), 'custom'],
+    default: DEFAULTS.system,
+    urlKey: 'sys',
+    structural: true,
+  },
+  mu: { type: 'float', min: 1e-12, max: 0.5, default: DEFAULT_SYS.mu, structural: true },
+  Lkm: { type: 'float', min: 1e-6, default: DEFAULT_SYS.L, structural: true },
+  R1km: { type: 'float', min: 0, default: DEFAULT_SYS.R1, structural: true },
+  R2km: { type: 'float', min: 0, default: DEFAULT_SYS.R2, structural: true },
+  GMkm: { type: 'float', min: 1e-6, default: DEFAULT_SYS.GM, structural: true },
+  C: {
+    type: 'float',
+    default: null,
+    structural: true,
+    parse: (raw) => {
+      if (raw === '' || raw === null || raw === undefined) return null;
+      const n = Number(raw);
+      return Number.isFinite(n) ? n : null;
+    },
+    serialize: (v) => (v == null ? '' : Number(v).toFixed(6)),
+  },
+  center: {
+    type: 'enum',
+    options: ['secondary', 'primary', 'barycentre'],
+    default: DEFAULTS.center,
+    structural: true,
+  },
+  rhoFactor: { type: 'float', min: 0.1, default: DEFAULTS.rhoFactor, structural: true },
+  kFar: { type: 'float', min: 1.1, default: DEFAULTS.kFar, structural: true },
+  N: {
+    type: 'enum',
+    options: ['32', '48', '64', '96', '128', '192', '256', '512'],
+    default: String(DEFAULTS.N),
+    structural: true,
+  },
+  T: { type: 'float', min: 0.001, default: DEFAULTS.T, structural: true },
+  rtol: {
+    type: 'enum',
+    options: ['1e-10', '1e-11', '1e-12'],
+    default: String(DEFAULTS.rtol),
+    structural: true,
+  },
+  mode: {
+    type: 'enum',
+    options: ['encounter', 'ship'],
+    default: 'encounter',
+    structural: true,
+  },
+  shipPreset: {
+    type: 'enum',
+    options: Object.keys(SHIP_PRESETS),
+    default: DEFAULT_SHIP_PRESET,
+    structural: true,
+  },
+  shipDv: { type: 'float', min: 0, default: 0.05, structural: true },
+  shipSpan: { type: 'float', min: 0.1, default: 6.2832, structural: true },
+  ship: {
+    type: 'json',
+    default: null,
+    structural: true,
+    parse: (raw) => parseTuple(raw, 4),
+    serialize: (v) => (Array.isArray(v) && v.length === 4 ? v.map(String).join(',') : ''),
+  },
+  viewN: { type: 'enum', options: ['128', '256', '512'], default: '256' },
+  layer: { type: 'enum', options: Object.keys(SCALAR_LAYERS), default: 'dE' },
+  ringReduce: { type: 'enum', options: ['mean', 'max', 'min'], default: 'mean' },
+  relief3d: { type: 'float', min: 0, default: 1 },
+  showPot: { type: 'bool', default: true },
+  showZvc: { type: 'bool', default: true },
+  showRing: { type: 'bool', default: true },
+  showQuiver: { type: 'bool', default: false },
+  showStream: { type: 'bool', default: false },
+  showGlyph: { type: 'bool', default: false },
+  show3d: { type: 'bool', default: false },
+  inertial: { type: 'bool', default: false },
+  pv: {
+    type: 'json',
+    category: 'camera',
+    default: null,
+    parse: (raw) => parseTuple(raw, 3, (v) => v[2] > 0),
+    serialize: (v) =>
+      Array.isArray(v) && v.length === 3
+        ? v.map((n) => String(+Number(n).toPrecision(10))).join(',')
+        : '',
+  },
+};
+
+const PRESETS = Object.fromEntries(
+  Object.entries(SYSTEMS).map(([k, s]) => [k, { label: s.name, params: { system: k } }])
+);
+
+function readDomState() {
+  const sys = $('system').value || DEFAULTS.system;
+  const isCustomSys = sys === 'custom';
+  const curC = +$('Cnum').value;
+  const defaultC = S.lps ? cPreset('l1open') : null;
+  const C =
+    !isShip() && Number.isFinite(curC) && (defaultC == null || Math.abs(curC - defaultC) > 1e-5)
+      ? +curC.toFixed(6)
+      : null;
+  const pv =
+    Number.isFinite(phys.cx) && Number.isFinite(phys.cy) && phys.hh > 0
+      ? [+phys.cx.toPrecision(10), +phys.cy.toPrecision(10), +phys.hh.toPrecision(10)]
+      : null;
+  return {
+    system: sys,
+    mu: isCustomSys ? +$('mu').value : DEFAULT_SYS.mu,
+    Lkm: isCustomSys ? +$('Lkm').value : DEFAULT_SYS.L,
+    R1km: isCustomSys ? +$('R1km').value : DEFAULT_SYS.R1,
+    R2km: isCustomSys ? +$('R2km').value : DEFAULT_SYS.R2,
+    GMkm: isCustomSys ? +$('GMkm').value : DEFAULT_SYS.GM,
+    C,
+    center: $('center').value || DEFAULTS.center,
+    rhoFactor: +$('rhoFactor').value,
+    kFar: +$('kFar').value,
+    N: $('N').value || String(DEFAULTS.N),
+    T: +$('T').value,
+    rtol: $('rtol').value || String(DEFAULTS.rtol),
+    mode: $('mode').value === 'ship' ? 'ship' : 'encounter',
+    shipPreset: $('shipPreset').value || DEFAULT_SHIP_PRESET,
+    shipDv: +$('shipDv').value,
+    shipSpan: +$('shipSpan').value,
+    ship: isShip() && S.ship ? Array.from(S.ship.s0) : null,
+    viewN: $('viewN').value || '256',
+    layer: $('scalar').value || 'dE',
+    ringReduce: $('ringReduce').value || 'mean',
+    relief3d: +$('relief3d').value,
+    showPot: $('showPot').checked,
+    showZvc: $('showZvc').checked,
+    showRing: $('showRing').checked,
+    showQuiver: $('showQuiver').checked,
+    showStream: $('showStream').checked,
+    showGlyph: $('showGlyph').checked,
+    show3d: $('show3d').checked,
+    inertial: $('inertial').checked,
+    pv,
+  };
 }
-booted = true;
+
+function applyDomState(s, { structural, initial = false } = {}) {
+  const sysPreset = s.system !== 'custom' ? SYSTEMS[s.system] : null;
+  const sysKeyMap = { mu: 'mu', Lkm: 'L', R1km: 'R1', R2km: 'R2', GMkm: 'GM' };
+  const customOverride =
+    !sysPreset ||
+    Object.entries(sysKeyMap).some(
+      ([k, sk]) =>
+        Math.abs(s[k] - DEFAULT_SYS[sk]) > 1e-12 && Math.abs(s[k] - sysPreset[sk]) > 1e-12
+    );
+
+  if (!customOverride && sysPreset) {
+    $('system').value = s.system;
+    fillPreset(s.system);
+  } else {
+    $('system').value = 'custom';
+    $('mu').value = s.mu;
+    $('Lkm').value = s.Lkm;
+    $('R1km').value = s.R1km;
+    $('R2km').value = s.R2km;
+    $('GMkm').value = s.GMkm;
+  }
+
+  $('center').value = s.center;
+  $('rhoFactor').value = String(s.rhoFactor);
+  $('kFar').value = String(s.kFar);
+  $('N').value = String(s.N);
+  $('T').value = String(s.T);
+  $('rtol').value = String(s.rtol);
+  $('mode').value = s.mode;
+  S.mode = s.mode === 'ship' ? 'ship' : 'encounter';
+  $('shipPreset').value = s.shipPreset;
+  $('shipDv').value = String(s.shipDv);
+  $('shipSpan').value = String(s.shipSpan);
+  $('viewN').value = String(s.viewN);
+  $('scalar').value = s.layer;
+  $('ringReduce').value = s.ringReduce;
+  $('relief3d').value = String(s.relief3d);
+  for (const id of CHECK_IDS) $(id).checked = Boolean(s[id]);
+
+  if (s.ship && Array.isArray(s.ship) && s.ship.length === 4) {
+    S.ship = { s0: s.ship.slice(), origin: 'shared state (from link)' };
+    S.shipHist = [];
+  } else if (structural) {
+    S.ship = null;
+    S.shipHist = [];
+  }
+
+  applyFrame();
+  updateScalarTip();
+
+  if (initial || structural || !S.lps) {
+    dismissView(false);
+    abortRunning();
+    syncMode();
+    clearSelection();
+    updateButtons();
+    if (onSystem(false, !s.ship)) {
+      if (s.C != null && !isShip()) setC(s.C, false);
+      if (s.pv) setPhysView(s.pv);
+      apply3D();
+      if (!initial) compute();
+    }
+    booted = true;
+  } else {
+    if (s.pv) setPhysView(s.pv);
+    apply3D();
+    refresh();
+  }
+}
+
+// ---- boot
+expConfig = createExperimentConfig({
+  slug: 'slingshot-field',
+  version: 1,
+  schema: CONFIG_SCHEMA,
+  presets: PRESETS,
+  getState: readDomState,
+  applyState: applyDomState,
+  onLaunchFlags: ({ autoplay }) => {
+    if (autoplay === false) {
+      abortRunning();
+      return;
+    }
+    if (!S.busy && !validate()) {
+      compute();
+    }
+  },
+});
 
 // Read-only / automation inspection hook for Playwright parity and visual capture (docs/cli-plan.md).
 window.__SLINGSHOT_API__ = {
