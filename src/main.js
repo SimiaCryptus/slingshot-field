@@ -308,11 +308,22 @@ function computeActiveBounds(grid) {
   const domW = dom.x1 - dom.x0;
   const domH = dom.y1 - dom.y0;
   if (!grid || !grid.label) {
-    return { x0: dom.x0, x1: dom.x1, y0: dom.y0, y1: dom.y1, fillX: 1, fillY: 1, aspect: domW / domH };
+    return {
+      x0: dom.x0,
+      x1: dom.x1,
+      y0: dom.y0,
+      y1: dom.y1,
+      fillX: 1,
+      fillY: 1,
+      aspect: domW / domH,
+    };
   }
   const N = grid.N;
   const lbl = grid.label;
-  let minI = N, maxI = -1, minJ = N, maxJ = -1;
+  let minI = N,
+    maxI = -1,
+    minJ = N,
+    maxJ = -1;
   for (let j = 0; j < N; j++) {
     const row = j * N;
     for (let i = 0; i < N; i++) {
@@ -326,7 +337,15 @@ function computeActiveBounds(grid) {
     }
   }
   if (maxI < minI || maxJ < minJ) {
-    return { x0: dom.x0, x1: dom.x1, y0: dom.y0, y1: dom.y1, fillX: 1, fillY: 1, aspect: domW / domH };
+    return {
+      x0: dom.x0,
+      x1: dom.x1,
+      y0: dom.y0,
+      y1: dom.y1,
+      fillX: 1,
+      fillY: 1,
+      aspect: domW / domH,
+    };
   }
   const dx = domW / N;
   const dy = domH / N;
@@ -364,7 +383,9 @@ function syncManifoldMetrics() {
     'data-active-fill-y': fillY.toFixed(4),
     'data-view-aspect': (vpW / vpH).toFixed(4),
     'data-domain-bounds': `${dom.x0},${dom.x1},${dom.y0},${dom.y1}`,
-    'data-active-bounds': active ? `${active.x0},${active.x1},${active.y0},${active.y1}` : `${dom.x0},${dom.x1},${dom.y0},${dom.y1}`,
+    'data-active-bounds': active
+      ? `${active.x0},${active.x1},${active.y0},${active.y1}`
+      : `${dom.x0},${dom.x1},${dom.y0},${dom.y1}`,
     'data-view-bounds': `${vb.x0},${vb.x1},${vb.y0},${vb.y1}`,
   };
   for (const [k, v] of Object.entries(attrs)) {
