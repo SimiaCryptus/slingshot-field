@@ -134,6 +134,7 @@ Because $\partial \mathcal{L}_{\text{1PN}} / \partial t = 0$, the Euler–Lagran
 $$C_{\text{1PN}}(\mathbf{s}) = -2\left(\dot{\mathbf{r}}\cdot\frac{\partial \mathcal{L}_{\text{1PN}}}{\partial \dot{\mathbf{r}}} - \mathcal{L}_{\text{1PN}}\right) = 2\Omega_{\text{1PN}} - |\mathbf{v}_R|^2 + \frac{1}{c^2}\delta C_{\text{1PN}}(\mathbf{r}, \dot{\mathbf{r}}).$$
 
 **What Tier 2 preserves from `slingshot-field`:**
+
 - **Exact manifold reduction:** Fixing $C_{\text{1PN}}$ on $\Sigma$ reduces the 4-D phase space to the exact 2-D encounter sheet $(\alpha, \beta)$. Solving $C_{\text{1PN}}(\mathbf{r}_{\text{in}}(\alpha), v(\cos\beta\,\hat{\mathbf{n}} + \sin\beta\,\hat{\mathbf{t}})) = C$ for $v > 0$ requires only 2–3 Newton steps starting from the Newtonian seed $v_0 = \sqrt{2\Omega_{\text{1PN}} - C}$.
 - **Exact zero-velocity curves & Lagrange necks:** Setting $\dot{x} = \dot{y} = 0$ defines the exact 1PN zero-velocity boundary $C_{\text{1PN}}(x, y, 0, 0) = C$, and solving $\nabla \Omega_{\text{eff,1PN}} = \mathbf{0}$ yields the 1PN-shifted Lagrange points $L_1\text{–}L_5$ and their critical constants $C_{L_1}\text{–}C_{L_5}$.
 - **Exact honesty check:** `jacobiDrift` $= |C_{\text{1PN}}(\mathbf{s}_{\text{out}}) - C_{\text{1PN}}(\mathbf{s}_{\text{in}})|$ and $|\Delta E_{\text{1PN}} - \omega_{\text{1PN}}\Delta h_{\text{1PN}}|$ remain pure numerical integration diagnostics!
@@ -180,6 +181,7 @@ $$\delta_{\text{pc}} = \operatorname{sgn}\!\big((\mathbf{r}_{\text{in}} - \mathb
 and boosts velocities via Galilean addition $\mathbf{v}_{\text{out,pc}} = R(\delta_{\text{pc}})(\mathbf{v}_{I,\text{in}} - \mathbf{V}_P) + \mathbf{V}_P$.
 
 With relativistic mechanics, two physically distinct corrections enter the reference model:
+
 1. **Enhanced relativistic deflection:** At 1PN order, a hyperbolic flyby with periapsis $r_p$ (or impact parameter $b$) deflects by an extra angle
    $$\Delta\delta_{\text{1PN}} \approx \frac{m_c}{c^2 b}\left(4 + \frac{2 m_c}{b u^2}\dots\right) \xrightarrow{u \to c} \frac{4 m_c}{c^2 b}$$
    recovering Einstein's light-bending limit at high speeds and significantly tightening close-periapsis slingshots near compact bodies.
@@ -209,6 +211,7 @@ In Tiers 1 and 2, the acceleration $\mathbf{a}(\mathbf{r}, \mathbf{v})$ depends 
 $$J(\mathbf{s}) = \begin{pmatrix} 0 & I_2 \\ \frac{\partial \mathbf{a}}{\partial \mathbf{r}} & \frac{\partial \mathbf{a}}{\partial \mathbf{v}} \end{pmatrix}.$$
 
 Two practical strategies for computing $J(\mathbf{s})$:
+
 1. **Analytic Jacobian (production target):**
    - In Tier 1, apply the chain rule through $\nabla_{\mathbf{r}} \Delta t_k = \hat{\mathbf{d}}_k / (c - \hat{\mathbf{d}}_k \cdot \mathbf{w}_k)$, yielding exact derivatives of $\mathbf{q}_k(\Delta t_k)$, $\mathbf{w}_k(\Delta t_k)$, $d_k = c\,\Delta t_k$, $\mathbf{a}_{k,\text{corr}}$, and $\gamma(\mathbf{v}_I)$.
    - In Tier 2, differentiate the explicit 1PN acceleration analytically.
@@ -271,6 +274,7 @@ When `physicsMode === 'newtonian'` (or `c === Infinity`), `makeAugRhs` dispatche
 ## 7. Phased Implementation & Validation Plan
 
 ### Phase 1: Tier 1 Autonomous Retarded + $\alpha$-1PN Engine
+
 1. Implement `src/core/retarded.js` with the exact rotating-frame Newton–Raphson light-cone solver, `physics/gravity` force law (`alpha`, `c`, `retard` toggle), and central-difference + analytic $4\times 4$ Jacobian.
 2. Wire `physicsModel.js` into `variational.js`, `encounter.js`, and `fields.js`, adding `dC`, `maxBeta`, and `maxDelay`.
 3. **Validation tests:**
@@ -280,6 +284,7 @@ When `physicsMode === 'newtonian'` (or `c === Infinity`), `makeAugRhs` dispatche
    - Single-body equivalence test: with $\mu \to 0$ and inertial-frame comparison, reproduce `physics/gravity/src/physics.js:computeAcceleration()` to machine precision.
 
 ### Phase 2: Tier 2 Conservative 1PN CR3BP & Shifted Lagrange Points
+
 1. Implement `src/core/pn1.js` with $\omega_{\text{1PN}}$, 1PN equations of motion, exact $C_{\text{1PN}}$, 1PN Newton-seeded `seed()`, and 1PN `lagrangePoints()`.
 2. **Validation tests:**
    - Conservation of $C_{\text{1PN}}$ to $< 10^{-11}$ over $T = 20$ at $c_{\text{norm}} = 10$ and $c_{\text{norm}} = 50$.
@@ -287,6 +292,7 @@ When `physicsMode === 'newtonian'` (or `c === Infinity`), `makeAugRhs` dispatche
    - Verify 1PN shifts of $L_1\text{–}L_5$ against published benchmark formulas (Maindl & Dvorak 1994; Bhatnagar & Hallan 1998).
 
 ### Phase 3: UI Controls, Presets, CLI Sweeps & Tier 3 Coupled Binary
+
 1. Add compact-object presets (`doubleNeutronStar`, `compactBH`, `toyRelativistic`) and the Relativistic/Retarded panel to `index.html` and `src/ui/panels.js`, plus a "Retarded Ghosts" overlay in `physicalView.js` showing where $P_1$ and $P_2$ *appeared* to be at $t_{\text{ret}}$ (echoing `physics/gravity`'s `_retardedCache` visual cue!).
 2. Extend `tools/cli.mjs` with `--physics`, `--c-norm`, and `--alpha` flags so parameter sweeps over $c_{\text{norm}}$ can run headlessly and generate differential comparison figures.
 3. Implement Tier 3 (`primaryHistory.js`) by pre-integrating `physics/gravity`'s `Simulation` into a flat `Float64Array` table and exposing an epoch slider $t_0$ for scattering off precessing/inspiraling binaries.

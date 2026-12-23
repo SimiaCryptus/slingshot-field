@@ -28,7 +28,7 @@ together. Over the space of possible encounters, it computes:
    These say how sharply the outcome responds to small changes in geometry and velocity.
 
 These are drawn as layers on top of the familiar Jacobi/Lagrange landscape. The goal is to see the **momentum
-geometry** of three-body transport, not only its configuration geometry.
+geometry** of three-body transport, not only its configuration geometry
 ---
 
 ## **2\. Core Idea in One Paragraph**
@@ -43,7 +43,7 @@ family of affine operators spread over a low-dimensional **encounter manifold**.
 family is a scalar field on the manifold. Its derivatives give a natural differential structure: where gain is large,
 where it is stable, and where it is chaotic.
 
-The rotating CR3BP frame is the right place to study this. The Galilean (linear) part of the velocity dependence is absorbed into the frame, and the Jacobi integral reduces the encounter manifold to two dimensions.
+The rotating CR3BP frame is the right place to study this. The Galilean (linear) part of the velocity dependence is absorbed into the frame, and the Jacobi integral reduces the encounter manifold to two dimensions
 ---
 
 ## **3\. Dynamical Setting**
@@ -106,7 +106,7 @@ $C$ is conserved along every trajectory. For each value of $C$:
 - the **Lagrange points** $L_1, \dots, L_5$ are the critical points of $\Omega$;
 - the Jacobi values $C_{L_i}$ at those points mark the topological transitions where the necks at $L_1, L_2, L_3$ open.
 
-This landscape is the **base layer** of every visualization in the project.
+This landscape is the **base layer** of every visualization in the project
 ---
 
 ## **4\. Frames and the Linear Velocity Structure**
@@ -163,7 +163,7 @@ The relative speed is unchanged by the flyby, so the inertial specific energy ch
 
 $$ \Delta E = \tfrac12\big (|\mathbf v_{\text{out}}|^2 - |\mathbf v_{\text{in}}|^2\big) = \mathbf V_P \cdot (\mathbf u_{\text{out}} - \mathbf u_{\text{in}}) = \mathbf V_P \cdot \Delta\mathbf v . $$
 
-Energy is gained when the velocity change has a component along the secondary's motion, as in a trailing-side pass. This closed form is the analytic reference against which the numerical fields are checked.
+Energy is gained when the velocity change has a component along the secondary's motion, as in a trailing-side pass. This closed form is the analytic reference against which the numerical fields are checked
 ---
 
 ## **5\. The Encounter Manifold**
@@ -224,7 +224,7 @@ Fields are defined on the exit subset. The other labels are drawn as a domain pa
 them are themselves important structure.
 
 An optional **long-range
-mode** uses distant sections instead, for example $x = \text{const}$ near $L_1$ or $L_2$. This measures exchange across a full Lagrange-neck transit rather than a single close approach.
+mode** uses distant sections instead, for example $x = \text{const}$ near $L_1$ or $L_2$. This measures exchange across a full Lagrange-neck transit rather than a single close approach
 ---
 
 ## **6\. Fields on the Encounter Manifold**
@@ -488,7 +488,7 @@ The project draws on, and must be positioned against, several established tools:
 
 The conversation that started this project suggested that no such combined plot exists. That claim is **plausible but
 not yet
-verified**. A structured literature review is a required early milestone, and the novelty statement in any write-up must reflect what it finds.
+verified**. A structured literature review is a required early milestone, and the novelty statement in any write-up must reflect what it finds
 ---
 
 ## **12\. Extensions**
