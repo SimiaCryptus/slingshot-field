@@ -1,32 +1,32 @@
 1
-00:00:03,993 --> 00:00:16,873
+00:00:04,052 --> 00:00:16,932
 In the Earth-Moon rotating frame, gravity and centrifugal force form an effective potential landscape: deep wells around Earth and the Moon, and mountain-pass saddles at the Lagrange points L1 and L2.
 
 2
-00:00:17,337 --> 00:00:30,217
+00:00:17,397 --> 00:00:30,277
 In Spaceship mode, we begin on a normal circular orbit around Earth. Each pixel of the burn manifold is one rocket impulse: horizontal is when along the orbit you fire, and vertical is your thrust angle.
 
 3
-00:00:53,613 --> 00:01:03,933
+00:00:53,685 --> 00:01:04,005
 Switch the layer to closest approach to L1. Dark purple ribbons reveal the narrow gateway burns that ride the stable manifold straight up toward the L1 mountain pass.
 
 4
-00:01:05,167 --> 00:01:17,647
+00:01:05,179 --> 00:01:17,659
 Click Navigate to execute that transfer burn. Climbing against gravity slows the ship as it approaches L1, but a saddle balances on a knife edge, so without a second burn it falls right back out.
 
 5
-00:01:18,879 --> 00:01:33,759
+00:01:18,836 --> 00:01:33,716
 Now click a retrograde braking burn on approach and Navigate again. Shedding just enough energy raises the Jacobi constant right up to the L1 threshold, pinching the zero-velocity neck and trapping the ship in a looping orbit inside the L1 gateway.
 
 6
-00:01:39,324 --> 00:01:52,044
+00:01:39,533 --> 00:01:52,253
 Switch to the finite-time Lyapunov exponent to see how gravity builds fractals. Near the L1 saddle, neighboring trajectories are stretched apart exponentially, then folded back by Earth and Moon gravity.
 
 7
-00:01:53,232 --> 00:02:06,032
+00:01:53,377 --> 00:02:06,177
 Zoom into a chaotic ridge and click Refine view. The bright separatrices split into finer nested filaments, a Cantor-like fractal boundary where a microscopic change in burn angle decides your fate.
 
 8
-00:02:23,718 --> 00:02:38,038
+00:02:23,760 --> 00:02:38,080
 Pure gravity conserves phase-space volume, so it has no true attractors. Instead, trajectories funnel along stable manifolds and linger in temporary L-point loops before escaping, acting as sticky pseudoattractors.
 

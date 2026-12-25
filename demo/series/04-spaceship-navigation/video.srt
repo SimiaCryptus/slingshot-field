@@ -1,24 +1,24 @@
 1
-00:00:04,527 --> 00:00:11,247
+00:00:04,171 --> 00:00:10,891
 Spaceship mode turns the encounter manifold into an interactive mission planner for flying chained gravity assists.
 
 2
-00:00:11,710 --> 00:00:21,710
+00:00:11,351 --> 00:00:21,351
 Switch Mode to Spaceship and pick an orbit grazing the Moon's Hill sphere. Now the horizontal axis is time along your orbit and the vertical axis is burn direction.
 
 3
-00:00:46,375 --> 00:00:53,415
+00:00:45,457 --> 00:00:52,497
 Click any pixel on the burn manifold to preview an instantaneous impulse and the resulting post-burn coast trajectory.
 
 4
-00:00:54,642 --> 00:01:03,602
+00:00:53,670 --> 00:01:02,630
 Click Navigate to execute that burn. The new orbit becomes your basis path and the Journey panel separates energy gained from burns versus gravity.
 
 5
-00:01:04,827 --> 00:01:13,307
+00:01:03,789 --> 00:01:12,269
 Chain a second maneuver along the new trajectory to see how small burns timed near a flyby unlock large gravitational slingshots.
 
 6
-00:01:14,600 --> 00:01:20,200
+00:01:13,510 --> 00:01:19,110
 Use Back to step through your move history, or export the complete flight log as JSON.
 
