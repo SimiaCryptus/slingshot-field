@@ -17,8 +17,10 @@ export { demoClick, demoSelect, demoType, installDemoCursor };
 
 const PROJECT_NAME = "slingshot-field";
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
+const MATH_ROOT = path.resolve(REPO_ROOT, "..", "..");
 const E2E_ROOT = path.resolve(import.meta.dirname, "..");
 const THREE_ROOT = path.join(E2E_ROOT, "node_modules", "three");
+const EXPERIMENT_URL_PATH = "/experiments/slingshot-field/index.html";
 export const DEMO_ROOT = path.join(REPO_ROOT, "demo");
 export const SERIES_DIR = path.join(DEMO_ROOT, "series");
 
@@ -50,6 +52,8 @@ interface StaticServer {
 }
 
 async function startStaticAppServer(): Promise<StaticServer> {
+  const indexHtmlPath = path.join(REPO_ROOT, "index.html");
+
   const server: Server = createServer((req, res) => {
     const rawUrl = req.url ?? "/";
     const pathname = decodeURIComponent(rawUrl.split("?")[0] ?? "/");
@@ -66,9 +70,9 @@ async function startStaticAppServer(): Promise<StaticServer> {
         return;
       }
     } else {
-      const rel = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
-      filePath = path.resolve(REPO_ROOT, rel);
-      if (!filePath.startsWith(REPO_ROOT)) {
+      const rel = pathname === "/" ? "experiments/slingshot-field/index.html" : pathname.replace(/^\/+/, "");
+      filePath = path.resolve(MATH_ROOT, rel);
+      if (!filePath.startsWith(MATH_ROOT)) {
         res.writeHead(403);
         res.end("Forbidden");
         return;
@@ -76,7 +80,7 @@ async function startStaticAppServer(): Promise<StaticServer> {
       if (existsSync(filePath) && statSync(filePath).isDirectory()) {
         filePath = path.join(filePath, "index.html");
       }
-      isIndex = filePath === path.join(REPO_ROOT, "index.html");
+      isIndex = filePath === indexHtmlPath;
     }
 
     if (!existsSync(filePath) || !statSync(filePath).isFile()) {
@@ -115,7 +119,7 @@ async function startStaticAppServer(): Promise<StaticServer> {
   });
 
   const addr = server.address() as AddressInfo;
-  const url = `http://127.0.0.1:${addr.port}/`;
+  const url = `http://127.0.0.1:${addr.port}${EXPERIMENT_URL_PATH}`;
 
   return {
     url,
@@ -136,18 +140,226 @@ export async function waitForGridReady(
   await page.waitForFunction(
     () => {
       const busy = document.body.classList.contains("busy");
-      const pstat = document.getElementById("pstat")?.textContent ?? "";
-      return !busy && /done in|cached/i.test(pstat);
+      const status =
+        document.getElementById("telemetry")?.textContent ||
+        document.getElementById("pstat")?.textContent ||
+        "";
+      return !busy && /done in|cached/i.test(status);
     },
     { timeout: timeoutMs },
   );
-  // Allow one animation frame for WebGL to present the finished texture
+  // Allow two animation frames for WebGL to present the finished texture
   await page.evaluate(
     () =>
       new Promise<void>((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
       ),
   );
+}
+
+/**
+ * Read the live HUD telemetry text.
+ */
+export async function readTelemetry(page: Page): Promise<string> {
+  return (await page.locator("#telemetry").textContent())?.trim() ?? "";
+}
+
+/**
+ * Open the centralized Settings popup if currently closed.
+ */
+export async function openSettings(page: Page, paced: boolean): Promise<void> {
+  const isHidden = await page
+    .locator("#settings-popup")
+    .evaluate((el) => (el as HTMLElement).hidden);
+  if (isHidden) {
+    await demoClick(page, page.locator("#btn-settings"), paced, 240);
+  }
+}
+
+/**
+ * Close the centralized Settings popup if currently open.
+ */
+export async function closeSettings(page: Page, paced: boolean): Promise<void> {
+  const isHidden = await page
+    .locator("#settings-popup")
+    .evaluate((el) => (el as HTMLElement).hidden);
+  if (!isHidden) {
+    await demoClick(page, page.locator("#btn-close-settings"), paced, 240);
+  }
+}
+
+/**
+ * Dock or undock the Settings popup.
+ */
+export async function setSettingsDocked(
+  page: Page,
+  docked: boolean,
+  paced: boolean,
+): Promise<void> {
+  if (docked) {
+    await openSettings(page, paced);
+  }
+  const currentDock = await page
+    .locator(".exp-app")
+    .evaluate((el) => (el as HTMLElement).dataset.dock || "float");
+  const isDocked = currentDock === "right" || currentDock === "left";
+  if (isDocked !== docked) {
+    await demoClick(page, page.locator("#btn-dock"), paced, 260);
+  }
+}
+
+/**
+ * Position and size the floating Settings popup cleanly so it does not obscure
+ * the central physical view or the right-hand manifold plot.
+ */
+export async function positionSettingsPopup(
+  page: Page,
+  left: number,
+  top: number,
+  width = 340,
+  height = 660,
+): Promise<void> {
+  await page.evaluate(
+    ({ x, y, w, h }) => {
+      const popup = document.getElementById("settings-popup");
+      if (!popup) return;
+      popup.style.left = `${x}px`;
+      popup.style.top = `${y}px`;
+      popup.style.right = "auto";
+      popup.style.width = `${w}px`;
+      popup.style.height = `${h}px`;
+    },
+    { x: left, y: top, w: width, h: height },
+  );
+}
+
+/**
+ * Switch to a tab inside the centralized Settings popup (opening Settings if needed).
+ */
+export async function selectSettingsTab(
+  page: Page,
+  tabId: string,
+  paced: boolean,
+): Promise<void> {
+  await openSettings(page, paced);
+  const tab = page.locator(`#${tabId}`);
+  const selected = await tab.getAttribute("aria-selected");
+  if (selected !== "true") {
+    await demoClick(page, tab, paced, 220);
+  }
+}
+
+/**
+ * Ensure a `<details class="exp-section">` is expanded.
+ */
+export async function expandSection(
+  page: Page,
+  sectionSelector: string,
+  paced: boolean,
+): Promise<void> {
+  const section = page.locator(sectionSelector);
+  const isOpen = await section.evaluate((el) => (el as HTMLDetailsElement).open);
+  if (!isOpen) {
+    await demoClick(page, section.locator(":scope > summary"), paced, 220);
+  }
+}
+
+/**
+ * Open the auxiliary floating Manifold plot window (`#p-manifold`) if closed.
+ */
+export async function openManifold(page: Page, paced: boolean): Promise<void> {
+  const isHidden = await page
+    .locator("#p-manifold")
+    .evaluate((el) => (el as HTMLElement).hidden);
+  if (isHidden) {
+    await demoClick(page, page.locator("#btn-manifold"), paced, 260);
+    if (!paced) {
+      await page.mouse.move(0, 0);
+    }
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    );
+  }
+}
+
+/**
+ * Close the auxiliary floating Manifold plot window (`#p-manifold`) if open.
+ */
+export async function closeManifold(page: Page, paced: boolean): Promise<void> {
+  const isHidden = await page
+    .locator("#p-manifold")
+    .evaluate((el) => (el as HTMLElement).hidden);
+  if (!isHidden) {
+    await demoClick(page, page.locator("#btn-close-manifold"), paced, 240);
+  }
+}
+
+/**
+ * Ensure any control inside the Settings popup or Manifold window is visible
+ * and ready for interaction: opens the owning container, activates its tab,
+ * expands any collapsed `<details class="exp-section">`, and scrolls into view.
+ */
+export async function ensureControlVisible(
+  page: Page,
+  controlSelector: string,
+  paced: boolean,
+): Promise<void> {
+  const info = await page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    if (!el) return { found: false as const };
+    const inSettings = Boolean(el.closest("#settings-popup"));
+    const inManifold = Boolean(el.closest("#p-manifold"));
+    const panel = el.closest('[role="tabpanel"]');
+    const tabId = panel?.getAttribute("aria-labelledby") ?? null;
+    const section = el.closest("details.exp-section");
+    const sectionId = section?.id
+      ? `#${section.id}`
+      : section?.getAttribute("data-section-id")
+        ? `details.exp-section[data-section-id="${section.getAttribute("data-section-id")}"]`
+        : null;
+    return {
+      found: true as const,
+      inSettings,
+      inManifold,
+      tabId,
+      sectionSelector: sectionId,
+    };
+  }, controlSelector);
+
+  if (!info.found) {
+    throw new Error(`Control not found: ${controlSelector}`);
+  }
+  if (info.inManifold) {
+    await openManifold(page, paced);
+  }
+  if (info.inSettings) {
+    if (info.tabId) {
+      await selectSettingsTab(page, info.tabId, paced);
+    } else {
+      await openSettings(page, paced);
+    }
+    if (info.sectionSelector) {
+      await expandSection(page, info.sectionSelector, paced);
+    }
+  }
+  await page.locator(controlSelector).scrollIntoViewIfNeeded();
+}
+
+/**
+ * Select a built-in color theme via the shared `#theme-menu` swatch picker.
+ */
+export async function selectTheme(
+  page: Page,
+  themeChoice: string,
+  paced: boolean,
+  pauseAfterMs = 500,
+): Promise<void> {
+  const selector = `#theme-menu .theme-option[data-theme-choice="${themeChoice}"]`;
+  await ensureControlVisible(page, selector, paced);
+  await demoClick(page, page.locator(selector), paced, pauseAfterMs);
 }
 
 /**
@@ -208,115 +420,10 @@ export async function demoDragCanvas(
 }
 
 /**
- * Toggle a floating panel to ensure it is expanded or collapsed.
- */
-export async function setPanelCollapsed(
-  page: Page,
-  panelId: string,
-  collapsed: boolean,
-  paced: boolean,
-): Promise<void> {
-  const panel = page.locator(`#${panelId}`);
-  const isCollapsed = await panel.evaluate((el) =>
-    el.classList.contains("collapsed"),
-  );
-  if (isCollapsed !== collapsed) {
-    if (!collapsed) {
-      await panel.evaluate((el) => {
-        (el as HTMLElement).style.visibility = "";
-      });
-    }
-    await demoClick(page, panel.locator(":scope > header .tog"), paced, 250);
-  }
-}
-
-/**
- * Position a floating panel at clean coordinates and bring it to front.
- */
-export async function positionPanel(
-  page: Page,
-  panelId: string,
-  left: number,
-  top: number,
-): Promise<void> {
-  await page.evaluate(
-    ({ id, x, y }) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.style.visibility = "";
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
-    },
-    { id: panelId, x: left, y: top },
-  );
-}
-
-/**
- * Arrange all floating panels cleanly for a focused demo episode.
- * Panels in `open` are expanded and placed at `positions` (or kept in place);
- * all other visible panels are collapsed and tucked into a tidy bottom-left
- * stack so the central physical view and manifold plot are completely clear.
- */
-export async function arrangeWorkspace(
-  page: Page,
-  options: {
-    open: string[];
-    positions?: Record<string, [number, number]>;
-    hideCollapsed?: boolean;
-  },
-): Promise<void> {
-  await page.evaluate(
-    ({ open, positions, hideCollapsed }) => {
-      const openSet = new Set(open);
-      const panels = [...document.querySelectorAll<HTMLElement>(".panel")];
-      const collapsedToStack: HTMLElement[] = [];
-
-      for (const p of panels) {
-        if (getComputedStyle(p).display === "none") continue;
-        const shouldOpen = openSet.has(p.id);
-        p.classList.toggle("collapsed", !shouldOpen);
-        const tog = p.querySelector<HTMLButtonElement>(":scope > header .tog");
-        if (tog) tog.title = shouldOpen ? "collapse" : "expand";
-
-        if (shouldOpen) {
-          p.style.visibility = "";
-          const pos = positions?.[p.id];
-          if (pos) {
-            p.style.left = `${pos[0]}px`;
-            p.style.top = `${pos[1]}px`;
-          }
-        } else {
-          if (hideCollapsed) {
-            p.style.visibility = "hidden";
-          } else {
-            p.style.visibility = "";
-            collapsedToStack.push(p);
-          }
-        }
-      }
-
-      // Stack collapsed panels neatly at bottom-left, leaving room for the bottom caption.
-      const rowH = 38;
-      let y = window.innerHeight - 36 - collapsedToStack.length * rowH;
-      for (const p of collapsedToStack) {
-        p.style.left = "12px";
-        p.style.top = `${Math.max(12, y)}px`;
-        y += rowH;
-      }
-    },
-    {
-      open: options.open,
-      positions: options.positions ?? {},
-      hideCollapsed: options.hideCollapsed ?? true,
-    },
-  );
-}
-
-/**
  * Sense the manifold's active/domain aspect ratio directly from #p-manifold's
  * data-* attributes, optimize the panel's width and height to match it, dock it
- * flush to the right edge, and frame the active non-forbidden region cleanly.
+ * flush to the right edge below the HUD bar, and frame the active non-forbidden
+ * region cleanly.
  */
 export async function optimizeManifoldPanel(
   page: Page,
@@ -332,7 +439,7 @@ export async function optimizeManifoldPanel(
     ({ fitActive, maxWidth, maxHeight, minWidth, top }) => {
       const panel = document.getElementById("p-manifold");
       const vp = panel?.querySelector<HTMLElement>(".viewport");
-      if (!panel || !vp || panel.classList.contains("collapsed")) return;
+      if (!panel || !vp || panel.hidden) return;
 
       const parseBounds = (s: string | null) => {
         if (!s) return null;
@@ -351,7 +458,7 @@ export async function optimizeManifoldPanel(
       // Keep aspect within a clean, readable window envelope (toolbar needs >= minWidth).
       const targetAspect = Math.min(2.2, Math.max(0.42, rawAspect));
 
-      const MARGIN = 8;
+      const MARGIN = 12;
       const capW = Math.min(maxWidth, Math.floor(window.innerWidth * 0.44));
       const capH = Math.min(maxHeight, window.innerHeight - top - MARGIN);
       const borderX = Math.max(0, panel.offsetWidth - vp.clientWidth);
@@ -380,6 +487,7 @@ export async function optimizeManifoldPanel(
 
       panel.style.height = `${Math.min(capH, vpH + chromeH)}px`;
       panel.style.left = `${Math.max(MARGIN, window.innerWidth - panel.offsetWidth - MARGIN)}px`;
+      panel.style.right = "auto";
       panel.style.top = `${top}px`;
 
       const api = (window as unknown as {
@@ -397,12 +505,12 @@ export async function optimizeManifoldPanel(
     {
       fitActive: options.fitActive ?? true,
       maxWidth: options.maxWidth ?? 560,
-      maxHeight: options.maxHeight ?? 920,
+      maxHeight: options.maxHeight ?? 880,
       minWidth: options.minWidth ?? 350,
-      top: options.top ?? 8,
+      top: options.top ?? 60,
     },
   );
-  // Allow one frame for ResizeObserver + WebGL redraw to present the resized plot.
+  // Allow two frames for ResizeObserver + WebGL redraw to present the resized plot.
   await page.evaluate(
     () =>
       new Promise<void>((resolve) =>

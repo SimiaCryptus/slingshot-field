@@ -1,13 +1,16 @@
 import { expect, test } from "@playwright/test";
 import {
-  arrangeWorkspace,
+  closeManifold,
+  closeSettings,
   demoClick,
   demoClickDomain,
   demoDragCanvas,
-  demoSelect,
   installDemoCursor,
+  openManifold,
   optimizeManifoldPanel,
-  setPanelCollapsed,
+  positionSettingsPopup,
+  selectSettingsTab,
+  selectTheme,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
@@ -79,11 +82,10 @@ test("Episode 5: Inertial frame, 3D potential relief, and live themes", async ({
 
   await page.goto(appUrl);
   await waitForGridReady(page);
-  await arrangeWorkspace(page, {
-    open: ["p-physical", "p-manifold"],
-    positions: { "p-physical": [8, 8] },
-  });
+  await openManifold(page, false);
   await optimizeManifoldPanel(page);
+  await selectSettingsTab(page, "tab-vis", false);
+  await positionSettingsPopup(page, 12, 60, 340, 720);
 
   await narrator.say(page, NARRATION.intro);
 
@@ -100,11 +102,12 @@ test("Episode 5: Inertial frame, 3D potential relief, and live themes", async ({
 
   await narrator.speakDuring(page, NARRATION.relief3d, async () => {
     await demoClick(page, page.locator("#inertial"), paced, 300);
-    await setPanelCollapsed(page, "p-manifold", true, paced);
+    await closeManifold(page, paced);
     await demoClick(page, page.locator("#fitSys"), paced, 350);
     await demoClick(page, page.locator("#show3d"), paced, 550);
+    await expect(page.locator("#show3d")).toBeChecked();
+    await closeSettings(page, paced);
   });
-  await expect(page.locator("#show3d")).toBeChecked();
   await demo.capture(
     page,
     "relief-3d-initial",
@@ -113,7 +116,7 @@ test("Episode 5: Inertial frame, 3D potential relief, and live themes", async ({
 
   await narrator.speakDuring(page, NARRATION.orbit3d, async () => {
     await demoDragCanvas(page, "#view", 0.56, 0.55, 0.68, 0.44, paced, 450);
-    await demoDragCanvas(page, "#view", 0.68, 0.44, 0.52, 0.40, paced, 450);
+    await demoDragCanvas(page, "#view", 0.68, 0.44, 0.52, 0.4, paced, 450);
   });
   await demo.capture(
     page,
@@ -122,17 +125,20 @@ test("Episode 5: Inertial frame, 3D potential relief, and live themes", async ({
   );
 
   await narrator.speakDuring(page, NARRATION.themes, async () => {
-    await demoSelect(page, page.locator("#theme"), "midnight", paced, 500);
-    await demoSelect(page, page.locator("#theme"), "sepia", paced, 650);
+    await selectSettingsTab(page, "tab-vis", paced);
+    await positionSettingsPopup(page, 12, 60, 340, 720);
+    await selectTheme(page, "midnight", paced, 500);
+    await selectTheme(page, "paper", paced, 650);
   });
-  await expect(page.locator("#theme")).toHaveValue("sepia");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "paper");
   await demo.capture(
     page,
     "theme-sepia-3d",
-    "Sepia theme applied live across both floating panels and the 3D WebGL view.",
+    "Warm Paper theme applied live across both the UI shell and the 3D WebGL view.",
   );
 
-  await demoSelect(page, page.locator("#theme"), "dark", paced, 300);
+  await selectTheme(page, "dark", paced, 300);
+  await closeSettings(page, paced);
   await narrator.say(page, NARRATION.closing);
   await showOutroSplash(page, narrator);
 });

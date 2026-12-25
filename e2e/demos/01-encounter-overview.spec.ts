@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
 import {
-  arrangeWorkspace,
+  closeSettings,
   demoClick,
   demoClickDomain,
   installDemoCursor,
+  openManifold,
   optimizeManifoldPanel,
-  positionPanel,
-  setPanelCollapsed,
+  positionSettingsPopup,
+  selectSettingsTab,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
@@ -78,11 +79,9 @@ test("Episode 1: Encounter field overview and trajectory inspection", async ({
 
   await page.goto(appUrl);
   await expect(page.locator("#view")).toBeVisible();
-  await expect(page.locator("#mview")).toBeVisible();
   await waitForGridReady(page);
-  await arrangeWorkspace(page, {
-    open: ["p-manifold"],
-  });
+  await openManifold(page, false);
+  await expect(page.locator("#mview")).toBeVisible();
   await optimizeManifoldPanel(page);
 
   await narrator.say(page, NARRATION.intro);
@@ -95,12 +94,8 @@ test("Episode 1: Encounter field overview and trajectory inspection", async ({
   await narrator.say(page, NARRATION.layout);
 
   await narrator.speakDuring(page, NARRATION.inspectGain, async () => {
-    await positionPanel(page, "p-inspector", 8, 8);
-    await page.evaluate(() => {
-      const el = document.getElementById("p-inspector");
-      if (el) el.style.height = "540px";
-    });
-    await setPanelCollapsed(page, "p-inspector", false, paced);
+    await selectSettingsTab(page, "tab-analysis", paced);
+    await positionSettingsPopup(page, 12, 60, 340, 560);
     await demoClickDomain(page, "#mview", 0.525, 0.84, 2, paced, 600);
   });
   await expect(page.locator("#inspector")).toContainText("node (");
@@ -120,9 +115,9 @@ test("Episode 1: Encounter field overview and trajectory inspection", async ({
   );
 
   await narrator.speakDuring(page, NARRATION.zoomSec, async () => {
-    await positionPanel(page, "p-physical", 8, 560);
-    await setPanelCollapsed(page, "p-physical", false, paced);
-    await demoClick(page, page.locator("#fitSec"), paced, 600);
+    await selectSettingsTab(page, "tab-vis", paced);
+    await demoClick(page, page.locator("#fitSec"), paced, 500);
+    await closeSettings(page, paced);
   });
   await demo.capture(
     page,

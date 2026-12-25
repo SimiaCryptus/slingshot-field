@@ -1,12 +1,16 @@
 import { expect, test } from "@playwright/test";
 import {
-  arrangeWorkspace,
+  closeSettings,
   demoClick,
   demoClickDomain,
   demoSelect,
   demoZoomDomain,
+  expandSection,
   installDemoCursor,
+  openManifold,
   optimizeManifoldPanel,
+  positionSettingsPopup,
+  selectSettingsTab,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
@@ -82,32 +86,24 @@ test("Episode 6: Navigating from a normal orbit into an L1 orbit — fractals & 
 
   await page.goto(appUrl);
   await waitForGridReady(page);
-  await arrangeWorkspace(page, {
-    open: ["p-physical", "p-manifold"],
-    positions: { "p-physical": [8, 8] },
-    hideCollapsed: true,
-  });
+  await openManifold(page, false);
   await optimizeManifoldPanel(page);
 
   // Beat 1: Show the rotating-frame potential landscape clearly.
   await narrator.speakDuring(page, NARRATION.intro, async () => {
+    await selectSettingsTab(page, "tab-vis", paced);
+    await positionSettingsPopup(page, 12, 60, 340, 700);
     await demoClick(page, page.locator("#fitSys"), paced, 400);
+    await closeSettings(page, paced);
   });
 
   // Beat 2: Switch to Spaceship mode on a normal circular Earth orbit (p1cross).
   await narrator.speakDuring(page, NARRATION.normalOrbit, async () => {
-    await arrangeWorkspace(page, {
-      open: ["p-initial", "p-manifold"],
-      positions: { "p-initial": [8, 8] },
-      hideCollapsed: true,
-    });
+    await selectSettingsTab(page, "tab-system", paced);
+    await positionSettingsPopup(page, 12, 60, 340, 700);
     await demoSelect(page, page.locator("#mode"), "ship", paced, 350);
     await waitForGridReady(page);
-    await arrangeWorkspace(page, {
-      open: ["p-ship", "p-manifold"],
-      positions: { "p-ship": [8, 8] },
-      hideCollapsed: true,
-    });
+    await selectSettingsTab(page, "tab-field", paced);
     await optimizeManifoldPanel(page);
     await demoSelect(page, page.locator("#shipPreset"), "p1cross", paced, 350);
     await waitForGridReady(page);
@@ -136,11 +132,7 @@ test("Episode 6: Navigating from a normal orbit into an L1 orbit — fractals & 
 
   // Beat 4: Execute Burn 1 via Navigate to enter the L1 transfer trajectory.
   await narrator.speakDuring(page, NARRATION.firstBurn, async () => {
-    await arrangeWorkspace(page, {
-      open: ["p-ship", "p-journey", "p-manifold"],
-      positions: { "p-ship": [8, 8], "p-journey": [8, 385] },
-      hideCollapsed: true,
-    });
+    await expandSection(page, "#p-journey", paced);
     await demoClick(page, page.locator("#shipGo"), paced, 450);
     await waitForGridReady(page);
   });

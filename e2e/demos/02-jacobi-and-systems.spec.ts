@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
 import {
-  arrangeWorkspace,
+  closeSettings,
   demoClick,
   demoSelect,
   installDemoCursor,
+  openManifold,
   optimizeManifoldPanel,
-  positionPanel,
-  setPanelCollapsed,
+  positionSettingsPopup,
+  selectSettingsTab,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
@@ -78,14 +79,10 @@ test("Episode 2: Jacobi energy gateways and planetary presets", async ({
 
   await page.goto(appUrl);
   await waitForGridReady(page);
-  await arrangeWorkspace(page, {
-    open: ["p-initial", "p-system", "p-manifold"],
-    positions: {
-      "p-initial": [8, 8],
-      "p-system": [8, 532],
-    },
-  });
+  await openManifold(page, false);
   await optimizeManifoldPanel(page);
+  await selectSettingsTab(page, "tab-system", false);
+  await positionSettingsPopup(page, 12, 60, 340, 720);
 
   await narrator.say(page, NARRATION.intro);
 
@@ -126,11 +123,11 @@ test("Episode 2: Jacobi energy gateways and planetary presets", async ({
     await demoSelect(page, page.locator("#system"), "sunJupiter", paced, 400);
     await waitForGridReady(page);
     await optimizeManifoldPanel(page);
-    await positionPanel(page, "p-physical", 8, 750);
-    await setPanelCollapsed(page, "p-physical", false, paced);
+    await expect(page.locator("#system")).toHaveValue("sunJupiter");
+    await selectSettingsTab(page, "tab-vis", paced);
     await demoClick(page, page.locator("#fitSys"), paced, 450);
+    await closeSettings(page, paced);
   });
-  await expect(page.locator("#system")).toHaveValue("sunJupiter");
   await demo.capture(
     page,
     "system-sun-jupiter",

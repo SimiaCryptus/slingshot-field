@@ -1,13 +1,14 @@
 import { expect, test } from "@playwright/test";
 import {
-  arrangeWorkspace,
   demoClick,
   demoClickDomain,
   demoSelect,
+  expandSection,
   installDemoCursor,
+  openManifold,
   optimizeManifoldPanel,
-  positionPanel,
-  setPanelCollapsed,
+  positionSettingsPopup,
+  selectSettingsTab,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
@@ -79,21 +80,17 @@ test("Episode 4: Spaceship mode burn manifold and multi-burn navigation", async 
 
   await page.goto(appUrl);
   await waitForGridReady(page);
-  await arrangeWorkspace(page, {
-    open: ["p-initial", "p-manifold"],
-    positions: { "p-initial": [8, 8] },
-  });
+  await openManifold(page, false);
   await optimizeManifoldPanel(page);
+  await selectSettingsTab(page, "tab-system", false);
+  await positionSettingsPopup(page, 12, 60, 340, 720);
 
   await narrator.say(page, NARRATION.intro);
 
   await narrator.speakDuring(page, NARRATION.switchMode, async () => {
     await demoSelect(page, page.locator("#mode"), "ship", paced, 350);
     await waitForGridReady(page);
-    await arrangeWorkspace(page, {
-      open: ["p-ship", "p-manifold"],
-      positions: { "p-ship": [8, 8] },
-    });
+    await selectSettingsTab(page, "tab-field", paced);
     await optimizeManifoldPanel(page);
     await demoSelect(page, page.locator("#shipPreset"), "p1cross", paced, 350);
     await waitForGridReady(page);
@@ -118,8 +115,7 @@ test("Episode 4: Spaceship mode burn manifold and multi-burn navigation", async 
   );
 
   await narrator.speakDuring(page, NARRATION.navigate, async () => {
-    await positionPanel(page, "p-journey", 8, 385);
-    await setPanelCollapsed(page, "p-journey", false, paced);
+    await expandSection(page, "#p-journey", paced);
     await demoClick(page, page.locator("#shipGo"), paced, 450);
     await waitForGridReady(page);
   });

@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:04.130 --> 00:00:12.130
+00:00:04.216 --> 00:00:12.216
 Welcome to Slingshot Field, an interactive map of gravity-assist momentum exchange in the circular restricted three-body problem.
 
 2
-00:00:12.825 --> 00:00:23.065
+00:00:13.279 --> 00:00:23.519
 On the left is the rotating Earth-Moon frame with potential contours, Lagrange points, and the forbidden zero-velocity region. On the right is the encounter manifold.
 
 3
-00:00:23.533 --> 00:00:32.013
+00:00:23.989 --> 00:00:32.469
 Click any point on the encounter sheet to integrate its trajectory live. Red regions show flybys that steal orbital energy from the Moon.
 
 4
-00:00:32.790 --> 00:00:40.870
+00:00:33.604 --> 00:00:41.684
 Clicking a blue region reveals a braking encounter, where the spacecraft loses inertial energy and bends onto a lower-energy path.
 
 5
-00:00:41.652 --> 00:00:48.612
+00:00:42.829 --> 00:00:49.789
 Click Fit Sigma to zoom into the Moon's Hill sphere and inspect the incoming and outgoing velocity vectors up close.
 
 6
-00:00:49.408 --> 00:00:56.208
+00:00:50.881 --> 00:00:57.681
 Every encounter's energy gain equals its angular momentum gain, giving a built-in accuracy check in the inspector.
 

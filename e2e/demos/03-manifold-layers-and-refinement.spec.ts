@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 import {
-  arrangeWorkspace,
   demoClick,
   demoSelect,
   installDemoCursor,
+  openManifold,
   optimizeManifoldPanel,
   setupEpisode,
   showIntroSplash,
@@ -78,9 +78,7 @@ test("Episode 3: Manifold scalar layers, vector overlays, and progressive refine
 
   await page.goto(appUrl);
   await waitForGridReady(page);
-  await arrangeWorkspace(page, {
-    open: ["p-manifold"],
-  });
+  await openManifold(page, false);
   await optimizeManifoldPanel(page);
 
   await narrator.say(page, NARRATION.intro);
