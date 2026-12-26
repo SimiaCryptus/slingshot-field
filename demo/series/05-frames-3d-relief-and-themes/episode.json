@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "slug": "05-frames-3d-relief-and-themes",
+  "title": "Episode 5 — Inertial Frame, 3D Potential Relief & Themes",
+  "projectName": "slingshot-field",
+  "generatedAt": "2026-12-26T19:32:04.910Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 66.52,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 5: Inertial frame, 3D potential relief, and live themes",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Slingshot Field lets you switch viewpoints between the rotating frame, the non-rotating inertial frame, and a 3D gravity-well relief."
+        },
+        {
+          "kind": "narration",
+          "text": "Select a slingshot trajectory and enable the inertial frame to see how the Moon's orbital motion bends and accelerates the path in space."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Same slingshot encounter viewed in the non-rotating barycentric inertial frame.",
+          "imageRelPath": "screenshots/01-inertial-frame.webp",
+          "alt": "Same slingshot encounter viewed in the non-rotating barycentric inertial frame.",
+          "config": {
+            "label": "Same slingshot encounter viewed in the non-rotating barycentric inertial frame.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#inertial=1",
+            "autoplayUrl": "../../../index.html?autoplay=1#inertial=1",
+            "paramsDiff": {
+              "inertial": true
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "inertial": true
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Returning to the rotating frame, toggle 3D relief to elevate the effective potential into a terrain of hilltops at L4 and L5, saddles at L1 through L3, and deep gravity wells."
+        },
+        {
+          "kind": "screenshot",
+          "text": "3D effective-potential relief landscape with draped contours, zero-velocity curve, and trajectory.",
+          "imageRelPath": "screenshots/02-relief-3d-initial.webp",
+          "alt": "3D effective-potential relief landscape with draped contours, zero-velocity curve, and trajectory.",
+          "config": {
+            "label": "3D effective-potential relief landscape with draped contours, zero-velocity curve, and trajectory.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#show3d=1",
+            "autoplayUrl": "../../../index.html?autoplay=1#show3d=1",
+            "paramsDiff": {
+              "show3d": true
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "show3d": true
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Drag directly on the physical canvas to orbit the 3D surface and inspect the trajectory draped across the potential landscape."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Orbited 3D potential terrain highlighting the gravity wells and Lagrange saddles.",
+          "imageRelPath": "screenshots/03-relief-3d-orbited.webp",
+          "alt": "Orbited 3D potential terrain highlighting the gravity wells and Lagrange saddles.",
+          "config": {
+            "label": "Orbited 3D potential terrain highlighting the gravity wells and Lagrange saddles.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#show3d=1",
+            "autoplayUrl": "../../../index.html?autoplay=1#show3d=1",
+            "paramsDiff": {
+              "show3d": true
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "show3d": true
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Finally, switch between built-in themes like Midnight and Sepia; both the floating panels and the WebGL colormaps update live."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Warm Paper theme applied live across both the UI shell and the 3D WebGL view.",
+          "imageRelPath": "screenshots/04-theme-sepia-3d.webp",
+          "alt": "Warm Paper theme applied live across both the UI shell and the 3D WebGL view.",
+          "config": {
+            "label": "Warm Paper theme applied live across both the UI shell and the 3D WebGL view.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#show3d=1",
+            "autoplayUrl": "../../../index.html?autoplay=1#show3d=1",
+            "paramsDiff": {
+              "show3d": true
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "show3d": true
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Explore the full three-body momentum-exchange landscape right in your browser."
+        }
+      ],
+      "durationMs": 7489
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-jacobi-and-systems",
+  "title": "Episode 2 — Jacobi Gateways & Planetary Systems",
+  "projectName": "slingshot-field",
+  "generatedAt": "2026-12-26T19:30:36.227Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 59.88,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 2: Jacobi energy gateways and planetary presets",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "The Jacobi constant acts as an energy budget in the rotating three-body frame, controlling which regions a spacecraft can reach."
+        },
+        {
+          "kind": "narration",
+          "text": "When the L1 neck is closed, the zero-velocity curve seals off the Moon, trapping trajectories inside its Hill sphere."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Jacobi preset L1 closed: zero-velocity curve traps motion inside the secondary Hill sphere.",
+          "imageRelPath": "screenshots/01-jacobi-l1-closed.webp",
+          "alt": "Jacobi preset L1 closed: zero-velocity curve traps motion inside the secondary Hill sphere.",
+          "config": {
+            "label": "Jacobi preset L1 closed: zero-velocity curve traps motion inside the secondary Hill sphere.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#C=3.198341",
+            "autoplayUrl": "../../../index.html?autoplay=1#C=3.198341",
+            "paramsDiff": {
+              "C": 3.198341
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "C": 3.198341
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Lowering C to open L1 opens a gateway toward Earth, immediately reshaping the encounter manifold with new escape corridors."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Jacobi preset L1 open: interior gateway opens between Earth and Moon.",
+          "imageRelPath": "screenshots/02-jacobi-l1-open.webp",
+          "alt": "Jacobi preset L1 open: interior gateway opens between Earth and Moon.",
+          "config": {
+            "label": "Jacobi preset L1 open: interior gateway opens between Earth and Moon.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Opening L2 adds an outer gateway past the Moon, enabling long-range slingshots into the exterior realm."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Jacobi preset L2 open: both interior L1 and exterior L2 gateways are accessible.",
+          "imageRelPath": "screenshots/03-jacobi-l2-open.webp",
+          "alt": "Jacobi preset L2 open: both interior L1 and exterior L2 gateways are accessible.",
+          "config": {
+            "label": "Jacobi preset L2 open: both interior L1 and exterior L2 gateways are accessible.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#C=3.092154",
+            "autoplayUrl": "../../../index.html?autoplay=1#C=3.092154",
+            "paramsDiff": {
+              "C": 3.092154
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "C": 3.092154
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Switching the preset to Sun-Jupiter scales the mass ratio and Hill sphere down, revealing tighter, sharper gravity-assist bands."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Sun–Jupiter CR3BP system with scaled Hill sphere and encounter manifold.",
+          "imageRelPath": "screenshots/04-system-sun-jupiter.webp",
+          "alt": "Sun–Jupiter CR3BP system with scaled Hill sphere and encounter manifold.",
+          "config": {
+            "label": "Sun–Jupiter CR3BP system with scaled Hill sphere and encounter manifold.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#sys=sunJupiter",
+            "autoplayUrl": "../../../index.html?autoplay=1#sys=sunJupiter",
+            "paramsDiff": {
+              "system": "sunJupiter"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "system": "sunJupiter"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Compare any two-body system from Earth-Moon to Sun-Earth, or enter custom mass ratios and physical units directly."
+        }
+      ],
+      "durationMs": 13918
+    }
+  ]
+}

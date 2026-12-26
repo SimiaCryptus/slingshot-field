@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-manifold-layers-and-refinement",
+  "title": "Episode 3 — Manifold Layers, Overlays & Refinement",
+  "projectName": "slingshot-field",
+  "generatedAt": "2026-12-26T19:30:55.140Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 71.12,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 3: Manifold scalar layers, vector overlays, and progressive refinement",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Beyond energy exchange, Slingshot Field computes analytic derivatives alongside every trajectory to visualize chaos, curvature, and velocity operators."
+        },
+        {
+          "kind": "narration",
+          "text": "The Outcome layer classifies every approach as a clean exit, multi-pass bounce, capture, collision, or forbidden state."
+        },
+        {
+          "kind": "screenshot",
+          "text": "L3 Outcome layer classifying exits, multi-pass bounces, captures, and collisions.",
+          "imageRelPath": "screenshots/01-layer-outcome.webp",
+          "alt": "L3 Outcome layer classifying exits, multi-pass bounces, captures, and collisions.",
+          "config": {
+            "label": "L3 Outcome layer classifying exits, multi-pass bounces, captures, and collisions.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#layer=outcome",
+            "autoplayUrl": "../../../index.html?autoplay=1#layer=outcome",
+            "paramsDiff": {
+              "layer": "outcome"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "layer": "outcome"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Switching to the finite-time Lyapunov exponent highlights razor-thin chaotic ridges where tiny nudges drastically alter the flyby."
+        },
+        {
+          "kind": "screenshot",
+          "text": "L8 Finite-time Lyapunov exponent (FTLE) revealing chaotic sensitivity ridges.",
+          "imageRelPath": "screenshots/02-layer-ftle.webp",
+          "alt": "L8 Finite-time Lyapunov exponent (FTLE) revealing chaotic sensitivity ridges.",
+          "config": {
+            "label": "L8 Finite-time Lyapunov exponent (FTLE) revealing chaotic sensitivity ridges.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#layer=ftle",
+            "autoplayUrl": "../../../index.html?autoplay=1#layer=ftle",
+            "paramsDiff": {
+              "layer": "ftle"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "layer": "ftle"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "The Hessian signature layer reveals peaks, valleys, and saddles of the energy-gain landscape."
+        },
+        {
+          "kind": "screenshot",
+          "text": "L7 Hessian signature layer showing maxima, minima, and saddles of ΔE.",
+          "imageRelPath": "screenshots/03-layer-hessian.webp",
+          "alt": "L7 Hessian signature layer showing maxima, minima, and saddles of ΔE.",
+          "config": {
+            "label": "L7 Hessian signature layer showing maxima, minima, and saddles of ΔE.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#layer=sig",
+            "autoplayUrl": "../../../index.html?autoplay=1#layer=sig",
+            "paramsDiff": {
+              "layer": "sig"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "layer": "sig"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Back on Delta E, enable velocity-change arrows, energy-gradient streamlines, and linearized operator glyphs directly over the sheet."
+        },
+        {
+          "kind": "screenshot",
+          "text": "ΔE map overlaid with Δv quiver arrows, ∇ΔE streamlines, and linearized A-operator glyphs.",
+          "imageRelPath": "screenshots/04-vector-overlays.webp",
+          "alt": "ΔE map overlaid with Δv quiver arrows, ∇ΔE streamlines, and linearized A-operator glyphs.",
+          "config": {
+            "label": "ΔE map overlaid with Δv quiver arrows, ∇ΔE streamlines, and linearized A-operator glyphs.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#showQuiver=1&showStream=1&showGlyph=1",
+            "autoplayUrl": "../../../index.html?autoplay=1#showQuiver=1&showStream=1&showGlyph=1",
+            "paramsDiff": {
+              "showQuiver": true,
+              "showStream": true,
+              "showGlyph": true
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "showQuiver": true,
+                "showStream": true,
+                "showGlyph": true
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Click Refine to triple the grid resolution progressively, reusing already computed samples while sharpening fine chaotic filaments."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Progressively refined 384² encounter manifold revealing fine filament structure.",
+          "imageRelPath": "screenshots/05-refined-manifold.webp",
+          "alt": "Progressively refined 384² encounter manifold revealing fine filament structure.",
+          "config": {
+            "label": "Progressively refined 384² encounter manifold revealing fine filament structure.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Export any map as a PNG or download the raw binary grid for offline scientific analysis."
+        }
+      ],
+      "durationMs": 18455
+    }
+  ]
+}

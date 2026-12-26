@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-spaceship-navigation",
+  "title": "Episode 4 — Spaceship Mode & Slingshot Journey",
+  "projectName": "slingshot-field",
+  "generatedAt": "2026-12-26T19:31:57.210Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 83.96,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 4: Spaceship mode burn manifold and multi-burn navigation",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Spaceship mode turns the encounter manifold into an interactive mission planner for flying chained gravity assists."
+        },
+        {
+          "kind": "narration",
+          "text": "Switch Mode to Spaceship and pick an orbit grazing the Moon's Hill sphere. Now the horizontal axis is time along your orbit and the vertical axis is burn direction."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Spaceship mode showing a Hill-sphere-grazing orbit and its (t, θ) burn manifold.",
+          "imageRelPath": "screenshots/01-spaceship-burn-manifold.webp",
+          "alt": "Spaceship mode showing a Hill-sphere-grazing orbit and its (t, θ) burn manifold.",
+          "config": {
+            "label": "Spaceship mode showing a Hill-sphere-grazing orbit and its (t, θ) burn manifold.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#mode=ship&shipPreset=p1cross&ship=0.7487474374143877%2C0%2C0%2C0.37851754888869327",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=ship&shipPreset=p1cross&ship=0.7487474374143877%2C0%2C0%2C0.37851754888869327",
+            "paramsDiff": {
+              "mode": "ship",
+              "shipPreset": "p1cross",
+              "ship": [
+                0.7487474374143877,
+                0,
+                0,
+                0.37851754888869327
+              ]
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "mode": "ship",
+                "shipPreset": "p1cross",
+                "ship": [
+                  0.7487474374143877,
+                  0,
+                  0,
+                  0.37851754888869327
+                ]
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Click any pixel on the burn manifold to preview an instantaneous impulse and the resulting post-burn coast trajectory."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Previewing a candidate burn and its post-burn coast trajectory.",
+          "imageRelPath": "screenshots/02-preview-burn-orbit.webp",
+          "alt": "Previewing a candidate burn and its post-burn coast trajectory.",
+          "config": {
+            "label": "Previewing a candidate burn and its post-burn coast trajectory.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#mode=ship&shipPreset=p1cross&ship=0.7487474374143877%2C0%2C0%2C0.37851754888869327",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=ship&shipPreset=p1cross&ship=0.7487474374143877%2C0%2C0%2C0.37851754888869327",
+            "paramsDiff": {
+              "mode": "ship",
+              "shipPreset": "p1cross",
+              "ship": [
+                0.7487474374143877,
+                0,
+                0,
+                0.37851754888869327
+              ]
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "mode": "ship",
+                "shipPreset": "p1cross",
+                "ship": [
+                  0.7487474374143877,
+                  0,
+                  0,
+                  0.37851754888869327
+                ]
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Click Navigate to execute that burn. The new orbit becomes your basis path and the Journey panel separates energy gained from burns versus gravity."
+        },
+        {
+          "kind": "screenshot",
+          "text": "After executing the first burn: updated basis path and Journey energy breakdown.",
+          "imageRelPath": "screenshots/03-after-first-burn.webp",
+          "alt": "After executing the first burn: updated basis path and Journey energy breakdown.",
+          "config": {
+            "label": "After executing the first burn: updated basis path and Journey energy breakdown.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#mode=ship&shipPreset=p1cross&ship=0.04533336985328289%2C0.5284469206528999%2C-0.9990703516218576%2C-0.06716049166369122",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=ship&shipPreset=p1cross&ship=0.04533336985328289%2C0.5284469206528999%2C-0.9990703516218576%2C-0.06716049166369122",
+            "paramsDiff": {
+              "mode": "ship",
+              "shipPreset": "p1cross",
+              "ship": [
+                0.04533336985328289,
+                0.5284469206528999,
+                -0.9990703516218576,
+                -0.06716049166369122
+              ]
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "mode": "ship",
+                "shipPreset": "p1cross",
+                "ship": [
+                  0.04533336985328289,
+                  0.5284469206528999,
+                  -0.9990703516218576,
+                  -0.06716049166369122
+                ]
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Chain a second maneuver along the new trajectory to see how small burns timed near a flyby unlock large gravitational slingshots."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Two-burn chained slingshot trajectory recorded in the Journey move history.",
+          "imageRelPath": "screenshots/04-chained-journey.webp",
+          "alt": "Two-burn chained slingshot trajectory recorded in the Journey move history.",
+          "config": {
+            "label": "Two-burn chained slingshot trajectory recorded in the Journey move history.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#mode=ship&shipPreset=p1cross&ship=-0.4586651879949055%2C-0.31703670184051874%2C0.7625258751277783%2C-0.6538976779242284",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=ship&shipPreset=p1cross&ship=-0.4586651879949055%2C-0.31703670184051874%2C0.7625258751277783%2C-0.6538976779242284",
+            "paramsDiff": {
+              "mode": "ship",
+              "shipPreset": "p1cross",
+              "ship": [
+                -0.4586651879949055,
+                -0.31703670184051874,
+                0.7625258751277783,
+                -0.6538976779242284
+              ]
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "mode": "ship",
+                "shipPreset": "p1cross",
+                "ship": [
+                  -0.4586651879949055,
+                  -0.31703670184051874,
+                  0.7625258751277783,
+                  -0.6538976779242284
+                ]
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Use Back to step through your move history, or export the complete flight log as JSON."
+        }
+      ],
+      "durationMs": 61680
+    }
+  ]
+}

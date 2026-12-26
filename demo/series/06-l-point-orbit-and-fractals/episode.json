@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "slug": "06-l-point-orbit-and-fractals",
+  "title": "Episode 6 — L-Point Orbits, Fractals & Pseudoattractors",
+  "projectName": "slingshot-field",
+  "generatedAt": "2026-12-26T19:34:28.392Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 7
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 163.6,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 6: Navigating from a normal orbit into an L1 orbit — fractals & pseudoattractors",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "In the Earth-Moon rotating frame, gravity and centrifugal force form an effective potential landscape: deep wells around Earth and the Moon, and mountain-pass saddles at the Lagrange points L1 and L2."
+        },
+        {
+          "kind": "narration",
+          "text": "In Spaceship mode, we begin on a normal circular orbit around Earth. Each pixel of the burn manifold is one rocket impulse: horizontal is when along the orbit you fire, and vertical is your thrust angle."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Starting on a normal circular Earth orbit (p1cross) in Spaceship mode with its (t, θ) burn manifold.",
+          "imageRelPath": "screenshots/01-normal-orbit-burn-map.webp",
+          "alt": "Starting on a normal circular Earth orbit (p1cross) in Spaceship mode with its (t, θ) burn manifold.",
+          "config": {
+            "label": "Starting on a normal circular Earth orbit (p1cross) in Spaceship mode with its (t, θ) burn manifold.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#mode=ship&shipPreset=p1cross&ship=0.7487474374143877%2C0%2C0%2C0.37851754888869327",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=ship&shipPreset=p1cross&ship=0.7487474374143877%2C0%2C0%2C0.37851754888869327",
+            "paramsDiff": {
+              "mode": "ship",
+              "shipPreset": "p1cross",
+              "ship": [
+                0.7487474374143877,
+                0,
+                0,
+                0.37851754888869327
+              ]
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "mode": "ship",
+                "shipPreset": "p1cross",
+                "ship": [
+                  0.7487474374143877,
+                  0,
+                  0,
+                  0.37851754888869327
+                ]
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Switch the layer to closest approach to L1. Dark purple ribbons reveal the narrow gateway burns that ride the stable manifold straight up toward the L1 mountain pass."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Closest-approach-to-L1 layer (dL1): dark purple ribbons reveal the stable-manifold gateway burns; previewing Burn 1 climbing straight to L1.",
+          "imageRelPath": "screenshots/02-dl1-gateway-preview.webp",
+          "alt": "Closest-approach-to-L1 layer (dL1): dark purple ribbons reveal the stable-manifold gateway burns; previewing Burn 1 climbing straight to L1.",
+          "config": {
+            "label": "Closest-approach-to-L1 layer (dL1): dark purple ribbons reveal the stable-manifold gateway burns; previewing Burn 1 climbing straight to L1.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#mode=ship&shipPreset=p1cross&ship=0.7487474374143877%2C0%2C0%2C0.37851754888869327&layer=dL1",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=ship&shipPreset=p1cross&ship=0.7487474374143877%2C0%2C0%2C0.37851754888869327&layer=dL1",
+            "paramsDiff": {
+              "mode": "ship",
+              "shipPreset": "p1cross",
+              "ship": [
+                0.7487474374143877,
+                0,
+                0,
+                0.37851754888869327
+              ],
+              "layer": "dL1"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "mode": "ship",
+                "shipPreset": "p1cross",
+                "ship": [
+                  0.7487474374143877,
+                  0,
+                  0,
+                  0.37851754888869327
+                ],
+                "layer": "dL1"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Click Navigate to execute that transfer burn. Climbing against gravity slows the ship as it approaches L1, but a saddle balances on a knife edge, so without a second burn it falls right back out."
+        },
+        {
+          "kind": "screenshot",
+          "text": "After Burn 1: the ship climbs toward the L1 saddle and naturally slows down, ready for an insertion burn.",
+          "imageRelPath": "screenshots/03-transfer-to-l1.webp",
+          "alt": "After Burn 1: the ship climbs toward the L1 saddle and naturally slows down, ready for an insertion burn.",
+          "config": {
+            "label": "After Burn 1: the ship climbs toward the L1 saddle and naturally slows down, ready for an insertion burn.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#mode=ship&shipPreset=p1cross&ship=-0.6919739832186829%2C-0.3037363035649408%2C0.334196054832055%2C-0.204175035174209&layer=dL1",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=ship&shipPreset=p1cross&ship=-0.6919739832186829%2C-0.3037363035649408%2C0.334196054832055%2C-0.204175035174209&layer=dL1",
+            "paramsDiff": {
+              "mode": "ship",
+              "shipPreset": "p1cross",
+              "ship": [
+                -0.6919739832186829,
+                -0.3037363035649408,
+                0.334196054832055,
+                -0.204175035174209
+              ],
+              "layer": "dL1"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "mode": "ship",
+                "shipPreset": "p1cross",
+                "ship": [
+                  -0.6919739832186829,
+                  -0.3037363035649408,
+                  0.334196054832055,
+                  -0.204175035174209
+                ],
+                "layer": "dL1"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Now click a retrograde braking burn on approach and Navigate again. Shedding just enough energy raises the Jacobi constant right up to the L1 threshold, pinching the zero-velocity neck and trapping the ship in a looping orbit inside the L1 gateway."
+        },
+        {
+          "kind": "screenshot",
+          "text": "After Burn 2: a retrograde braking impulse matches the L1 saddle energy, capturing the ship into a looping L1 libration orbit.",
+          "imageRelPath": "screenshots/04-l1-libration-orbit.webp",
+          "alt": "After Burn 2: a retrograde braking impulse matches the L1 saddle energy, capturing the ship into a looping L1 libration orbit.",
+          "config": {
+            "label": "After Burn 2: a retrograde braking impulse matches the L1 saddle energy, capturing the ship into a looping L1 libration orbit.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#mode=ship&shipPreset=p1cross&ship=1.009013401286087%2C0.008851614041948867%2C-0.054055459840628%2C0.9112625238380201&layer=dL1",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=ship&shipPreset=p1cross&ship=1.009013401286087%2C0.008851614041948867%2C-0.054055459840628%2C0.9112625238380201&layer=dL1",
+            "paramsDiff": {
+              "mode": "ship",
+              "shipPreset": "p1cross",
+              "ship": [
+                1.009013401286087,
+                0.008851614041948867,
+                -0.054055459840628,
+                0.9112625238380201
+              ],
+              "layer": "dL1"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "mode": "ship",
+                "shipPreset": "p1cross",
+                "ship": [
+                  1.009013401286087,
+                  0.008851614041948867,
+                  -0.054055459840628,
+                  0.9112625238380201
+                ],
+                "layer": "dL1"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Switch to the finite-time Lyapunov exponent to see how gravity builds fractals. Near the L1 saddle, neighboring trajectories are stretched apart exponentially, then folded back by Earth and Moon gravity."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Finite-time Lyapunov exponent (FTLE) of the L1-orbit burn manifold: bright separatrices mark exponential stretching and folding.",
+          "imageRelPath": "screenshots/05-ftle-fractal-web.webp",
+          "alt": "Finite-time Lyapunov exponent (FTLE) of the L1-orbit burn manifold: bright separatrices mark exponential stretching and folding.",
+          "config": {
+            "label": "Finite-time Lyapunov exponent (FTLE) of the L1-orbit burn manifold: bright separatrices mark exponential stretching and folding.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#mode=ship&shipPreset=p1cross&ship=1.009013401286087%2C0.008851614041948867%2C-0.054055459840628%2C0.9112625238380201&layer=ftle",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=ship&shipPreset=p1cross&ship=1.009013401286087%2C0.008851614041948867%2C-0.054055459840628%2C0.9112625238380201&layer=ftle",
+            "paramsDiff": {
+              "mode": "ship",
+              "shipPreset": "p1cross",
+              "ship": [
+                1.009013401286087,
+                0.008851614041948867,
+                -0.054055459840628,
+                0.9112625238380201
+              ],
+              "layer": "ftle"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "mode": "ship",
+                "shipPreset": "p1cross",
+                "ship": [
+                  1.009013401286087,
+                  0.008851614041948867,
+                  -0.054055459840628,
+                  0.9112625238380201
+                ],
+                "layer": "ftle"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Zoom into a chaotic ridge and click Refine view. The bright separatrices split into finer nested filaments, a Cantor-like fractal boundary where a microscopic change in burn angle decides your fate."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Viewport-locked refinement zoomed into the FTLE chaotic web, resolving finer nested Cantor-like fractal filaments.",
+          "imageRelPath": "screenshots/06-fractal-refine-view.webp",
+          "alt": "Viewport-locked refinement zoomed into the FTLE chaotic web, resolving finer nested Cantor-like fractal filaments.",
+          "config": {
+            "label": "Viewport-locked refinement zoomed into the FTLE chaotic web, resolving finer nested Cantor-like fractal filaments.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#mode=ship&shipPreset=p1cross&ship=1.009013401286087%2C0.008851614041948867%2C-0.054055459840628%2C0.9112625238380201&layer=ftle",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=ship&shipPreset=p1cross&ship=1.009013401286087%2C0.008851614041948867%2C-0.054055459840628%2C0.9112625238380201&layer=ftle",
+            "paramsDiff": {
+              "mode": "ship",
+              "shipPreset": "p1cross",
+              "ship": [
+                1.009013401286087,
+                0.008851614041948867,
+                -0.054055459840628,
+                0.9112625238380201
+              ],
+              "layer": "ftle"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "mode": "ship",
+                "shipPreset": "p1cross",
+                "ship": [
+                  1.009013401286087,
+                  0.008851614041948867,
+                  -0.054055459840628,
+                  0.9112625238380201
+                ],
+                "layer": "ftle"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Pure gravity conserves phase-space volume, so it has no true attractors. Instead, trajectories funnel along stable manifolds and linger in temporary L-point loops before escaping, acting as sticky pseudoattractors."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Energy-exchange map (ΔE) across the fractal separatrices alongside the two-burn L1 libration orbit and Journey energy breakdown.",
+          "imageRelPath": "screenshots/07-pseudoattractor-summary.webp",
+          "alt": "Energy-exchange map (ΔE) across the fractal separatrices alongside the two-burn L1 libration orbit and Journey energy breakdown.",
+          "config": {
+            "label": "Energy-exchange map (ΔE) across the fractal separatrices alongside the two-burn L1 libration orbit and Journey energy breakdown.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html#mode=ship&shipPreset=p1cross&ship=1.009013401286087%2C0.008851614041948867%2C-0.054055459840628%2C0.9112625238380201",
+            "autoplayUrl": "../../../index.html?autoplay=1#mode=ship&shipPreset=p1cross&ship=1.009013401286087%2C0.008851614041948867%2C-0.054055459840628%2C0.9112625238380201",
+            "paramsDiff": {
+              "mode": "ship",
+              "shipPreset": "p1cross",
+              "ship": [
+                1.009013401286087,
+                0.008851614041948867,
+                -0.054055459840628,
+                0.9112625238380201
+              ]
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {
+                "mode": "ship",
+                "shipPreset": "p1cross",
+                "ship": [
+                  1.009013401286087,
+                  0.008851614041948867,
+                  -0.054055459840628,
+                  0.9112625238380201
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "durationMs": 142860
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-encounter-overview",
+  "title": "Episode 1 — Encounter Field & Trajectory Inspection",
+  "projectName": "slingshot-field",
+  "generatedAt": "2026-12-26T19:30:21.913Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 62.12,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 1: Encounter field overview and trajectory inspection",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Welcome to Slingshot Field, an interactive map of gravity-assist momentum exchange in the circular restricted three-body problem."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Initial Earth–Moon rotating-frame physical view and linked (α, β) encounter manifold.",
+          "imageRelPath": "screenshots/01-initial-workspace.webp",
+          "alt": "Initial Earth–Moon rotating-frame physical view and linked (α, β) encounter manifold.",
+          "config": {
+            "label": "Initial Earth–Moon rotating-frame physical view and linked (α, β) encounter manifold.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "On the left is the rotating Earth-Moon frame with potential contours, Lagrange points, and the forbidden zero-velocity region. On the right is the encounter manifold."
+        },
+        {
+          "kind": "narration",
+          "text": "Click any point on the encounter sheet to integrate its trajectory live. Red regions show flybys that steal orbital energy from the Moon."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Selected energy-gain encounter plotted in the rotating frame with inspector readout.",
+          "imageRelPath": "screenshots/02-gain-trajectory.webp",
+          "alt": "Selected energy-gain encounter plotted in the rotating frame with inspector readout.",
+          "config": {
+            "label": "Selected energy-gain encounter plotted in the rotating frame with inspector readout.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Clicking a blue region reveals a braking encounter, where the spacecraft loses inertial energy and bends onto a lower-energy path."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Selected energy-loss encounter showing opposite deflection and negative ΔE.",
+          "imageRelPath": "screenshots/03-loss-trajectory.webp",
+          "alt": "Selected energy-loss encounter showing opposite deflection and negative ΔE.",
+          "config": {
+            "label": "Selected energy-loss encounter showing opposite deflection and negative ΔE.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Click Fit Sigma to zoom into the Moon's Hill sphere and inspect the incoming and outgoing velocity vectors up close."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Close-up of the encounter circle Σ and velocity vectors around the secondary body.",
+          "imageRelPath": "screenshots/04-hill-sphere-closeup.webp",
+          "alt": "Close-up of the encounter circle Σ and velocity vectors around the secondary body.",
+          "config": {
+            "label": "Close-up of the encounter circle Σ and velocity vectors around the secondary body.",
+            "experimentSlug": "slingshot-field",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "slingshot-field",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Every encounter's energy gain equals its angular momentum gain, giving a built-in accuracy check in the inspector."
+        }
+      ],
+      "durationMs": 8104
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import {
     summarizeGrid, verifyRun, writeGridBin,
 } from './engine.mjs';
 import {renderWebGL, verifyBrowserParity} from './render.mjs';
+import {loadConfigInput, loadRecipesFile} from '../../../scripts/lib/experiment-cli-kit.mjs';
 
 const HELP = `Slingshot Field Headless CLI
 
@@ -73,6 +74,7 @@ const ARG_SPEC = {
     webgl: {type: 'boolean', default: false},
     headless: {type: 'boolean', default: true},
     parity: {type: 'boolean', default: false},
+    recipes: {type: 'string'},
     timeout: {type: 'string', default: '600'},
     quiet: {type: 'boolean', default: false},
     help: {type: 'boolean', short: 'h', default: false},
@@ -184,7 +186,8 @@ function renderNodeLayers(grid, layers, outDir) {
 }
 
 async function cmdRun(values) {
-    const cfg = values.config ? JSON.parse(readFileSync(values.config, 'utf8')) : {};
+    const cfg = values.config ? (loadConfigInput(values.config).params || {}) : {};
+    if (cfg.N !== undefined) cfg.N = Number(cfg.N);
     const {p, lps} = resolveParams(optsFromCli(values, cfg));
     const outDir = resolve(values.out ?? defaultOutDir(`${p.system}-${p.mode}-N${p.N}`));
     mkdirSync(outDir, {recursive: true});
@@ -320,6 +323,27 @@ async function cmdVerify(values) {
         const parity = await verifyBrowserParity(p, f32Grid, {headless: values.headless, timeoutMs});
         res.checks.push({name: 'node_vs_browser_parity', ...parity});
         res.ok = res.ok && parity.pass;
+    }
+
+    if (values.recipes) {
+        const catalog = loadRecipesFile(values.recipes);
+        for (const r of catalog.recipes) {
+            const rp = {...(r.envelope?.params || {})};
+            // Use compact grid N=16 during recipe verification for fast deterministic checks
+            rp.N = 16;
+            const {p: recP, lps: recLps} = resolveParams(optsFromCli({}, rp));
+            const {grid: g1} = await runGridNode(recP, {concurrency, dtype: 'float64', timeoutMs});
+            const s1 = summarizeGrid(g1, recLps, {runId: r.id, wallMs: 0, patchedConicStats: false});
+            const ok = Number.isFinite(s1.jacobiDrift_max) && s1.jacobiDrift_max < 1e-6;
+            res.checks.push({
+                name: `recipe:${r.id}`,
+                pass: ok,
+                system: recP.system,
+                mode: recP.mode,
+                jacobiDrift_max: s1.jacobiDrift_max,
+            });
+            res.ok = res.ok && ok;
+        }
     }
 
     if (!values.quiet) console.log(JSON.stringify({ok: res.ok, wallMs: res.wallMs, checks: res.checks}, null, 2));

@@ -1,0 +1,159 @@
+{
+  "$schema": "cognotik-math-recipes/v1",
+  "experiment": "slingshot-field",
+  "recipes": [
+    {
+      "id": "R1-earthmoon-l2open-baseline",
+      "phenomenonId": "P1",
+      "title": "Earth–Moon L2-Open Encounter Atlas",
+      "regime": "l2-open-slingshot-corridors",
+      "preset": "earthMoon",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "slingshot-field",
+        "v": 1,
+        "name": "Earth-Moon L2-Open Baseline",
+        "params": {
+          "system": "earthMoon",
+          "mode": "encounter",
+          "C": 3.09215,
+          "N": "128",
+          "T": 20,
+          "layer": "dE"
+        }
+      },
+      "launchFlags": { "autoplay": true },
+      "url": "../../index.html?autoplay=1#sys=earthMoon&C=3.092150&N=128&T=20&layer=dE",
+      "metrics": { "spearmanRho": -0.295, "topDecileLowFtlePct": 16.8, "maxJacobiDrift": 2.27e-11 },
+      "summary": "Broad, smooth energy-gain and braking lobes sit inside direct-exit basins away from chaotic FTLE ridges (Spearman ρ_s = -0.295)."
+    },
+    {
+      "id": "R2-orientation-flip-neck",
+      "phenomenonId": "P2",
+      "title": "Orientation-Reversing Velocity Map Near L2 Neck",
+      "regime": "three-body-orientation-flip",
+      "preset": "earthMoon",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "slingshot-field",
+        "v": 1,
+        "name": "Orientation-Reversing Neck",
+        "params": {
+          "system": "earthMoon",
+          "mode": "encounter",
+          "C": 3.1669,
+          "N": "96",
+          "T": 20,
+          "layer": "dE",
+          "showGlyph": true
+        }
+      },
+      "launchFlags": { "autoplay": true },
+      "url": "../../index.html?autoplay=1#sys=earthMoon&C=3.166900&N=96&T=20&layer=dE&showGlyph=1",
+      "metrics": { "fracFlip": 0.574, "ablationReductionPct": 42.9 },
+      "summary": "Just below C_L2, orientation-reversing flybys (det A <= 0) surge to 57.4%—a pure three-body signature impossible in patched conics (det A_pc = +1)."
+    },
+    {
+      "id": "R3-high-energy-patched-conic",
+      "phenomenonId": "P3",
+      "title": "Sun–Jupiter High-Energy Patched-Conic Limit",
+      "regime": "patched-conic-limit",
+      "preset": "sunJupiter",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "slingshot-field",
+        "v": 1,
+        "name": "Sun-Jupiter High-Energy Limit",
+        "params": {
+          "system": "sunJupiter",
+          "mode": "encounter",
+          "C": 2.86,
+          "N": "96",
+          "T": 20,
+          "layer": "dE"
+        }
+      },
+      "launchFlags": { "autoplay": true },
+      "url": "../../index.html?autoplay=1#sys=sunJupiter&C=2.860000&N=96&T=20&layer=dE",
+      "metrics": { "fracFlip": 0.0, "muScalingExponent": 0.642, "muScalingR2": 0.9996 },
+      "summary": "At high energy in small-μ systems, orientation flips vanish (0.00%) and patched-conic RMSE follows the Hill-limit power law μ^0.642 (R² = 0.9996)."
+    },
+    {
+      "id": "R4-sunearth-neck-amplification",
+      "phenomenonId": "P4",
+      "title": "Sun–Earth Neck Amplification & FTLE Separatrices",
+      "regime": "hill-neck-breakdown",
+      "preset": "sunEarth",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "slingshot-field",
+        "v": 1,
+        "name": "Sun-Earth Neck Amplification",
+        "params": {
+          "system": "sunEarth",
+          "mode": "encounter",
+          "C": 3.00045,
+          "N": "96",
+          "T": 20,
+          "layer": "ftle"
+        }
+      },
+      "launchFlags": { "autoplay": true },
+      "url": "../../index.html?autoplay=1#sys=sunEarth&C=3.000450&N=96&T=20&layer=ftle",
+      "metrics": { "neckAmplification": 16.6, "fracFlip": 0.491, "topDecileLowFtlePct": 23.0 },
+      "summary": "Across the Sun–Earth Hill neck, three-body transit amplifies patched-conic error by 16.6x and lifts det A <= 0 from 0% to 49.1% while 23% of top-decile ΔE stays low-FTLE."
+    },
+    {
+      "id": "R5-spaceship-p1cross-pareto",
+      "phenomenonId": "P5",
+      "title": "Powered Burn Manifold Pareto Frontier (p1cross)",
+      "regime": "powered-swingby-pareto",
+      "preset": "earthMoon",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "slingshot-field",
+        "v": 1,
+        "name": "Spaceship p1cross Pareto Frontier",
+        "params": {
+          "system": "earthMoon",
+          "mode": "ship",
+          "shipPreset": "p1cross",
+          "shipDv": 0.05,
+          "T": 15,
+          "N": "96",
+          "layer": "dE"
+        }
+      },
+      "launchFlags": { "autoplay": true },
+      "url": "../../index.html?autoplay=1#sys=earthMoon&mode=ship&shipPreset=p1cross&shipDv=0.05&T=15&N=96&layer=dE",
+      "metrics": { "maxLeverage": 16.66, "paretoOptimalCount": 18, "p95Ftle": 0.484 },
+      "summary": "Along a Hill-grazing Earth orbit, 18 non-dominated impulsive burns trace a navigable (FTLE, L_g) Pareto frontier delivering up to 16.7x coast leverage."
+    },
+    {
+      "id": "R6-spaceship-p2orbit-leverage",
+      "phenomenonId": "P6",
+      "title": "Extreme Gravitational Leverage Trigger (p2orbit)",
+      "regime": "high-leverage-trigger",
+      "preset": "earthMoon",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "slingshot-field",
+        "v": 1,
+        "name": "Spaceship p2orbit Extreme Leverage",
+        "params": {
+          "system": "earthMoon",
+          "mode": "ship",
+          "shipPreset": "p2orbit",
+          "shipDv": 0.005,
+          "T": 15,
+          "N": "64",
+          "layer": "dE"
+        }
+      },
+      "launchFlags": { "autoplay": true },
+      "url": "../../index.html?autoplay=1#sys=earthMoon&mode=ship&shipPreset=p2orbit&shipDv=0.005&T=15&N=64&layer=dE",
+      "metrics": { "maxLeverage": 216.65, "leverageScalingExponent": -0.984, "leverageScalingR2": 0.985 },
+      "summary": "A tiny |Δv| = 0.005 burn timed near an invariant-manifold exit from lunar orbit unlocks 216.7x gravitational coast leverage (L_g ∝ |Δv|^-0.984)."
+    }
+  ]
+}
