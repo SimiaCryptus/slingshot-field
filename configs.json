@@ -1,0 +1,176 @@
+{
+  "$schema": "cognotik-math-configs/v1",
+  "experiment": "slingshot-field",
+  "configs": [
+    {
+      "id": "earthmoon-l2open-baseline",
+      "title": "Earth–Moon L2-Open Encounter Atlas",
+      "description": "Broad, smooth energy-gain and braking lobes sit inside direct-exit basins away from chaotic FTLE ridges (Spearman ρ_s = -0.295).",
+      "tags": [
+        "l2-open-slingshot-corridors",
+        "P1"
+      ],
+      "preset": "earthMoon",
+      "params": {
+        "system": "earthMoon",
+        "mode": "encounter",
+        "C": 3.09215,
+        "N": "128",
+        "T": 20,
+        "layer": "dE"
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "metrics": {
+        "spearmanRho": -0.295,
+        "topDecileLowFtlePct": 16.8,
+        "maxJacobiDrift": 2.27e-11
+      }
+    },
+    {
+      "id": "orientation-flip-neck",
+      "title": "Orientation-Reversing Velocity Map Near L2 Neck",
+      "description": "Just below C_L2, orientation-reversing flybys (det A <= 0) surge to 57.4%—a pure three-body signature impossible in patched conics (det A_pc = +1).",
+      "tags": [
+        "three-body-orientation-flip",
+        "P2"
+      ],
+      "preset": "earthMoon",
+      "params": {
+        "system": "earthMoon",
+        "mode": "encounter",
+        "C": 3.1669,
+        "N": "96",
+        "T": 20,
+        "layer": "dE",
+        "showGlyph": true
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "metrics": {
+        "fracFlip": 0.574,
+        "ablationReductionPct": 42.9
+      }
+    },
+    {
+      "id": "high-energy-patched-conic",
+      "title": "Sun–Jupiter High-Energy Patched-Conic Limit",
+      "description": "At high energy in small-μ systems, orientation flips vanish (0.00%) and patched-conic RMSE follows the Hill-limit power law μ^0.642 (R² = 0.9996).",
+      "tags": [
+        "patched-conic-limit",
+        "P3"
+      ],
+      "preset": "sunJupiter",
+      "params": {
+        "system": "sunJupiter",
+        "mode": "encounter",
+        "C": 2.86,
+        "N": "96",
+        "T": 20,
+        "layer": "dE"
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "metrics": {
+        "fracFlip": 0,
+        "muScalingExponent": 0.642,
+        "muScalingR2": 0.9996
+      }
+    },
+    {
+      "id": "sunearth-neck-amplification",
+      "title": "Sun–Earth Neck Amplification & FTLE Separatrices",
+      "description": "Across the Sun–Earth Hill neck, three-body transit amplifies patched-conic error by 16.6x and lifts det A <= 0 from 0% to 49.1% while 23% of top-decile ΔE stays low-FTLE.",
+      "tags": [
+        "hill-neck-breakdown",
+        "P4"
+      ],
+      "preset": "sunEarth",
+      "params": {
+        "system": "sunEarth",
+        "mode": "encounter",
+        "C": 3.00045,
+        "N": "96",
+        "T": 20,
+        "layer": "ftle"
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "metrics": {
+        "neckAmplification": 16.6,
+        "fracFlip": 0.491,
+        "topDecileLowFtlePct": 23
+      }
+    },
+    {
+      "id": "spaceship-p1cross-pareto",
+      "title": "Powered Burn Manifold Pareto Frontier (p1cross)",
+      "description": "Along a Hill-grazing Earth orbit, 18 non-dominated impulsive burns trace a navigable (FTLE, L_g) Pareto frontier delivering up to 16.7x coast leverage.",
+      "tags": [
+        "powered-swingby-pareto",
+        "P5"
+      ],
+      "preset": "earthMoon",
+      "params": {
+        "system": "earthMoon",
+        "mode": "ship",
+        "shipPreset": "p1cross",
+        "shipDv": 0.05,
+        "T": 15,
+        "N": "96",
+        "layer": "dE"
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "metrics": {
+        "maxLeverage": 16.66,
+        "paretoOptimalCount": 18,
+        "p95Ftle": 0.484
+      }
+    },
+    {
+      "id": "spaceship-p2orbit-leverage",
+      "title": "Extreme Gravitational Leverage Trigger (p2orbit)",
+      "description": "A tiny |Δv| = 0.005 burn timed near an invariant-manifold exit from lunar orbit unlocks 216.7x gravitational coast leverage (L_g ∝ |Δv|^-0.984).",
+      "tags": [
+        "high-leverage-trigger",
+        "P6"
+      ],
+      "preset": "earthMoon",
+      "params": {
+        "system": "earthMoon",
+        "mode": "ship",
+        "shipPreset": "p2orbit",
+        "shipDv": 0.005,
+        "T": 15,
+        "N": "64",
+        "layer": "dE"
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "metrics": {
+        "maxLeverage": 216.65,
+        "leverageScalingExponent": -0.984,
+        "leverageScalingR2": 0.985
+      }
+    }
+  ]
+}
